@@ -1,0 +1,12 @@
+import { rateLimit } from "express-rate-limit";
+
+const Limiter = rateLimit({
+  windowMs:  600000, // 15 minutes
+  limit: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes).
+  message: "Too many requests, please try again later.",
+  headers: true,
+  // standardHeaders: "draft-7", // draft-6: `RateLimit-*` headers; draft-7: combined `RateLimit` header
+  // legacyHeaders: false, // Disable the `X-RateLimit-*` headers.
+});
+
+export default Limiter

@@ -1,0 +1,18 @@
+// curl -fsSL https://packages.redis.io/gpg | sudo gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
+
+// echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/redis.list
+
+// sudo apt-get update
+// sudo apt-get install redis
+
+// --------------------------------------------
+// --------------------------------------------
+// ########### decomment the commands above, copy and run it in your ubuntu terminal
+
+// sudo service redis-server start
+
+// --------------------------------------------
+// --------------------------------------------
+// ########### after run the sudo to start the redis server
+
+// ::::::::note that redis on window at : "C:\Program Files\Redis\redis-server.exe"
