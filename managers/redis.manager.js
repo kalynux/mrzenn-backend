@@ -1,7 +1,8 @@
 import redis from 'redis';
+import { DBINFO } from "../constants/db.constant.js";
 
 const redisClient = redis.createClient({
-    url: 'redis://localhost:6379',
+    url: DBINFO.REDIS_URI,
     socket: {
         reconnectStrategy: (retries) => {
             if (retries > 5) {

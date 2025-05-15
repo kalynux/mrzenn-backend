@@ -26,12 +26,14 @@ export const COLLECTION = {
     // ARCHIVE_ORDERS: 'ArchiveOrders',
 };
 
+export const isProd = process.env.NODE_ENV === 'production'
+
 export const DBINFO = {
-    USER: process.env.DB_USER,
-    PASS: process.env.DB_PASS,
-    URI: process.env.DB_URL,
-    DBNAME: process.env.DB_NAME,
+    URI: process.env[isProd ? 'DB_URL_PROD' : 'DB_URL'],
+    DBNAME: process.env[isProd ? 'DB_NAME_PROD' : 'DB_NAME'],
+    REDIS_URI: process.env[isProd ? 'REDIS_URL_PROD' : 'REDIS_URL'],
 };
+
 
 export const ROLE = {
     USER: 'USER',

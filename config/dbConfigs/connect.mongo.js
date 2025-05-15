@@ -11,13 +11,18 @@ class MongoConnect {
     async mongoose(db_name, db_uri) {
         const dbname = db_name || this.dbName;
         const uri = db_uri || this.dbURI;
+        const fullUri = uri.includes('mongodb.net/')
+            ? `${uri.replace('mongodb.net/', 'mongodb.net/' + dbname)}`
+            : `${uri}${dbname}`;
         try {
-            await connect(`${uri}${dbname}`, {
+            await connect(fullUri, {
                 serverApi: {
                     version: ServerApiVersion.v1,
                     // strict: true, // activating this prevents search function to work (text indexing)
                     deprecationErrors: true,
-                }
+                },
+                retryWrites: true,
+                w: 'majority',
             });
 
             // console.log('Connected to MongoDB successfully!');

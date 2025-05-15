@@ -1,23 +1,44 @@
 version: '3.8'
 
 services:
-  db:
-    container_name: luna_db
-    image: mongo:latest
+  # Node.js App
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
     ports:
-      - 27017:27017
-    volumes:
-      - mongo_db:/data/db
-
-  server:
-    container_name: luna_server
-    image: MrZenn-aws-server:latest
-    ports: 
-      - 8022:8022 # will run locally on port 8001 and in the container on port 8022
-    env_file:
-      - .env
+      - "8022:8022"  # Expose your app's port
+    environment:
+      - NODE_ENV=production
+      - DB_URL=mongodb://mongo:27017/
+      - REDIS_URL=redis://redis:6379
     depends_on:
-      - db
+      - mongo
+      - redis
+    restart: unless-stopped  # Auto-recover on crashes
+
+  # MongoDB Container  
+  mongo:
+    image: mongo:6.0
     volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules/bcrypt/
+      - mongo_data:/data/db  # Persist data
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin  # Optional auth
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    restart: unless-stopped
+
+  # Redis Container
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data  # Persist data
+    restart: unless-stopped
+
+# Named volumes for data persistence
+volumes:
+  mongo_data:
+  redis_data:
