@@ -36,7 +36,7 @@ export class MyCoolPayService {
             const data = {
                 transaction_amount: 100 || paymentInfo.amount, // please check this when going on (payment issue)
                 transaction_currency: paymentInfo?.currency || "XAF",
-                transaction_reason: paymentInfo?.reason || "Buying Gas Bottle at HAPIGAS",
+                transaction_reason: paymentInfo?.reason || "Buying Gas Bottle at MrZenn",
                 app_transaction_ref: transRef,
                 customer_phone_number: paymentInfo.phone,
                 customer_name: paymentInfo.name,

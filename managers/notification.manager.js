@@ -8,7 +8,7 @@ dotenv.config()
 class Notification {
     httpSMSClient;
     messageHeader;
-    system_HttpSMSHeaderContent = `HapiGas \n${('-').repeat(32)} \n\n`
+    system_HttpSMSHeaderContent = `MrZenn \n${('-').repeat(32)} \n\n`
     system_HttpSMSFooterContent = `\n\n${('-').repeat(32)} \nA.Z.I-D.E.V - Team. Thank you`
     role;
 

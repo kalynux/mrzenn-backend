@@ -43,7 +43,7 @@ export class NotchPayService {
             const data = {
                 amount: 100 || paymentInfo.amount, // please check this when going on (payment issue)
                 currency: paymentInfo?.currency || "XAF",
-                description: paymentInfo?.reason || "Buying Gas Bottle at HAPIGAS",
+                description: paymentInfo?.reason || "Buying Gas Bottle at MrZenn",
                 reference: transRef,
                 customer: {
                     phone: paymentInfo.phone,

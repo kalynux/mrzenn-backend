@@ -33,7 +33,7 @@ export class UserService {
         return new Promise(async (resolve, reject) => {
             try {
                 const { primaryPhone, role } = req.cleanResetPassData
-                const newPassword = `${this.utils.generateRandomString({ type: 'number', length: 4 })}HAPIGAS`;
+                const newPassword = `${this.utils.generateRandomString({ type: 'number', length: 4 })}MrZenn`;
                 const modelName = this.common.getCollectionForRole[role];
                 const password = await bcrypt.hash(newPassword, 12);
                 console.log({ primaryPhone, role, modelName })

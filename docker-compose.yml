@@ -11,7 +11,7 @@ services:
 
   server:
     container_name: luna_server
-    image: hapigas-aws-server:latest
+    image: MrZenn-aws-server:latest
     ports: 
       - 8022:8022 # will run locally on port 8001 and in the container on port 8022
     env_file:

@@ -119,7 +119,7 @@ app.use('/isup', (req, res) => {
     res.send(
         // `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/52iLDrSoRtf9lcgFuLVfqE?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
         // `<a href='https://wa.me/237672745831?text=Hello%20there!'> The backend is UP (version: ${version}) </a>`
-        "<a href='/api/v1/social/twitter?agreeToTerms=true&phone=+237667676767'> The API is UP </a>"
+        "<a href='/api/v1/social/twitter?agreeToTerms=true&phone=+237667676767'> The API is UP e</a>"
     );
 });
 
