@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
-import roleBaseFile from '../role-setup.json' assert { type: 'json' };
+import { readFileSync } from 'fs';
+const roleBaseFile = JSON.parse(readFileSync(new URL('../role-setup.json', import.meta.url)));
 import errorHandler from "./error.manager.js";
 
 class PermisionManager {
