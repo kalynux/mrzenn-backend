@@ -4,9 +4,8 @@ dotenv.config();
 export const appInfo = {
     name: process.env.APP_NAME,
     version: process.env.APP_VERSION,
-    port: process.env.APP_PORT,
+    port: process.env.PORT,
     env: process.env.NODE_ENV,
-    server_url: process.env.APP_URL,
     client_url: process.env.CLIENT_URL,
 }
 

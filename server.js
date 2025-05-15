@@ -18,11 +18,12 @@ import { requestRoute } from "./routes/request.route.js";
 import midErrorHandler from "./middlewares/error.midware.js";
 import { webhookRoute } from "./routes/webhook.route.js";
 import redisClient from "./managers/redis.manager.js";
+import { isProd } from "./constants/db.constant.js";
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.APP_PORT || 8900;
+const PORT = process.env[isProd ? 'PORT' : 'PORT_DEV'] || 8900;
 const version = process.env.APP_VERSION || 'v1'
 const allSource = '0.0.0.0';
 const allowedOrigins = [process.env.CLIENT_URL, 'https://localhost'];
