@@ -24,7 +24,7 @@ const productsSchema = new mongoose.Schema({
         default: ["cash_payment"]
     },
     country: { type: String, required: true },
-    region: String,
+    region: [String],
     pickupAddress: String,
     faqs: [{ question: String, answer: String }],
     vendorId: { type: mongoose.Schema.Types.ObjectId, ref: COLLECTION.VENDORS, required: true },

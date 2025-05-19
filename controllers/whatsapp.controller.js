@@ -42,6 +42,18 @@ export async function initWaMessage(req, res, next) {
         if (!isNewMessage) {
             return sendResponse(res, 200);
         } else {
+            const replyingQuery = {
+                messaging_product: "whatsapp",
+                status: "read",
+                message_id: messages[0].id,
+                typing_indicator: {
+                    type: "text"
+                }
+            }
+            
+            // info user about replying
+            await wa.sendMessage(contacts[0].wa_id, replyingQuery)
+            
             // get user and set user information
             const user_lang = await wa.getUserLanguage(messages[0].from);
             console.log({ user_lang })

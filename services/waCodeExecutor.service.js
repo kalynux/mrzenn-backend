@@ -13,6 +13,22 @@ export class CodeExecutor {
         this.openConversationTime = 23 * 60 * 60;
     }
 
+    async savedUserConversation({ whatsapp, message, response }) {
+        return await this.db.updateOne({
+            modelName: COLLECTION.CUSTOMERS,
+            filters: { whatsapp },
+            updateData: {
+                '$push': {
+                    messages: {
+                        user: message,
+                        bot: response || 'Bot Generated'
+                    }
+                }
+            },
+            restrictions: this.restrictions,
+        })
+    }
+
     async getProductByCode(product_code) {
         const { data: product, status } = await this.db.getOneWithRefs({
             modelName: COLLECTION.PRODUCTS,
@@ -70,16 +86,16 @@ export class CodeExecutor {
         console.log({ code, content, inProduct: 'INPRODUCT' })
         console.log({ userInCodeExecutor: this.user })
         // update the context product of this contact
-        await this.updateConversationCode({
-            customerNumber: this.user.phone,
-            code,
-            content: typeof content === 'string' ? content : JSON.stringify(content),
-        });
+        // await this.updateConversationCode({
+        //     customerNumber: this.user.phone,
+        //     code,
+        //     content: typeof content === 'string' ? content : JSON.stringify(content),
+        // });
 
-        // check user language
-        if (!this.user.lang || this.user.lang === 'dfault') {
-            return this.succeed(languageMessage);
-        }
+        // // check user language
+        // if (!this.user.lang || this.user.lang === 'dfault') {
+        //     return this.succeed(languageMessage);
+        // }
 
         const product = await this.getProductByCode(content)
         if (typeof product === 'string') return this.failed(product)
@@ -579,6 +595,97 @@ export class CodeExecutor {
 
         return this.succeed(formatMessage(message, product ? 'interactive' : 'text'));
     }
+    async ai(code, content) {
+        const product = await this.getProductFromStorage(content)
+
+        if (!product) {
+            const message = textMessage.noProductInContext[this.user.lang];
+            return this.succeed(formatMessage(message, 'text'));
+        }
+
+        const { metadata, prompt } = this.formatPrompt(content, product)
+        console.log({ metadata, prompt })
+
+        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+                // "HTTP-Referer": "mrzenn.com", // Optional. Site URL for rankings on openrouter.ai.
+                // "X-Title": "MrZenn", // Optional. Site title for rankings on openrouter.ai.
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                "model": "deepseek/deepseek-chat-v3-0324:free",
+                // "model": "deepseek/deepseek-r1:free",
+                // "temperature": ,
+                // "max_tokens": 150,
+                "messages": [
+                    {
+                        role: "system",
+                        content: metadata
+                    },
+                    {
+                        role: "user",
+                        content: prompt
+                    },
+                    // { role: 'assistant', content: "" }
+                ]
+            })
+        });
+
+        const data = await response.json();
+        const ai_resp = data.choices[0].message.content
+        const message = ai_resp ? `_${textMessage.aiGeneratedResponse[this.user.lang]}_\n\n${ai_resp}` : textMessage.noAIResponse[this.user.lang];
+
+        console.log({ AI_RESPONSE: ai_resp })
+        console.log({ MESSAGE_AI: message })
+
+        return this.succeed(formatMessage(message, 'text'));
+    }
+
+    formatPrompt(message, product) {
+        const name = `Product name: ${product.name}`
+        const description = `Product description: \n${product.description}`
+        const faq = `FAQ about product :\n${product.faqs.map((q, i) => {
+            const { question, answer } = q
+            return `${i + 1}. ${question}\n ${answer}\n\n`
+        })}`
+        const price = `Product price : ${product.price} FCFA`
+        const delivery = product.hasDeliveryFee ? `This product is free to delivery` : `Not delivery is not included`
+        const store = `This product is sold by : ${product.vendorId.name}`
+        const deliveryMethod = product.deliveryMethods.length === 2 ? `There 2 ways of getting this product\n1. Home delivery\n2. Pickup at the store\nNote: store location : ${product.pickupAddress}` : product.deliveryMethods.includes('home_delivery') ? 'Home delivery is the only way to get this product' : `Pickup at the store is the only way to get this product. Note: store location : ${product.pickupAddress}`
+        const payment = 'Payment is done on delivery'
+        const zone = `${product.region}, ${product.country} are our zone of operation`
+        const language = `Your response should be in ${this.user.lang === 'fr' ? 'French' : 'English'}. As the user is ${this.user.lang === 'fr' ? 'French' : 'English'} speaking.`
+
+        // const prompt = `User query: ${message}\n\n` +
+        const metadata = `You are a product sales whatsapp assistance bot\n\n` +
+            `**HOW TO RESPONSE (RULES)\n` +
+            `1. Only discuss product details, pricing, shipping, and purchase steps\n` +
+            `2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\nYou can use the command *@vendor_contact*"\n` +
+            `3. Never speculate or provide non-product information\n` +
+            `4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n\n` +
+            `5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\nYou can use the command *@vendor_contact*"\n` +
+            `6. Refer the user to type "@help" for a list of the commands applicable to the bot"\n` +
+            `7. 1000 characters is the  maximum length of the reponse"\n` +
+            `8. Use "XAF" as the default currency code\n` +
+            `9. ${language}\n` +
+            `\n**PRODUCT CONTEXT:\n` +
+            `${name}\n` +
+            `${price}\n` +
+            `${description}\n` +
+            `\n**Other information related to the product:\n` +
+            `- ${delivery}\n` +
+            `- ${deliveryMethod}\n` +
+            `- ${payment}\n` +
+            `- ${store}\n` +
+            `- ${zone}\n` +
+            `\n**Relevant information:\n` +
+            `\n${faq}\n`
+
+        const prompt = message
+        return { metadata, prompt }
+    }
 
     async getProductFromStorage(content) {
         const product = this.getData(await this.getConversationProduct({
@@ -586,15 +693,15 @@ export class CodeExecutor {
             code: 'product',
         }));
 
-        const pattern = /^P-[A-Z]{3}-\d{3}-[A-Z]\d-000$/i
+        const pattern = /^[A-Z]{3,}-[A-Z]{2}\d$/i
 
-        if (product && product?.name) {
-            return product
-        } else if (content && pattern.test(content)) {
+        if (content && pattern.test(content)) {
             const product = await this.getProductByCode(content.toUpperCase())
 
             console.log({ product, INSTORAGE: 'INSTORAGE' })
             if (typeof product === 'string') return null
+            return product
+        } else if (product && product?.name) {
             return product
         } else {
             const productCode = await this.getConversationCode({

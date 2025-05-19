@@ -1,0 +1,670 @@
+
+----------------------------------------------------------------------
+2025-05-19T12:29:36.948Z - 
+Message: CastError: Cast to embedded failed for value "{
+  user: 'What is the price of the item',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: "L'agent IA n'a pas pu traiter cette demande. Veuillez contacter le fournisseur pour plus d'informations. Vous pouvez utiliser la commande\n" +
+        '*@vendor_contact*'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+From: CastError: Cast to embedded failed for value "{
+  user: 'What is the price of the item',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: "L'agent IA n'a pas pu traiter cette demande. Veuillez contacter le fournisseur pour plus d'informations. Vous pouvez utiliser la commande\n" +
+        '*@vendor_contact*'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+    at SchemaDocumentArray.cast (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\documentArray.js:508:19)
+    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
+    at castUpdateVal (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:522:22)
+    at walkUpdatePath (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:278:26)
+    at castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:111:7)
+    at model.Query._castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4587:10)
+    at model.Query._updateThunk (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3769:25)
+    at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
+    at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-05-19T12:35:04.789Z - 
+Message: CastError: Cast to embedded failed for value "{
+  user: 'What is the price of the product?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: 'Aucun produit dans le contexte du message. Veuillez spécifier le produit en utilisant le code produit (*@product:_product_code_*).'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+From: CastError: Cast to embedded failed for value "{
+  user: 'What is the price of the product?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: 'Aucun produit dans le contexte du message. Veuillez spécifier le produit en utilisant le code produit (*@product:_product_code_*).'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+    at SchemaDocumentArray.cast (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\documentArray.js:508:19)
+    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
+    at castUpdateVal (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:522:22)
+    at walkUpdatePath (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:278:26)
+    at castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:111:7)
+    at model.Query._castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4587:10)
+    at model.Query._updateThunk (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3769:25)
+    at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
+    at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-05-19T12:35:32.368Z - 
+Message: CastError: Cast to embedded failed for value "{
+  user: 'What is the price of the product?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: "L'agent IA n'a pas pu traiter cette demande. Veuillez contacter le fournisseur pour plus d'informations. Vous pouvez utiliser la commande\n" +
+        '*@vendor_contact*\n' +
+        '\n' +
+        'You are a product sales whatsapp assistance bot\n' +
+        '\n' +
+        '**HOW TO RESPONSE (RULES)\n' +
+        '1. Only discuss product details, pricing, shipping, and purchase steps\n' +
+        '2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '3. Never speculate or provide non-product information\n' +
+        '4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n' +
+        '\n' +
+        '5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '6. Refer the user to type "@help" for bot assistance"\n' +
+        '7. 700 characters is the  maximum length of the reponse"\n' +
+        '8. Use "XAF" as the main currency, nothing else than "XAF"\n' +
+        '9. Your response should be in French. As the user is French speaking.\n' +
+        '\n' +
+        '**PRODUCT CONTEXT:\n' +
+        'Product name : \n' +
+        'Wireless Bluetooth Headphones\n' +
+        'Product description : \n' +
+        'Experience premium sound quality with our state-of-the-art noise-cancelling wireless headphones. Featuring advanced Bluetooth 5.0 technology, these headphones provide crystal-clear audio with deep bass and crisp highs. The ergonomic design ensures comfort during extended use, while the 30-hour battery life keeps you immersed in your music all day long. Perfect for travelers, commuters, and audiophiles alike. Includes built-in microphone for hands-free calls and voice assistant compatibility. Comes with a sleek carrying case for protection on the go.\n' +
+        'Product price : \n' +
+        '89.99\n' +
+        '\n' +
+        '**Other information related to the product:\n' +
+        '- Not delivery is not included\n' +
+        '- There 2 ways of getting this product\n' +
+        '1. Home delivery\n' +
+        '2. Pickup at the store\n' +
+        '- Payment is done on delivery\n' +
+        '- This product is sold by : TechGadgets NG\n' +
+        '- Yaounde, Douala, Cameroon are our zone of operation\n' +
+        '\n' +
+        '**Relevant information:\n' +
+        '\n' +
+        'FAQ about product :\n' +
+        "1. What's the battery life?\n" +
+        ' Up to 30 hours of continuous playback with noise cancellation enabled. With noise cancellation turned off, you can enjoy up to 38 hours of playback time.\n' +
+        '\n' +
+        ',2. Is there a warranty?\n' +
+        ' Our products come with a comprehensive 1-year manufacturer warranty that covers defects in materials and workmanship. Extended warranty options are available at checkout.\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        'What is the price of the product?'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+From: CastError: Cast to embedded failed for value "{
+  user: 'What is the price of the product?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: "L'agent IA n'a pas pu traiter cette demande. Veuillez contacter le fournisseur pour plus d'informations. Vous pouvez utiliser la commande\n" +
+        '*@vendor_contact*\n' +
+        '\n' +
+        'You are a product sales whatsapp assistance bot\n' +
+        '\n' +
+        '**HOW TO RESPONSE (RULES)\n' +
+        '1. Only discuss product details, pricing, shipping, and purchase steps\n' +
+        '2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '3. Never speculate or provide non-product information\n' +
+        '4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n' +
+        '\n' +
+        '5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '6. Refer the user to type "@help" for bot assistance"\n' +
+        '7. 700 characters is the  maximum length of the reponse"\n' +
+        '8. Use "XAF" as the main currency, nothing else than "XAF"\n' +
+        '9. Your response should be in French. As the user is French speaking.\n' +
+        '\n' +
+        '**PRODUCT CONTEXT:\n' +
+        'Product name : \n' +
+        'Wireless Bluetooth Headphones\n' +
+        'Product description : \n' +
+        'Experience premium sound quality with our state-of-the-art noise-cancelling wireless headphones. Featuring advanced Bluetooth 5.0 technology, these headphones provide crystal-clear audio with deep bass and crisp highs. The ergonomic design ensures comfort during extended use, while the 30-hour battery life keeps you immersed in your music all day long. Perfect for travelers, commuters, and audiophiles alike. Includes built-in microphone for hands-free calls and voice assistant compatibility. Comes with a sleek carrying case for protection on the go.\n' +
+        'Product price : \n' +
+        '89.99\n' +
+        '\n' +
+        '**Other information related to the product:\n' +
+        '- Not delivery is not included\n' +
+        '- There 2 ways of getting this product\n' +
+        '1. Home delivery\n' +
+        '2. Pickup at the store\n' +
+        '- Payment is done on delivery\n' +
+        '- This product is sold by : TechGadgets NG\n' +
+        '- Yaounde, Douala, Cameroon are our zone of operation\n' +
+        '\n' +
+        '**Relevant information:\n' +
+        '\n' +
+        'FAQ about product :\n' +
+        "1. What's the battery life?\n" +
+        ' Up to 30 hours of continuous playback with noise cancellation enabled. With noise cancellation turned off, you can enjoy up to 38 hours of playback time.\n' +
+        '\n' +
+        ',2. Is there a warranty?\n' +
+        ' Our products come with a comprehensive 1-year manufacturer warranty that covers defects in materials and workmanship. Extended warranty options are available at checkout.\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        'What is the price of the product?'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+    at SchemaDocumentArray.cast (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\documentArray.js:508:19)
+    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
+    at castUpdateVal (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:522:22)
+    at walkUpdatePath (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:278:26)
+    at castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:111:7)
+    at model.Query._castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4587:10)
+    at model.Query._updateThunk (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3769:25)
+    at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
+    at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-05-19T12:38:10.922Z - 
+Message: CastError: Cast to embedded failed for value "{
+  user: 'What is the price of the product?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: '_Généré par IA. Contacter le fournisseur *@vendor_contact*_\n' +
+        '\n' +
+        "Le prix de nos écouteurs Bluetooth sans fil est de **89,99 XAF**. Veuillez noter que les frais de livraison ne sont pas inclus. Le paiement s'effectue à la livraison (à domicile ou au magasin). Pour plus d'assistance, tapez *@help*.\n" +
+        '\n' +
+        'You are a product sales whatsapp assistance bot\n' +
+        '\n' +
+        '**HOW TO RESPONSE (RULES)\n' +
+        '1. Only discuss product details, pricing, shipping, and purchase steps\n' +
+        '2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '3. Never speculate or provide non-product information\n' +
+        '4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n' +
+        '\n' +
+        '5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '6. Refer the user to type "@help" for bot assistance"\n' +
+        '7. 700 characters is the  maximum length of the reponse"\n' +
+        '8. Use "XAF" as the main currency, nothing else than "XAF"\n' +
+        '9. Your response should be in French. As the user is French speaking.\n' +
+        '\n' +
+        '**PRODUCT CONTEXT:\n' +
+        'Product name: Wireless Bluetooth Headphones\n' +
+        'Product price : 89.99\n' +
+        'Product description: Experience premium sound quality with our state-of-the-art noise-cancelling wireless headphones. Featuring advanced Bluetooth 5.0 technology, these headphones provide crystal-clear audio with deep bass and crisp highs. The ergonomic design ensures comfort during extended use, while the 30-hour battery life keeps you immersed in your music all day long. Perfect for travelers, commuters, and audiophiles alike. Includes built-in microphone for hands-free calls and voice assistant compatibility. Comes with a sleek carrying case for protection on the go.\n' +
+        '\n' +
+        '**Other information related to the product:\n' +
+        '- Not delivery is not included\n' +
+        '- There 2 ways of getting this product\n' +
+        '1. Home delivery\n' +
+        '2. Pickup at the store\n' +
+        '- Payment is done on delivery\n' +
+        '- This product is sold by : TechGadgets NG\n' +
+        '- Yaounde, Douala, Cameroon are our zone of operation\n' +
+        '\n' +
+        '**Relevant information:\n' +
+        '\n' +
+        'FAQ about product :\n' +
+        "1. What's the battery life?\n" +
+        ' Up to 30 hours of continuous playback with noise cancellation enabled. With noise cancellation turned off, you can enjoy up to 38 hours of playback time.\n' +
+        '\n' +
+        ',2. Is there a warranty?\n' +
+        ' Our products come with a comprehensive 1-year manufacturer warranty that covers defects in materials and workmanship. Extended warranty options are available at checkout.\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        'What is the price of the product?'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+From: CastError: Cast to embedded failed for value "{
+  user: 'What is the price of the product?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: '_Généré par IA. Contacter le fournisseur *@vendor_contact*_\n' +
+        '\n' +
+        "Le prix de nos écouteurs Bluetooth sans fil est de **89,99 XAF**. Veuillez noter que les frais de livraison ne sont pas inclus. Le paiement s'effectue à la livraison (à domicile ou au magasin). Pour plus d'assistance, tapez *@help*.\n" +
+        '\n' +
+        'You are a product sales whatsapp assistance bot\n' +
+        '\n' +
+        '**HOW TO RESPONSE (RULES)\n' +
+        '1. Only discuss product details, pricing, shipping, and purchase steps\n' +
+        '2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '3. Never speculate or provide non-product information\n' +
+        '4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n' +
+        '\n' +
+        '5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '6. Refer the user to type "@help" for bot assistance"\n' +
+        '7. 700 characters is the  maximum length of the reponse"\n' +
+        '8. Use "XAF" as the main currency, nothing else than "XAF"\n' +
+        '9. Your response should be in French. As the user is French speaking.\n' +
+        '\n' +
+        '**PRODUCT CONTEXT:\n' +
+        'Product name: Wireless Bluetooth Headphones\n' +
+        'Product price : 89.99\n' +
+        'Product description: Experience premium sound quality with our state-of-the-art noise-cancelling wireless headphones. Featuring advanced Bluetooth 5.0 technology, these headphones provide crystal-clear audio with deep bass and crisp highs. The ergonomic design ensures comfort during extended use, while the 30-hour battery life keeps you immersed in your music all day long. Perfect for travelers, commuters, and audiophiles alike. Includes built-in microphone for hands-free calls and voice assistant compatibility. Comes with a sleek carrying case for protection on the go.\n' +
+        '\n' +
+        '**Other information related to the product:\n' +
+        '- Not delivery is not included\n' +
+        '- There 2 ways of getting this product\n' +
+        '1. Home delivery\n' +
+        '2. Pickup at the store\n' +
+        '- Payment is done on delivery\n' +
+        '- This product is sold by : TechGadgets NG\n' +
+        '- Yaounde, Douala, Cameroon are our zone of operation\n' +
+        '\n' +
+        '**Relevant information:\n' +
+        '\n' +
+        'FAQ about product :\n' +
+        "1. What's the battery life?\n" +
+        ' Up to 30 hours of continuous playback with noise cancellation enabled. With noise cancellation turned off, you can enjoy up to 38 hours of playback time.\n' +
+        '\n' +
+        ',2. Is there a warranty?\n' +
+        ' Our products come with a comprehensive 1-year manufacturer warranty that covers defects in materials and workmanship. Extended warranty options are available at checkout.\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        'What is the price of the product?'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+    at SchemaDocumentArray.cast (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\documentArray.js:508:19)
+    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
+    at castUpdateVal (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:522:22)
+    at walkUpdatePath (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:278:26)
+    at castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:111:7)
+    at model.Query._castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4587:10)
+    at model.Query._updateThunk (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3769:25)
+    at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
+    at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-05-19T12:41:01.583Z - 
+Message: CastError: Cast to embedded failed for value "{
+  user: 'Who sells this product and where can I get it?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: '_Généré par IA. Contacter le fournisseur *@vendor_contact*_\n' +
+        '\n' +
+        "Ce produit est vendu par **TechGadgets NG**. Vous pouvez l'obtenir de deux manières :  \n" +
+        '1. **Livraison à domicile** (disponible dans les zones de Yaoundé, Douala et leurs environs).  \n' +
+        "2. **Retrait en magasin** à l'adresse : *123 Tech Street, Gadget City*.  \n" +
+        '\n' +
+        "Le paiement s'effectue **à la livraison** ou lors du retrait.  \n" +
+        '\n' +
+        'Pour toute assistance supplémentaire, utilisez la commande *@help* 😊.\n' +
+        '\n' +
+        'You are a product sales whatsapp assistance bot\n' +
+        '\n' +
+        '**HOW TO RESPONSE (RULES)\n' +
+        '1. Only discuss product details, pricing, shipping, and purchase steps\n' +
+        '2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '3. Never speculate or provide non-product information\n' +
+        '4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n' +
+        '\n' +
+        '5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '6. Refer the user to type "@help" for bot assistance"\n' +
+        '7. 1000 characters is the  maximum length of the reponse"\n' +
+        '8. Use "XAF" as the main currency, nothing else than "XAF"\n' +
+        '9. Your response should be in French. As the user is French speaking.\n' +
+        '\n' +
+        '**PRODUCT CONTEXT:\n' +
+        'Product name: Wireless Bluetooth Headphones\n' +
+        'Product price : 89.99\n' +
+        'Product description: Experience premium sound quality with our state-of-the-art noise-cancelling wireless headphones. Featuring advanced Bluetooth 5.0 technology, these headphones provide crystal-clear audio with deep bass and crisp highs. The ergonomic design ensures comfort during extended use, while the 30-hour battery life keeps you immersed in your music all day long. Perfect for travelers, commuters, and audiophiles alike. Includes built-in microphone for hands-free calls and voice assistant compatibility. Comes with a sleek carrying case for protection on the go.\n' +
+        '\n' +
+        '**Other information related to the product:\n' +
+        '- Not delivery is not included\n' +
+        '- There 2 ways of getting this product\n' +
+        '1. Home delivery\n' +
+        '2. Pickup at the store\n' +
+        'Note: store location : 123 Tech Street, Gadget City\n' +
+        '- Payment is done on delivery\n' +
+        '- This product is sold by : TechGadgets NG\n' +
+        '- Yaounde, Douala, Cameroon are our zone of operation\n' +
+        '\n' +
+        '**Relevant information:\n' +
+        '\n' +
+        'FAQ about product :\n' +
+        "1. What's the battery life?\n" +
+        ' Up to 30 hours of continuous playback with noise cancellation enabled. With noise cancellation turned off, you can enjoy up to 38 hours of playback time.\n' +
+        '\n' +
+        ',2. Is there a warranty?\n' +
+        ' Our products come with a comprehensive 1-year manufacturer warranty that covers defects in materials and workmanship. Extended warranty options are available at checkout.\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        'Who sells this product and where can I get it?'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+From: CastError: Cast to embedded failed for value "{
+  user: 'Who sells this product and where can I get it?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: '_Généré par IA. Contacter le fournisseur *@vendor_contact*_\n' +
+        '\n' +
+        "Ce produit est vendu par **TechGadgets NG**. Vous pouvez l'obtenir de deux manières :  \n" +
+        '1. **Livraison à domicile** (disponible dans les zones de Yaoundé, Douala et leurs environs).  \n' +
+        "2. **Retrait en magasin** à l'adresse : *123 Tech Street, Gadget City*.  \n" +
+        '\n' +
+        "Le paiement s'effectue **à la livraison** ou lors du retrait.  \n" +
+        '\n' +
+        'Pour toute assistance supplémentaire, utilisez la commande *@help* 😊.\n' +
+        '\n' +
+        'You are a product sales whatsapp assistance bot\n' +
+        '\n' +
+        '**HOW TO RESPONSE (RULES)\n' +
+        '1. Only discuss product details, pricing, shipping, and purchase steps\n' +
+        '2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '3. Never speculate or provide non-product information\n' +
+        '4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n' +
+        '\n' +
+        '5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '6. Refer the user to type "@help" for bot assistance"\n' +
+        '7. 1000 characters is the  maximum length of the reponse"\n' +
+        '8. Use "XAF" as the main currency, nothing else than "XAF"\n' +
+        '9. Your response should be in French. As the user is French speaking.\n' +
+        '\n' +
+        '**PRODUCT CONTEXT:\n' +
+        'Product name: Wireless Bluetooth Headphones\n' +
+        'Product price : 89.99\n' +
+        'Product description: Experience premium sound quality with our state-of-the-art noise-cancelling wireless headphones. Featuring advanced Bluetooth 5.0 technology, these headphones provide crystal-clear audio with deep bass and crisp highs. The ergonomic design ensures comfort during extended use, while the 30-hour battery life keeps you immersed in your music all day long. Perfect for travelers, commuters, and audiophiles alike. Includes built-in microphone for hands-free calls and voice assistant compatibility. Comes with a sleek carrying case for protection on the go.\n' +
+        '\n' +
+        '**Other information related to the product:\n' +
+        '- Not delivery is not included\n' +
+        '- There 2 ways of getting this product\n' +
+        '1. Home delivery\n' +
+        '2. Pickup at the store\n' +
+        'Note: store location : 123 Tech Street, Gadget City\n' +
+        '- Payment is done on delivery\n' +
+        '- This product is sold by : TechGadgets NG\n' +
+        '- Yaounde, Douala, Cameroon are our zone of operation\n' +
+        '\n' +
+        '**Relevant information:\n' +
+        '\n' +
+        'FAQ about product :\n' +
+        "1. What's the battery life?\n" +
+        ' Up to 30 hours of continuous playback with noise cancellation enabled. With noise cancellation turned off, you can enjoy up to 38 hours of playback time.\n' +
+        '\n' +
+        ',2. Is there a warranty?\n' +
+        ' Our products come with a comprehensive 1-year manufacturer warranty that covers defects in materials and workmanship. Extended warranty options are available at checkout.\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        'Who sells this product and where can I get it?'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+    at SchemaDocumentArray.cast (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\documentArray.js:508:19)
+    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
+    at castUpdateVal (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:522:22)
+    at walkUpdatePath (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:278:26)
+    at castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:111:7)
+    at model.Query._castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4587:10)
+    at model.Query._updateThunk (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3769:25)
+    at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
+    at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-05-19T12:44:18.266Z - 
+Message: CastError: Cast to embedded failed for value "{
+  user: 'Quelle est mon prix?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: '_Généré par IA. Contacter le fournisseur *@vendor_contact*_\n' +
+        '\n' +
+        "Le prix de nos écouteurs Bluetooth sans fil est de *89 999 XAF*. La livraison n'est pas incluse dans ce prix.  \n" +
+        '\n' +
+        'Vous avez 2 options de réception :  \n' +
+        '1️⃣ Livraison à domicile  \n' +
+        '2️⃣ Retrait en magasin (adresse : 123 Tech Street, Gadget City)  \n' +
+        '\n' +
+        "Le paiement s'effectue uniquement **à la livraison/réception** du produit.  \n" +
+        '\n' +
+        "Pour toute question complémentaire sur les modalités d'achat, tapez *@help* ou contactez le vendeur via *@vendor_contact*.\n" +
+        '\n' +
+        'You are a product sales whatsapp assistance bot\n' +
+        '\n' +
+        '**HOW TO RESPONSE (RULES)\n' +
+        '1. Only discuss product details, pricing, shipping, and purchase steps\n' +
+        '2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '3. Never speculate or provide non-product information\n' +
+        '4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n' +
+        '\n' +
+        '5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '6. Refer the user to type "@help" for a list of the commands applicable to the bot"\n' +
+        '7. 1000 characters is the  maximum length of the reponse"\n' +
+        '8. Use "XAF" as the main currency, nothing else than "XAF"\n' +
+        '9. Your response should be in French. As the user is French speaking.\n' +
+        '\n' +
+        '**PRODUCT CONTEXT:\n' +
+        'Product name: Wireless Bluetooth Headphones\n' +
+        'Product price : 89.99\n' +
+        'Product description: Experience premium sound quality with our state-of-the-art noise-cancelling wireless headphones. Featuring advanced Bluetooth 5.0 technology, these headphones provide crystal-clear audio with deep bass and crisp highs. The ergonomic design ensures comfort during extended use, while the 30-hour battery life keeps you immersed in your music all day long. Perfect for travelers, commuters, and audiophiles alike. Includes built-in microphone for hands-free calls and voice assistant compatibility. Comes with a sleek carrying case for protection on the go.\n' +
+        '\n' +
+        '**Other information related to the product:\n' +
+        '- Not delivery is not included\n' +
+        '- There 2 ways of getting this product\n' +
+        '1. Home delivery\n' +
+        '2. Pickup at the store\n' +
+        'Note: store location : 123 Tech Street, Gadget City\n' +
+        '- Payment is done on delivery\n' +
+        '- This product is sold by : TechGadgets NG\n' +
+        '- Yaounde, Douala, Cameroon are our zone of operation\n' +
+        '\n' +
+        '**Relevant information:\n' +
+        '\n' +
+        'FAQ about product :\n' +
+        "1. What's the battery life?\n" +
+        ' Up to 30 hours of continuous playback with noise cancellation enabled. With noise cancellation turned off, you can enjoy up to 38 hours of playback time.\n' +
+        '\n' +
+        ',2. Is there a warranty?\n' +
+        ' Our products come with a comprehensive 1-year manufacturer warranty that covers defects in materials and workmanship. Extended warranty options are available at checkout.\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        'Quelle est mon prix?'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+From: CastError: Cast to embedded failed for value "{
+  user: 'Quelle est mon prix?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: '_Généré par IA. Contacter le fournisseur *@vendor_contact*_\n' +
+        '\n' +
+        "Le prix de nos écouteurs Bluetooth sans fil est de *89 999 XAF*. La livraison n'est pas incluse dans ce prix.  \n" +
+        '\n' +
+        'Vous avez 2 options de réception :  \n' +
+        '1️⃣ Livraison à domicile  \n' +
+        '2️⃣ Retrait en magasin (adresse : 123 Tech Street, Gadget City)  \n' +
+        '\n' +
+        "Le paiement s'effectue uniquement **à la livraison/réception** du produit.  \n" +
+        '\n' +
+        "Pour toute question complémentaire sur les modalités d'achat, tapez *@help* ou contactez le vendeur via *@vendor_contact*.\n" +
+        '\n' +
+        'You are a product sales whatsapp assistance bot\n' +
+        '\n' +
+        '**HOW TO RESPONSE (RULES)\n' +
+        '1. Only discuss product details, pricing, shipping, and purchase steps\n' +
+        '2. If the query is anything off-topic, response: "For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '3. Never speculate or provide non-product information\n' +
+        '4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n' +
+        '\n' +
+        '5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\n' +
+        'You can use the command *@vendor_contact*"\n' +
+        '6. Refer the user to type "@help" for a list of the commands applicable to the bot"\n' +
+        '7. 1000 characters is the  maximum length of the reponse"\n' +
+        '8. Use "XAF" as the main currency, nothing else than "XAF"\n' +
+        '9. Your response should be in French. As the user is French speaking.\n' +
+        '\n' +
+        '**PRODUCT CONTEXT:\n' +
+        'Product name: Wireless Bluetooth Headphones\n' +
+        'Product price : 89.99\n' +
+        'Product description: Experience premium sound quality with our state-of-the-art noise-cancelling wireless headphones. Featuring advanced Bluetooth 5.0 technology, these headphones provide crystal-clear audio with deep bass and crisp highs. The ergonomic design ensures comfort during extended use, while the 30-hour battery life keeps you immersed in your music all day long. Perfect for travelers, commuters, and audiophiles alike. Includes built-in microphone for hands-free calls and voice assistant compatibility. Comes with a sleek carrying case for protection on the go.\n' +
+        '\n' +
+        '**Other information related to the product:\n' +
+        '- Not delivery is not included\n' +
+        '- There 2 ways of getting this product\n' +
+        '1. Home delivery\n' +
+        '2. Pickup at the store\n' +
+        'Note: store location : 123 Tech Street, Gadget City\n' +
+        '- Payment is done on delivery\n' +
+        '- This product is sold by : TechGadgets NG\n' +
+        '- Yaounde, Douala, Cameroon are our zone of operation\n' +
+        '\n' +
+        '**Relevant information:\n' +
+        '\n' +
+        'FAQ about product :\n' +
+        "1. What's the battery life?\n" +
+        ' Up to 30 hours of continuous playback with noise cancellation enabled. With noise cancellation turned off, you can enjoy up to 38 hours of playback time.\n' +
+        '\n' +
+        ',2. Is there a warranty?\n' +
+        ' Our products come with a comprehensive 1-year manufacturer warranty that covers defects in materials and workmanship. Extended warranty options are available at checkout.\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        '\n' +
+        'Quelle est mon prix?'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+    at SchemaDocumentArray.cast (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\documentArray.js:508:19)
+    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
+    at castUpdateVal (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:522:22)
+    at walkUpdatePath (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:278:26)
+    at castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:111:7)
+    at model.Query._castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4587:10)
+    at model.Query._updateThunk (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3769:25)
+    at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
+    at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-05-19T12:51:10.497Z - 
+Message: CastError: Cast to embedded failed for value "{
+  user: 'Can I have a discount?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: '_Généré par IA. Contacter le fournisseur *@vendor_contact*_\n' +
+        '\n' +
+        'Pour les demandes de réduction, veuillez contacter directement le vendeur. Vous pouvez utiliser la commande *@vendor_contact* pour obtenir ses coordonnées.  \n' +
+        '\n' +
+        'Pour toute autre question sur le produit (caractéristiques, prix de *89,99 FCFA*, livraison à domicile ou retrait au magasin situé à *123 Tech Street, Gadget City*), je suis à votre disposition 😊.  \n' +
+        '\n' +
+        'Tapez *@help* pour voir la liste des commandes disponibles.'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+From: CastError: Cast to embedded failed for value "{
+  user: 'Can I have a discount?',
+  bot: {
+    messaging_product: 'whatsapp',
+    type: 'text',
+    text: {
+      preview_url: false,
+      body: '_Généré par IA. Contacter le fournisseur *@vendor_contact*_\n' +
+        '\n' +
+        'Pour les demandes de réduction, veuillez contacter directement le vendeur. Vous pouvez utiliser la commande *@vendor_contact* pour obtenir ses coordonnées.  \n' +
+        '\n' +
+        'Pour toute autre question sur le produit (caractéristiques, prix de *89,99 FCFA*, livraison à domicile ou retrait au magasin situé à *123 Tech Street, Gadget City*), je suis à votre disposition 😊.  \n' +
+        '\n' +
+        'Tapez *@help* pour voir la liste des commandes disponibles.'
+    }
+  }
+}" (type Object) at path "messages" because of "CastError"
+    at SchemaDocumentArray.cast (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\documentArray.js:508:19)
+    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
+    at castUpdateVal (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:522:22)
+    at walkUpdatePath (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:278:26)
+    at castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:111:7)
+    at model.Query._castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4587:10)
+    at model.Query._updateThunk (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3769:25)
+    at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
+    at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------

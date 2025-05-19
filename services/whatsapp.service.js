@@ -6,7 +6,7 @@ import { Common } from './common.service.js';
 import { NotificationService } from "./notification.service.js";
 import { Resp } from './response.service.js';
 import bcrypt from 'bcrypt';
-import { textMessage } from "./message.service.js";
+import { languageMessage, textMessage } from "./message.service.js";
 import got from "got";
 import { CodeExecutor } from "./waCodeExecutor.service.js";
 import redis from 'redis';
@@ -37,6 +37,7 @@ export class WhatsappService extends WhatsAppMessageParser {
     set user(newUser) {
         this._user = newUser;
         this.codeEx.user = newUser;
+        return this._user
     }
 
     async isNewMessage(messagesId) {
@@ -63,7 +64,7 @@ export class WhatsappService extends WhatsAppMessageParser {
         }
         const response = await got.post(url, {
             headers,
-            json: { ...message, to },
+            json: { ...message, ...(to ? { to } : {}) },
             throwHttpErrors: false
         }).json();
 
@@ -101,7 +102,27 @@ export class WhatsappService extends WhatsAppMessageParser {
     }
 
     async handleMessage(code, content) {
+        // save the product context
+        if (code === 'product') {
+            await this.codeEx.updateConversationCode({
+                customerNumber: this._user.phone,
+                code,
+                content: typeof content === 'string' ? content : JSON.stringify(content),
+            })
+        }
+
+        // ask user language is default or non
+        if ((!this._user.lang || this._user.lang === 'dfault') && code !== 'lang') {
+            return await this.sendMessage(this._user.phone, languageMessage);
+        }
+
         const { error, data } = await this.codeEx[code](code, content);
+
+        console.log(code === 'ai' ? data.text.body : error ? error : null)
+        console.log({ code })
+        // saved the conversion
+        await this.codeEx.savedUserConversation({ whatsapp: this._user.phone, message: content, response: code === 'ai' ? data.text.body : error ? error : null })
+
         if (error) {
             throw new Error(data);
         } else {
@@ -115,32 +136,4 @@ export class WhatsappService extends WhatsAppMessageParser {
             return await this.sendMessage(this._user.phone, data);
         }
     }
-
-    async handleTextMessage(body) {
-        const { code, content, error } = super.parse(body);
-        if (error) {
-            throw new Error(code);
-        } else {
-
-        }
-    }
 }
-
-// Example Usage:
-// const parser = new WhatsAppMessageParser();
-
-// // Test cases
-// const testMessages = [
-//   '@product:PROABC123DUCT',
-//   '@address:123 Main St, Apt 4B',
-//   '@name:John Doe',
-//   '@tel:+2347031234567',
-//   '@interested',
-//   '@more_option',
-//   '@faq:1',
-//   '@invalid:command'
-// ];
-
-// testMessages.forEach(msg => {
-//   console.log(msg, '=>', parser.parse(msg));
-// });
