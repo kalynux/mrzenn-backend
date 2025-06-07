@@ -74,6 +74,7 @@ app.use(
             'Content-Type',
             'Authorization',
             'Content-Length',
+            'Set-Cookie'
         ],
         exposedHeaders: ['token'],
         methods: 'GET, POST, PUT, DELETE, PATCH',
