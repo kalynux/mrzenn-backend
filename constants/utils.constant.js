@@ -18,7 +18,7 @@ export const agentRefreshTokenExpireIn = '2h';
 export const refreshTokenExpireIn = '32d';
 export const tokenCookieProps = {
     httpOnly: true,
-    domain: `www.${appInfo.client_domain}`,
+    domain: `onrender.com`,
     path: '/',
     sameSite: 'none',
     secure: true,

@@ -6,5 +6,6 @@ zfunctions.json
 zz**
 ssl/
 **.trash.js
-**.txt
+*.txt
+logs/
 
