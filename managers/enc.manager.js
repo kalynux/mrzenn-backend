@@ -1,11 +1,11 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
-import { refreshTokenExpireIn, tokenExpireIn } from '../constants/utils.constant.js';
+import { agentRefreshTokenExpireIn, refreshTokenExpireIn, tokenExpireIn } from '../constants/utils.constant.js';
 dotenv.config();
 
 class ENC {
-    constructor() {}
+    constructor() { }
 
     signToken(data) {
         return jwt.sign(data, process.env.TOKEN_ENCRYPTION_KEY, {
@@ -48,6 +48,20 @@ class ENC {
         // 
         const accessToken = this.signRefreshToken({ userId, role, valid: true });
         return accessToken;
+    }
+
+    encryptData({ data, key, expires }) {
+        const token = jwt.sign(data, key || process.env.SIMPLE_ENCRYPTION_KEY, { expiresIn: expires || '10m' });
+        return token
+    }
+
+    decryptData({ data, key }) {
+        try {
+            const info = jwt.verify(data, key || process.env.SIMPLE_ENCRYPTION_KEY);
+            return info;
+        } catch (error) {
+            return false;
+        }
     }
 }
 

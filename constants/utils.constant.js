@@ -1,19 +1,24 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
+export const isProd = process.env.NODE_ENV === 'production'
+
 export const appInfo = {
     name: process.env.APP_NAME,
     version: process.env.APP_VERSION,
-    port: process.env.PORT,
+    port: process.env[isProd ? 'PORT' : 'PORT_DEV'],
     env: process.env.NODE_ENV,
-    client_url: process.env.CLIENT_URL,
+    client_url: process.env[isProd ? 'CLIENT_URL_PROD' : 'CLIENT_URL'],
+    client_ip: process.env[isProd ? 'CLIENT_IP_PROD' : 'CLIENT_IP'],
+    client_domain: process.env[isProd ? 'CLIENT_DOMAIN_PROD' : 'CLIENT_DOMAIN'],
 }
 
 export const tokenExpireIn = '10m';
+export const agentRefreshTokenExpireIn = '2h';
 export const refreshTokenExpireIn = '32d';
 export const tokenCookieProps = {
     httpOnly: true,
-    domain: 'localhost',
+    domain: appInfo.client_domain,
     path: '/',
     sameSite: 'strict',
     secure: true,

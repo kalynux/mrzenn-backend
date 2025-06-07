@@ -2,6 +2,7 @@ import express from 'express';
 import {
     authEnd,
     loginEnd,
+    logoutUserEnd,
     registerEnd,
 } from '../controllers/auth.controller.js';
 import { checkUserInfo, checkUserLoginInfo } from '../middlewares/checker.midware.js';
@@ -13,6 +14,7 @@ const router = express.Router();
 router.post('/register', checkUserInfo, registerEnd);
 router.post('/login', checkUserLoginInfo, loginEnd);
 router.post('/auth-user', authStrictToken, authEnd);
+router.post('/logout', logoutUserEnd);
 // router.post('/auth-user', authStrictToken, (req, res) => res.send("VAlID"));
 
 // google authentication routes

@@ -103,6 +103,7 @@ export class WhatsappService extends WhatsAppMessageParser {
 
     async handleMessage(code, content) {
         // save the product context
+        // necessary as although we have ont yet done a query to get teh actual product we will have the code for next query
         if (code === 'product') {
             await this.codeEx.updateConversationCode({
                 customerNumber: this._user.phone,
@@ -111,17 +112,17 @@ export class WhatsappService extends WhatsAppMessageParser {
             })
         }
 
-        // ask user language is default or non
+        // ask user language if default or non
         if ((!this._user.lang || this._user.lang === 'dfault') && code !== 'lang') {
             return await this.sendMessage(this._user.phone, languageMessage);
         }
 
         const { error, data } = await this.codeEx[code](code, content);
 
-        console.log(code === 'ai' ? data.text.body : error ? error : null)
+        console.log(error, data)
         console.log({ code })
         // saved the conversion
-        await this.codeEx.savedUserConversation({ whatsapp: this._user.phone, message: content, response: code === 'ai' ? data.text.body : error ? error : null })
+        await this.codeEx.savedUserConversation({ message: `@${code}${content && ':' + content}`, response: !error && code === 'ai' ? data.text.body : data, type: error ? 'error' : code === 'ai' ? code : undefined })
 
         if (error) {
             throw new Error(data);

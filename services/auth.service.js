@@ -12,6 +12,7 @@ import { Resp } from './response.service.js';
 import { UserService } from './user.service.js';
 import bcrypt from 'bcrypt';
 import Validation from '../managers/validation.manager.js';
+import redisClient from "../managers/redis.manager.js";
 
 // const redisClient = new Redis({ enableOfflineQueue: false, db: REDIS_DB.loggingAttempts });
 
@@ -46,19 +47,8 @@ export class AuthService {
         this.users = new UserService();
         this.db = new DBManager();
         this.validation = new Validation();
+        this.redis = redisClient
     }
-
-    get roleSpecificRequirements() {
-        return {
-            [ROLE.ADMIN]: { requiresPassword: true, requiresStore: true },
-            [ROLE.ASSISTANT]: { requiresPassword: true, requiresStore: true },
-            [ROLE.DELIVERY_AGENT]: { requiresPassword: false, requiresStore: false },
-            [ROLE.SUPER_ADMIN]: { requiresPassword: true, requiresStore: false },
-            [ROLE.SUPER_ASSISTANT]: { requiresPassword: true, requiresStore: false },
-            [ROLE.USER]: { requiresPassword: false, requiresStore: false },
-            [false || undefined]: { requiresPassword: false, requiresStore: false }
-        }
-    };
 
     getUsernameIPkey(name, ip) {
         return `${name}_${ip}`;
@@ -68,38 +58,15 @@ export class AuthService {
         return new Promise((resolve, reject) => {
             // Try to login the user first
             this.login({ req, res }).then(async (response) => {
-                if (response.code === errors.auth.notFound.code) {
-                    console.log(response.code);
-                    console.log('Registration has STARTED');
+                try {
+                    if (response.code === errors.auth.notFound.code) {
 
-                    // Registration starts
-                    const { agreeToTerms, password, role: userRole, primaryPhone, storeCode: p_storeCode, storeId: p_storeId } = req.cleanData;
-                    const userInput = req.cleanData;
-                    const modelName = this.common.getCollectionForRole[userRole];
+                        // Registration starts
+                        const { agreeToTerms, password, role: userRole } = req.cleanUserData;
+                        const modelName = this.common.getCollectionForRole[userRole];
 
-                    // Check agreeToTerms
-                    if (!!!agreeToTerms)
-                        return resolve(this.resp.getRes(this.resp.getError('auth', 'terms')));
-
-                    // Validate primaryPhone
-                    if (!!!primaryPhone)
-                        return resolve(this.resp.getRes(this.resp.getError('userDetails', 'primaryPhone')));
-
-                    // Check role-specific requirements
-                    if (this.roleSpecificRequirements[userRole]) {
-                        const { requiresPassword, requiresStore } = this.roleSpecificRequirements[userRole];
-
-                        // Validate password if required
-                        if (requiresPassword) {
-                            if (!password)
-                                return resolve(this.resp.getRes(this.resp.getError('userDetails', 'passwordRequired')));
-                        }
-
-                        // Validate store information if required
-                        if (requiresStore) {
-                            if (!p_storeCode || !p_storeId)
-                                return resolve(this.resp.getRes(this.resp.getError('userDetails', 'storeInfo')));
-                        }
+                        // Check agreeToTerms
+                        if (!agreeToTerms) return this.resp.getRes(this.resp.getError('auth', 'terms'));
 
                         // Hash password if provided
                         const userPass = password ? await bcrypt.hash(password, 12) : null;
@@ -107,7 +74,7 @@ export class AuthService {
                         // Save User
                         const { status, data } = await this.db.save({
                             modelName,
-                            data: { ...userInput, password: userPass }, // password can be null if not required
+                            data: { ...req.cleanUserData, password: userPass },
                         });
 
                         // Handle save errors
@@ -129,38 +96,18 @@ export class AuthService {
                             return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                         }
 
-
-                        const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, isActive } = data;
+                        const { _id: userId, name, role, email, whatsapp, isVerify, isActive } = data;
 
                         // Prepare payload for token, including storeId and storeCode if they exist
                         const tokenPayload = {
                             userId,
+                            name,
                             role,
                             email,
-                            primaryPhone,
-                            ...(storeId && storeCode ? { storeId, storeCode } : {}),
-                            ...(firstName ? { firstName } : {}),
-                            ...(lastName ? { lastName } : {}),
-                            ...(nickName ? { nickName } : {}),
-                            ...(userName ? { userName } : {}),
-                            ...(isActive ? { isActive } : {}),
-
+                            whatsapp,
+                            isVerify,
+                            isActive,
                         };
-
-                        // const token = enc.signToken(tokenPayload);
-                        // res.local = { name: 'token', token, props: tokenCookieProps };
-
-                        // const accessToken = enc.signRefreshToken({
-                        //     userId,
-                        //     role,
-                        //     valid: true,
-                        // });
-
-                        // res.access = {
-                        //     name: 'accessToken',
-                        //     token: accessToken,
-                        //     props: tokenCookieProps,
-                        // };
 
                         const token = enc.signToken(tokenPayload);
                         res.accessToken = { name: 'token', token, props: tokenCookieProps };
@@ -177,110 +124,166 @@ export class AuthService {
                             props: tokenCookieProps,
                         };
 
-                        if (data) {
-                            data.password = null; // Remove password from the response
-                        }
-
-                        const { password: savedPassword, ...dataToSend } = data
-
+                        const dataToSend = data.toObject()
+                        delete dataToSend.password
                         return resolve(this.resp.getRes(dataToSend));
                     } else {
-                        return resolve(
-                            this.resp.getRes(this.resp.getError('userDetails', 'register'))
-                        );
+                        return resolve(response);
                     }
-                } else {
-                    return resolve(response);
+                } catch (error) {
+                    reject(error)
                 }
-            });
+            }).catch(error => reject(error));
         });
     }
 
     login({ req, res, type = null }) {
         return new Promise(async (resolve, reject) => {
-            const { password, role, ...userInput } = req.cleanLData;
-            const modelName = this.common.getCollectionForRole[role];
-            const { status, data } = await this.db.getOne({
-                modelName,
-                filters: userInput,
-                restrictions: this.restrictions,
-            });
-
-            if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
-
-            if (data && data._id) {
-                // User must provide a password if one exists in the database
-                if (data.password) {
-                    if (!password) {
-                        return resolve(this.resp.getRes(this.resp.getError('auth', 'password')));
-                    }
-
-                    // Compare the provided password with the hashed password
-                    const verifiedPassword = await bcrypt.compare(password, data.password);
-                    if (!verifiedPassword) {
-                        return resolve(this.resp.getRes(this.resp.getError('auth', 'wrongPassword')));
-                    }
-                }
-
-                const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, isActive } = data;
-
-                // Prepare payload for token, including storeId and storeCode if they exist
-                const tokenPayload = {
-                    userId,
-                    role,
-                    email,
-                    primaryPhone,
-                    ...(storeId && storeCode ? { storeId, storeCode } : {}),
-                    ...(firstName ? { firstName } : {}),
-                    ...(lastName ? { lastName } : {}),
-                    ...(nickName ? { nickName } : {}),
-                    ...(userName ? { userName } : {}),
-                    ...(isActive ? { isActive } : {}),
-
-                };
-
-                const token = enc.signToken(tokenPayload);
-                res.accessToken = { name: 'token', token, props: tokenCookieProps };
-
-                const refreshToken = enc.signRefreshToken({
-                    userId,
-                    role,
-                    valid: true,
+            try {
+                const { password, role, ...userInput } = req.cleanLoginUserData;
+                const modelName = this.common.getCollectionForRole[role];
+                const { status, data } = await this.db.getOne({
+                    modelName,
+                    filters: userInput,
+                    restrictions: this.restrictions,
                 });
 
-                res.refreshToken = {
-                    name: 'refreshToken',
-                    token: refreshToken,
-                    props: tokenCookieProps,
-                };
+                if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
 
-                // Remove password from response data
-                data && data.password && (data.password = null);
-                const { password: savedPassword, ...dataToSend } = data
+                if (data && data._id) {
+                    // User must provide a password if one exists in the database
+                    if (data.password) {
+                        if (!password) {
+                            return resolve(this.resp.getRes(this.resp.getError('auth', 'password')));
+                        }
 
-                resolve(this.resp.getRes(dataToSend));
+                        // Compare the provided password with the hashed password
+                        const verifiedPassword = await bcrypt.compare(password, data.password);
+                        if (!verifiedPassword) {
+                            return resolve(this.resp.getRes(this.resp.getError('auth', 'wrongPassword')));
+                        }
+                    }
 
-            } else {
-                console.log('NOT FOUND');
-                resolve(this.resp.getRes(this.resp.getError('auth', 'notFound')));
+                    const { _id: userId, name, role, email, whatsapp, isVerify, isActive } = data;
+
+                    // Prepare payload for token, including storeId and storeCode if they exist
+                    const tokenPayload = {
+                        userId,
+                        name,
+                        role,
+                        email,
+                        whatsapp,
+                        isVerify,
+                        isActive,
+                    };
+
+                    const token = enc.signToken(tokenPayload);
+                    res.accessToken = { name: 'token', token, props: tokenCookieProps };
+
+                    const refreshToken = enc.signRefreshToken({
+                        userId,
+                        role,
+                        valid: true,
+                    });
+
+                    res.refreshToken = {
+                        name: 'refreshToken',
+                        token: refreshToken,
+                        props: tokenCookieProps,
+                    };
+
+                    // Remove password from response data
+                    data && data.password && (data.password = null);
+                    const { password: savedPassword, ...dataToSend } = data
+
+                    resolve(this.resp.getRes(dataToSend));
+
+                } else {
+                    resolve(this.resp.getRes(this.resp.getError('auth', 'notFound')));
+                }
+            } catch (error) {
+                error.message = `Error in login: ${error.message}`
+                reject(error)
             }
         });
     }
 
-    async isRegistered() {
-        const { email, primaryPhone, username } = this.req.body.params;
-        const userInput = this.common.removeEmptyInput({ email, primaryPhone, username });
+    // connectAgent({ req, res }) {
+    //     return new Promise(async (resolve, reject) => {
+    //         const { token, tel } = req.cleanConnectAgentInfo
+    //         try {
+    //             // check if token exist in redis
+    //             const key = `connect_agent:${token}`;
+    //             const exists = await this.redis.exists(key);
+    //             if (exists === 1) {
+    //                 const { whatsapp } = enc.decryptData({ data: token })
+    //                 if (whatsapp && whatsapp == tel) {
+    //                     const { status, data } = await this.db.getOne({
+    //                         modelName: COLLECTION.DELIVERY_AGENT,
+    //                         filters: { whatsapp },
+    //                         restrictions: this.restrictions,
+    //                     });
+    //                     if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
 
-        const { status, data } = await this.db.getOne({
-            modelName: COLLECTION.USERS,
-            filters: userInput,
-            restrictions: this.restrictions,
-        });
+    //                     if (data._id) {
+    //                         const { _id: userId, name, role, email, whatsapp, isVerify, isActive } = data;
+    //                         // Prepare payload for token, including storeId and storeCode if they exist
+    //                         const tokenPayload = {
+    //                             userId,
+    //                             name,
+    //                             role,
+    //                             email,
+    //                             whatsapp,
+    //                             isVerify,
+    //                             isActive,
+    //                         };
 
-        if (status === 'error' || this.utils.isEmpty(data)) return false;
+    //                         const token = enc.signToken(tokenPayload);
+    //                         res.accessToken = { name: 'token', token, props: tokenCookieProps };
 
-        return true;
-    }
+    //                         const refreshToken = enc.signRefreshToken({
+    //                             userId,
+    //                             role,
+    //                             valid: true,
+    //                         });
+
+    //                         res.refreshToken = {
+    //                             name: 'refreshToken',
+    //                             token: refreshToken,
+    //                             props: tokenCookieProps,
+    //                         };
+
+    //                         const { password, ...dataToSend } = data
+    //                         return resolve(this.resp.getRes(dataToSend));
+    //                     } else {
+    //                         const token = enc.signToken({ whatsapp });
+    //                         res.accessToken = { name: 'token', token, props: tokenCookieProps };
+
+    //                         return resolve(this.resp.getRes(data));
+    //                     }
+    //                 } else {
+    //                     return res.send(resp.getRes(resp.getError('auth', 'invalidToken')));
+    //                 }
+    //             } else {
+    //                 return res.send(resp.getRes(resp.getError('auth', 'expiredAgentToken')));
+    //             }
+
+
+    //             const { data, status } = await this.db.getOne({
+    //                 modelName: COLLECTION.DELIVERY_AGENT,
+    //                 filters: { agent_code },
+    //                 restrictions: { name: 1, language: 1, region: 1, delivery_fee: 1, isVerify: 1, logo: 1, isActive: 1 }
+    //             })
+
+    //             if (status === 'error') throw new Error(data ?? 'An unexpected error occured')
+
+    //             return resolve(this.resp.getRes({ message: data }));
+    //         } catch (error) {
+    //             error.message = `Error in getAgents: ${error.message}`;
+    //             reject(error);
+    //         }
+    //     })
+    // }
 
     socialLogin({ req, res }) {
         return new Promise((resolve, reject) => {
@@ -294,7 +297,7 @@ export class AuthService {
             // return res.send({ success, data, error });
 
             if (success && !!data) {
-                req['cleanData'] = data;
+                req['cleanUserData'] = data;
             } else {
                 return resolve(
                     this.resp.setCustomRes({
@@ -312,8 +315,8 @@ export class AuthService {
                 picture: avatar,
                 name: username,
             } = req.profile['_json'];
-            req['cleanData'] = {
-                ...req['cleanData'],
+            req['cleanUserData'] = {
+                ...req['cleanUserData'],
                 email,
                 firstName,
                 lastName,
@@ -330,7 +333,8 @@ export class AuthService {
 
     authUser({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { userId: _id, role: userRole } = req.refreshTokenInfo;
+            const { userId: _id, role: userRole } = req?.refreshTokenInfo || req?.authInfo;
+
 
             const modelName = this.common.getCollectionForRole[userRole];
             const { status, data } = await this.db.getOne({
@@ -341,35 +345,18 @@ export class AuthService {
 
             if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
 
-            const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, isActive } = data;
+            const { _id: userId, name, role, email, whatsapp, isVerify, isActive } = data;
 
             // Prepare payload for token, including storeId and storeCode if they exist
             const tokenPayload = {
                 userId,
+                name,
                 role,
                 email,
-                primaryPhone,
-                ...(storeId && storeCode ? { storeId, storeCode } : {}),
-                ...(firstName ? { firstName } : {}),
-                ...(lastName ? { lastName } : {}),
-                ...(nickName ? { nickName } : {}),
-                ...(userName ? { userName } : {}),
-                ...(isActive ? { isActive } : {}),
+                whatsapp,
+                isVerify,
+                isActive,
             };
-
-            // const token = enc.signToken(tokenPayload);
-            // res.local = { name: 'token', token, props: tokenCookieProps };
-
-            // const accessToken = enc.signRefreshToken({
-            //     userId,
-            //     role,
-            //     valid: true,
-            // });
-            // res.access = {
-            //     name: 'accessToken',
-            //     token: accessToken,
-            //     props: tokenCookieProps,
-            // };
 
             const token = enc.signToken(tokenPayload);
             res.accessToken = { name: 'token', token, props: tokenCookieProps };
@@ -425,7 +412,7 @@ export class AuthService {
         // use the below code when all set with REDIS DB
         return new Promise(async (resolve, reject) => {
             const ipAddr = req.ip;
-            const { username, primaryPhone, email, password } = req.cleanData;
+            const { username, primaryPhone, email, password } = req.cleanUserData;
             const input = primaryPhone || username || email;
             const usernameIPkey = this.getUsernameIPkey(input, ipAddr);
 

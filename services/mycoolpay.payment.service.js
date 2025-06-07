@@ -38,7 +38,7 @@ export class MyCoolPayService {
                 transaction_currency: paymentInfo?.currency || "XAF",
                 transaction_reason: paymentInfo?.reason || "Buying Gas Bottle at MrZenn",
                 app_transaction_ref: transRef,
-                customer_phone_number: paymentInfo.phone,
+                customer_phone_number: '+237672745831' || paymentInfo.phone,
                 customer_name: paymentInfo.name,
                 customer_email: paymentInfo?.email,
                 customer_lang: paymentInfo?.language || "en",
@@ -61,7 +61,6 @@ export class MyCoolPayService {
                     throwHttpErrors: false
                 }).json();
 
-                console.log("Payment initiated:", responseData);
 
                 resolve({ transData: data, responseData });
             } catch (error) {
@@ -152,7 +151,6 @@ export class MyCoolPayService {
                     throwHttpErrors: false
                 });
 
-                console.log('Payout successful:', responseData);
                 resolve({ transData: payload, responseData });
             } catch (error) {
                 console.error('Payout failed:', error.response ? error.response.body : error.message);

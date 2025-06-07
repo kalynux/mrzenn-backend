@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import { isProd } from "./utils.constant.js";
 dotenv.config();
 
 export const COLLECTION = {
@@ -18,15 +19,15 @@ export const COLLECTION = {
     ANALYSIS: 'Analysis', // done
     ORDER_LOGS: 'OrderLogs', // done
     LOGS: 'Logs', // done
+    DELIVERY_LOGS: 'DeliveryLogs', // done
     PRODUCTS: 'Products', // done
     CUSTOMERS: 'Customers', // done
+    ACTIVITY: 'Activity', // done
     VENDORS: 'Vendors', // done
     VENDORS_PLAN: 'VendorsPlan', // done
     PLANS: 'Plans', // done
     // ARCHIVE_ORDERS: 'ArchiveOrders',
 };
-
-export const isProd = process.env.NODE_ENV === 'production'
 
 export const DBINFO = {
     URI: process.env[isProd ? 'DB_URL_PROD' : 'DB_URL'],
@@ -41,8 +42,6 @@ export const ROLE = {
     DELIVERY_AGENT: "DELIVERY_AGENT",
     ASSISTANT: 'ASSISTANT',
     ADMIN: 'ADMIN',
-    SUPER_ADMIN: 'SUPER_ADMIN',
-    SUPER_ASSISTANT: 'SUPER_ASSISTANT',
 };
 
 // ORDER CONSTANTS
@@ -66,56 +65,33 @@ export const SHIPPING_METHOD = {
 
 export const ORDER_STATUS = {
     PENDING: "PENDING",
-    PROCESSING: "PROCESSING",
-    AWAITING: "AWAITING",
-    IN_TRANSIT: "IN_TRANSIT",
-    ON_RETURN: "ON_RETURN",
+    READ: "READ",
+    ON_THE_WAY: "ON_THE_WAY",
     DELIVERED: "DELIVERED",
-    COMPLETED: "COMPLETED",
     CANCELLED: "CANCELLED",
-}
-
-// TICKETS CONSTANTS
-// TICKETS CONSTANTS
-
-export const TICKET_SUBJECTS = {
-    payment: 'Payment Issue',
-    agentIssue: 'Delivery Agent Issue',
-    deliveryRrequirements: 'Delivery Requirements Issue',
-    information: 'Information Request',
-    other: 'Other'
-}
-
-export const TICKET_STATUS = {
-    OPEN: "OPEN",
-    IN_PROGRESS: "IN_PROGRESS",
-    RESOLVED: "RESOLVED",
-    CLOSED: "CLOSED",
     ON_HOLD: "ON_HOLD",
 }
 
-export const TICKET_PRIORITY = {
-    LOW: "LOW",
-    MEDIUM: "MEDIUM",
-    HIGH: "HIGH",
-    URGENT: "URGENT",
+export const PLAN_STATUS = {
+    ACTIVE: "ACTIVE",
+    INACTIVE: "INACTIVE",
+    EXPIRED: "EXPIRED",
 }
+
+export const PLAN_TYPE = {
+    FIX: "FIX",
+    AUTO: "AUTO",
+}
+
 
 // PAYMENT CONSTANTS
 // PAYMENT CONSTANTS
 
-export const PAYMENT_TYPE = {
-    ORDER: "ORDER",
-    CASHOUT: "CASHOUT",
-    REFUND: "REFUND",
-}
-
-export const MIN_PAYABLE_AMOUNT = 3000
+export const MIN_PAYABLE_AMOUNT = 1000
 
 export const PAYMENT_METHODS = {
     MOMO: "MOMO",
     OM: "OM",
-    CASH: "CASH",
     MOBILE: "MOBILE",
 }
 

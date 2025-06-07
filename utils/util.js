@@ -337,6 +337,12 @@ export default class Utility {
         return value;
     }
 
+    getShortText(text, length) {
+        if (typeof length !== 'number') throw new Error("Invalid length type passed in text shortener");
+
+        return text.length > length ? text.substring(0, (length - 3)) + '...' : text
+    }
+
     checkRequiredFields(fields, requiredFields) {
         // fields is and object
         // requiredFrields is an array of required fields
@@ -346,22 +352,15 @@ export default class Utility {
     }
 
     stringToBoolean(str) {
-        if (typeof str !== 'string') {
-            return false; // or throw an error, based on your use case
-        }
+        if (typeof str === "boolean") return str; // Already a boolean
+        if (typeof str !== "string") return false; // Non-strings → false
 
-        const trueValues = ['true', '1', 'yes', 'y'];
-        const falseValues = ['false', '0', 'no', 'n'];
-
-        str = str.toLowerCase().trim(); // Normalize the string
-
-        if (trueValues.includes(str)) {
-            return true;
-        } else if (falseValues.includes(str)) {
-            return false;
-        }
-
-        // Optional: Return null or a default value if the string does not match
-        return null; // or throw an error, or return false
+        str = str.trim().toLowerCase();
+        return (
+            str === "true" ||
+            str === "1" ||
+            str === "yes" ||
+            str === "on"
+        );
     }
 }

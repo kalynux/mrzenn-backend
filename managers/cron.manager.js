@@ -1,6 +1,6 @@
 import cron from "node-cron";
 import dotenv from "dotenv";
-import Queue from "bull";
+// import Queue from "bull";
 dotenv.config()
 
 export class CronManager {
@@ -69,29 +69,31 @@ export class CronManager {
     // }
 
     // In your Job class
-    async setJob({ queueName = "newJobQueue", data = {}, wait = 60 }) {
-        try {
-            if (typeof wait !== "number") throw new Error("Wait time must be a number");
-            if (typeof data !== "object") throw new Error("Data must be an object");
+    // async setJob({ queueName = "newJobQueue", data = {}, wait = 60 }) {
+    //     try {
+    //         if (typeof wait !== "number") throw new Error("Wait time must be a number");
+    //         if (typeof data !== "object") throw new Error("Data must be an object");
 
-            const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
+    //         const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
 
-            // add the job to the queue
-            const newJob = await queues.add(
-                { ...data },
-                { delay: wait * 1000 }
-            );
+    //         // add the job to the queue
+    //         const newJob = await queues.add(
+    //             { ...data },
+    //             { delay: wait * 1000 }
+    //         );
 
-            return newJob;
-        } catch (error) {
-            throw error;
-        }
-    }
+    //         return newJob;
+    //     } catch (error) {
+    //         throw error;
+    //     }
+    // }
 
-    findJobById({ queueName = "newJobs", jobId }) {
-        if (typeof jobId !== "string" || !jobId) return null
-        const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
-        return queues.getJob(jobId)
-    }
+    // findJobById({ queueName = "newJobs", jobId }) {
+    //     if (typeof jobId !== "string" || !jobId) return null
+    //     const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
+    //     return queues.getJob(jobId)
+    // }
+
+    
 
 }

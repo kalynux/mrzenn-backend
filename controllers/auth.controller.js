@@ -26,7 +26,6 @@ export async function registerEnd(req, res, next) {
 export async function loginEnd(req, res) {
     const auth = new AuthService();
     auth.checkLoginAttemp({ req, res }).then((response) => {
-        console.log(res.accessToken, res.refreshToken)
         if (res.accessToken) res.set(res.accessToken.name, res.accessToken.token);
         if (res.refreshToken) res.cookie(res.refreshToken.name, res.refreshToken.token, res.refreshToken.props);
         res.send(response);
@@ -38,11 +37,17 @@ export async function loginEnd(req, res) {
 export async function authEnd(req, res) {
     const auth = new AuthService();
     auth.authUser({ req, res }).then((response) => {
-        // if (res.local) res.set(res.local.name, res.local.token);
-        // if (res.access) res.cookie(res.access.name, res.access.token, res.access.props);
-
         if (res.accessToken) res.set(res.accessToken.name, res.accessToken.token);
         if (res.refreshToken) res.cookie(res.refreshToken.name, res.refreshToken.token, res.refreshToken.props);
+        res.send(response);
+    }).catch((err) => {
+        next(err);
+    });
+}
+
+export async function logoutUserEnd(req, res) {
+    const auth = new AuthService();
+    auth.logoutUser({ res }).then((response) => {
         res.send(response);
     }).catch((err) => {
         next(err);

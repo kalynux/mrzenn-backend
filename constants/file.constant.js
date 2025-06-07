@@ -1,25 +1,8 @@
 const fileProperties = {
-    bottle: {
+    product: {
         newFileProps: [
             {
-                field: 'images',
-                fileType: 'image',
-                allowedMimes: 'default',
-                isNew: false,
-                maxSize: 10 * 1024 * 1024,
-                maxNumber: 3,
-            },
-        ],
-        newFilePropsLimits: {
-            fileSize: 30 * 1024 * 1024,
-            files: 3,
-            headerPairs: 20,
-        }
-    },
-    store: {
-        newFileProps: [
-            {
-                field: 'logo',
+                field: 'image',
                 fileType: 'image',
                 allowedMimes: 'default',
                 isNew: false,
@@ -27,20 +10,21 @@ const fileProperties = {
                 maxNumber: 1,
             },
             {
-                field: 'banner',
+                field: 'gallery',
                 fileType: 'image',
                 allowedMimes: 'default',
                 isNew: false,
                 maxSize: 10 * 1024 * 1024,
-                maxNumber: 1,
+                maxNumber: 10,
             },
         ],
         newFilePropsLimits: {
-            fileSize: 10 * 1024 * 1024,
-            files: 2,
+            fileSize: 110 * 1024 * 1024,
+            files: 11,
             headerPairs: 20,
         }
     },
+    
 };
 
 export default fileProperties;

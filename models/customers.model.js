@@ -5,10 +5,9 @@ import { Common } from "../services/common.service.js";
 
 const customersSchema = new mongoose.Schema({
     name: { type: String },
-    language: { type: String },
+    language: { type: String, enum: ['en', 'fr'] },
     whatsapp: { type: String, required: true },
-    lastProduct: { type: String },
-    messages: [{ user: { type: String, required: true }, bot: { type: String } }]
+    lastProduct: { type: String, default: null },
 }, { timestamps: true });
 
 const Customers = mongoose.model(COLLECTION.CUSTOMERS, customersSchema);

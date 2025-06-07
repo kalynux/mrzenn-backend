@@ -1,2 +1,11 @@
 nodemon.json
 node_modules
+
+# from gitignore
+todo.txt
+**trash**
+zfunctions.json
+zz**
+ssl
+**.trash.js
+**.txt

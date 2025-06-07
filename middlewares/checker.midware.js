@@ -21,7 +21,7 @@ export function checkUserLoginInfo(req, res, next) {
     // }
 
     if (success && !!data) {
-        req['cleanLData'] = data;
+        req['cleanLoginUserData'] = data;
         next();
     } else {
         res.send(
@@ -35,20 +35,15 @@ export function checkUserLoginInfo(req, res, next) {
 };
 
 export function checkUserInfo(req, res, next) {
-    const isAssistant = req.body?.backAction && req.body?.backAction.toLowerCase().includes('assistant')
-    const isAgent = req.body?.backAction && req.body?.backAction.toLowerCase().includes('agent')
-    const preDefRole = isAssistant ? ROLE.ASSISTANT : isAgent ? ROLE.DELIVERY_AGENT : req.body.params?.role;
-    req.body.params = { ...req.body.params, ...(req.body.params?.role ? { role: preDefRole } : req.body.params?.role) }
-
     const { success, data, error } = validation.zIsValidRegistrationInput(
         req.body.params,
-        preDefRole
+        req.body.params?.role
     );
-    const { success: l_success, data: l_data, error: l_error } = validation.zIsValidLoginInput(req.body.params, preDefRole);
+    const { success: l_success, data: l_data, error: l_error } = validation.zIsValidLoginInput(req.body.params, req.body.params?.role);
 
     if (success && l_success && !!data && !!l_data) {
-        req['cleanData'] = data;
-        req['cleanLData'] = l_data;
+        req['cleanUserData'] = data;
+        req['cleanLoginUserData'] = l_data;
         next();
     } else {
         res.send(
@@ -81,6 +76,23 @@ export function checkUserUpdateInfo(req, res, next) {
     };
 };
 
+export function checkAgentCodeInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidAgentCodeInput(req.body.params);
+
+    if (success && !!data) {
+        req['cleanAgentCodeInfo'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error?.issues,
+                field: 'errors',
+            })
+        );
+    };
+};
+
 export function checkResetPassInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidResetPassInput(req.body.params);
 
@@ -97,29 +109,6 @@ export function checkResetPassInfo(req, res, next) {
         );
     };
 };
-
-export function checkSocialUserInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidRegistrationInput(
-        req.body.params,
-        req.body.params?.role
-    );
-
-    // return res.send({ success, data, error });
-
-    if (success && !!data) {
-        req['cleanData'] = data;
-        next();
-    } else {
-        res.send(
-            resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
-                message: error.issues,
-                field: 'errors',
-            })
-        );
-    }
-};
-
 
 export function checkUserIdInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidUserIdInput(req.body.params);
@@ -138,134 +127,22 @@ export function checkUserIdInfo(req, res, next) {
     }
 };
 
-// BOTTLES
-export function checkBottleInfo(req, res, next) {
-    const isNewBottle = req.body.backAction == "addBottles";
-
-    req.body.size = req.body.size ? Number(req.body.size) : undefined;
-    req.body.price = req.body.price ? Number(req.body.price) : undefined;
-
-    // req.body.currency = JSON.parse(req.body.currency);
-    req.body.sizeUnit = req.body.sizeUnit ? JSON.parse(req.body.sizeUnit) : isNewBottle ? {} : undefined;
-    req.body.currency = req.body.currency ? JSON.parse(req.body.currency) : isNewBottle ? {} : undefined;
-    req.body.images = req.body.images ? JSON.parse(req.body.images) : isNewBottle ? [] : undefined;
-    req.body.imagesToReplace = req.body.imagesToReplace ? JSON.parse(req.body.imagesToReplace) : isNewBottle ? [] : undefined;
-
-
-    const { success, data, error } = validation[isNewBottle ? 'zIsValidNewBottleInput' : 'zIsValidUpdateBottleInput'](req.body);
-
-    if (success && !!data) {
-        req['cleanBottleData'] = data;
-        next();
-    } else {
-        res.send(
-            resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
-                message: error.issues,
-                field: 'errors',
-            })
-        );
-    };
-};
-
-export function checkBottleIdInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidBottleIdInput(req.body.params);
-
-    if (success && !!data) {
-        req['cleanBottleIdData'] = data;
-        next();
-    } else {
-        res.send(
-            resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
-                message: error.issues,
-                field: 'errors',
-            })
-        );
-    };
-};
-
-export function checkBottleIdsInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidBottleIdsInput(req.body.params);
-
-    if (success && !!data) {
-        req['cleanBottleIdsData'] = data;
-        next();
-    } else {
-        res.send(
-            resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
-                message: error.issues,
-                field: 'errors',
-            })
-        );
-    };
-};
-
-// STORES
-export function checkStoreInfo(req, res, next) {
-
-    const isNewStore = req.body.backAction === "addStore";
-
+/////// PRODUCTS
+/////// PRODUCTS
+export function checkAddProductInfo(req, res, next) {
     // Parse and clean store data
-    req.body.params = req.body.params ? JSON.parse(req.body.params) : isNewStore ? {} : undefined;
-    req.body.location = req.body.location ? JSON.parse(req.body.location) : isNewStore ? {} : undefined;
-    req.body.paymentMethods = req.body.paymentMethods ? JSON.parse(req.body.paymentMethods) : isNewStore ? [] : undefined;
-    req.body.openingHours = req.body.openingHours ? JSON.parse(req.body.openingHours) : isNewStore ? [] : undefined;
-    req.body.servicesOffered = req.body.servicesOffered ? JSON.parse(req.body.servicesOffered) : isNewStore ? [] : undefined;
-    req.body.contactNumber = req.body.contactNumber ? JSON.parse(req.body.contactNumber) : isNewStore ? [] : undefined;
-    req.body.serviceFee = req.body.serviceFee ? Number(req.body.serviceFee) : isNewStore ? [] : undefined;
-    // req.body.imagesToReplace = req.body.imagesToReplace ? JSON.parse(req.body.imagesToReplace) : isNewStore ? [] : undefined;
-    req.body.replaceBanner = req.body.replaceBanner ? utils.stringToBoolean(req.body.replaceBanner) : false;
-    req.body.replaceLogo = req.body.replaceLogo ? utils.stringToBoolean(req.body.replaceLogo) : false;
 
+    req.body.isAvailable = req.body.isAvailable ? utils.stringToBoolean(req.body.isAvailable) : {};
+    req.body.hasDeliveryFee = req.body.hasDeliveryFee ? utils.stringToBoolean(req.body.hasDeliveryFee) : [];
+    req.body.deliveryMethods = req.body.deliveryMethods ? JSON.parse(req.body.deliveryMethods) : [];
+    req.body.paymentOptions = req.body.paymentOptions ? JSON.parse(req.body.paymentOptions) : [];
+    req.body.region = req.body.region ? JSON.parse(req.body.region) : [];
+    req.body.faqs = req.body.faqs ? JSON.parse(req.body.faqs) : [];
 
-    // Validate owner data (only for new store creation)
-    if (isNewStore) {
-        const { success: ownerSuccess, data: ownerData, error: ownerError } = validation.zIsValidStoreOwnerRegistrationInput(
-            req.body.params,
-            req.body.params?.role
-        );
-
-        if (!ownerSuccess) {
-            return res.send(
-                resp.setCustomRes({
-                    response: resp.getError('request', 'badRequest'),
-                    message: ownerError.issues,
-                    field: 'errors',
-                })
-            );
-        }
-        req['cleanOwnerData'] = ownerData; // Set cleanOwnerData if validation succeeds
-    };
-
-    // Validate store data
-    const { success: storeSuccess, data: storeData, error: storeError } = validation[
-        isNewStore ? 'zIsValidNewStoreInput' : 'zIsValidUpdateStoreInput'
-    ](req.body);
-
-    console.log("// BODY ///// BODY ///// BODY ////// BODY //");
-    console.log({ storeData });
-
-    if (storeSuccess) {
-        req['cleanStoreData'] = storeData; // Set cleanStoreData if validation succeeds
-        next();
-    } else {
-        res.send(
-            resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
-                message: storeError.issues,
-                field: 'errors',
-            })
-        );
-    };
-};
-
-export function checkStoreIdInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidStoreIdInput(req.body.params);
+    const { success, data, error } = validation.zIsValidAddProductInput(req.body);
 
     if (success && !!data) {
-        req['cleanStoreIdData'] = data;
+        req['cleanProductData'] = data;
         next();
     } else {
         res.send(
@@ -278,17 +155,24 @@ export function checkStoreIdInfo(req, res, next) {
     }
 };
 
+export function checkUpdateProductInfo(req, res, next) {
+    // Parse and clean store data
+    req.body.params = req.body.params ? JSON.parse(req.body.params) : undefined;
+    req.body.isAvailable = req.body.isAvailable ? utils.stringToBoolean(req.body.isAvailable) : undefined;
+    req.body.hasDeliveryFee = req.body.hasDeliveryFee ? utils.stringToBoolean(req.body.hasDeliveryFee) : undefined;
+    req.body.deliveryMethods = req.body.deliveryMethods ? JSON.parse(req.body.deliveryMethods) : undefined;
+    req.body.paymentOptions = req.body.paymentOptions ? JSON.parse(req.body.paymentOptions) : undefined;
+    req.body.region = req.body.region ? JSON.parse(req.body.region) : undefined;
+    req.body.faqs = req.body.faqs ? JSON.parse(req.body.faqs) : undefined;
+    req.body.imagesToRemove = req.body.imagesToRemove ? JSON.parse(req.body.imagesToRemove) : undefined;
+    // 
+    // req.body.replaceImage = req.body.replaceImage ? utils.stringToBoolean(req.body.replaceImage) : false;
+    // req.body.replaceGallery = req.body.replaceGallery ? utils.stringToBoolean(req.body.replaceGallery) : false;
 
-
-export function checkStoreBottleInfo(req, res, next) {
-    const isBulkUpdate = req.body.backAction === "updateAllBottles";
-
-    const { success, data, error } = validation[
-        isBulkUpdate ? 'zIsValidStoreBottlesInput' : 'zIsValidStoreSingleBottleInput'
-    ](req.body.params);
+    const { success, data, error } = validation.zIsValidUpdateProductInput(req.body);
 
     if (success && !!data) {
-        req['cleanStoreBottleData'] = data;
+        req['cleanProductData'] = data;
         next();
     } else {
         res.send(
@@ -301,12 +185,12 @@ export function checkStoreBottleInfo(req, res, next) {
     }
 };
 
-// ORDERS
-export function checkOrderIdInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidOrderIdInput(req.body.params);
+export function checkUpdateProductStateInfo(req, res, next) {
+
+    const { success, data, error } = validation.zIsValidUpdateProductInput(req.body.params);
 
     if (success && !!data) {
-        req['cleanOrderIdData'] = data;
+        req['cleanProductData'] = data;
         next();
     } else {
         res.send(
@@ -319,13 +203,11 @@ export function checkOrderIdInfo(req, res, next) {
     }
 };
 
-export function checkOrderInfo(req, res, next) {
-    const isNewOrder = req.body.backAction == "addOrders";
-
-    const { success, data, error } = validation[isNewOrder ? 'zIsValidNewOrderInput' : 'zIsValidUpdateOrderInput'](req.body.params);
+export function checkProductIdInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidProductIdInput(req.body.params);
 
     if (success && !!data) {
-        req['cleanOrderData'] = data;
+        req['cleanProductIdData'] = data;
         next();
     } else {
         res.send(
@@ -338,11 +220,13 @@ export function checkOrderInfo(req, res, next) {
     }
 };
 
-export function checkChangeOrderStatusInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidChangeOrderStatusInput(req.body.params);
+/////// DELIVERY
+/////// DELIVERY
+export function checkDeliveryInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidDeliveryInput(req.body.params);
 
     if (success && !!data) {
-        req['cleanChangeOrderStatusData'] = data;
+        req['cleanDeliveryData'] = data;
         next();
     } else {
         res.send(
@@ -355,11 +239,14 @@ export function checkChangeOrderStatusInfo(req, res, next) {
     }
 };
 
-export function checkRequestInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidRequestInput(req.body.params);
+/////// PLANS
+/////// PLANS
+
+export function checkChangePlanInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidChangePlanInput(req.body.params);
 
     if (success && !!data) {
-        req['cleanRequestInfo'] = data;
+        req['cleanChangePlanStatusData'] = data;
         next();
     } else {
         res.send(
@@ -370,13 +257,13 @@ export function checkRequestInfo(req, res, next) {
             })
         );
     }
-}
+};
 
-export function checkChangeRequestStatusInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidChangeRequestStatusInput(req.body.params);
+export function checkUserPlanIdInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidUserPlanIdInput(req.body.params);
 
     if (success && !!data) {
-        req['cleanChangeRequestStatusInfo'] = data;
+        req['cleanUserPlanIdData'] = data;
         next();
     } else {
         res.send(
@@ -387,8 +274,12 @@ export function checkChangeRequestStatusInfo(req, res, next) {
             })
         );
     }
-}
+};
 
+
+
+/////// PAYMENTS
+/////// PAYMENTS
 export function checkInitPaymentInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidInitPaymentInput(req.body.params);
 
@@ -422,43 +313,6 @@ export function checkPaymentStatusInfo(req, res, next) {
         );
     }
 }
-
-export function checkInitCashPaymentInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidInitCashPaymentInput(req.body.params);
-
-    if (success && !!data) {
-        req['cleanInitCashPaymentData'] = data;
-        next();
-    } else {
-        res.send(
-            resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
-                message: error.issues,
-                field: 'errors',
-            })
-        );
-    }
-}
-
-
-export function checkTicketInfo(req, res, next) {
-    const isNewTicket = req.body.backAction == "addTicket";
-
-    const { success, data, error } = validation[isNewTicket ? 'zIsValidNewTicketInput' : 'zIsValidUpdateTicketInput'](req.body.params);
-
-    if (success && !!data) {
-        req['cleanTicketData'] = data;
-        next();
-    } else {
-        res.send(
-            resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
-                message: error.issues,
-                field: 'errors',
-            })
-        );
-    };
-};
 
 export function checkSearchInfo(req, res, next) {
     const searchText = req.params.text || req.body.params.text || req.query.text;

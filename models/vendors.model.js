@@ -7,11 +7,13 @@ const vendorsSchema = new mongoose.Schema({
     primaryPhone: { type: String, required: true, unique: true },
     whatsapp: { type: String, required: true, unique: true },
     email: { type: String, unique: true },
+    language: { type: String, default: 'fr', enum: ['en', 'fr'], required: true },
     role: { type: String, default: ROLE.VENDOR },
     address: { type: String, required: true },
     password: { type: String, required: true },
     isActive: { type: Boolean, default: true },
-    agreeToTerms: { type: Boolean, required: true }
+    agreeToTerms: { type: Boolean, required: true },
+    logo: { type: [String] },
 }, { timestamps: true });
 
 vendorsSchema.index({ email: 1 }, { unique: true });

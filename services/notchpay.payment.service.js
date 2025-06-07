@@ -46,13 +46,12 @@ export class NotchPayService {
                 description: paymentInfo?.reason || "Buying Gas Bottle at MrZenn",
                 reference: transRef,
                 customer: {
-                    phone: paymentInfo.phone,
+                    phone: '+237672745831' || paymentInfo.phone,
                     name: paymentInfo.name,
                     email: paymentInfo?.email,
                 }
             };
 
-            console.log({ data })
 
             const test_responseData = {
                 "status": "Accepted",
@@ -87,7 +86,6 @@ export class NotchPayService {
 
             try {
                 // Initiate payment using
-                console.log("STARTED REQUEST")
                 const responseData = await got.post(`${this.paymentConfig.BASE_URL}/payments`, {
                     headers: this.headers,
                     // json: test_data, // Use testData for now
@@ -95,15 +93,12 @@ export class NotchPayService {
                     throwHttpErrors: false
                 }).json();
 
-                console.log("ENDED REQUEST")
 
-                console.log({ responseData })
 
                 const transaction_ref = responseData.transaction.reference || undefined;
 
                 // charge the payment
                 if (responseData.code == 201 && transaction_ref) {
-                    console.log("CODE IS OK")
                     const chargeData = {
                         channel: "cm.mobile",
                         // phone: "656019261"  // Use test phone for now
@@ -115,10 +110,8 @@ export class NotchPayService {
                         throwHttpErrors: false
                     }).json();
 
-                    console.log({ chargeResponse })
 
                     if (chargeResponse.code == 202) {
-                        console.log("Payment initiated:", responseData.message);
                         return resolve({ transData: responseData, responseData: chargeResponse });
                     } else {
                         console.error("Payment failed:", chargeResponse.message);

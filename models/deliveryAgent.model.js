@@ -13,6 +13,9 @@ const deliveryAgentSchema = new mongoose.Schema(
             unique: true,
             sparse: true,
         },
+        password: { type: String, required: true },
+        language: { type: String, default: 'fr', enum: ['en', 'fr'] },
+        agent_code: { type: String, required: true },
         region: {
             type: [String],
             required: true
@@ -33,16 +36,6 @@ const deliveryAgentSchema = new mongoose.Schema(
             unique: true,
             required: true
         },
-        // paymentNumber: {
-        //     type: String,
-        //     required: false,
-        //     unique: true,
-        //     sparse: true,
-        // },
-        // otherPhones: {
-        //     type: [String],
-        //     required: false,
-        // },
         whatsapp: {
             type: String,
             required: true,
@@ -56,13 +49,17 @@ const deliveryAgentSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
-        // cardId: {
-        //     type: String,
-        //     required: true,
-        // },
         isVerify: {
             type: Boolean,
             default: false,
+        },
+        isPublic: {
+            type: Boolean,
+            default: true,
+        },
+        isActive: {
+            type: Boolean,
+            default: true,
         },
         delivery_fee: {
             standard: {
@@ -75,24 +72,6 @@ const deliveryAgentSchema = new mongoose.Schema(
                 min: 1
             },
         },
-        // ratings: {
-        //     type: Number,
-        //     default: 0,
-        //     min: 0,
-        //     max: 5,
-        // },
-        // notchRecipientId: {
-        //     type: String,
-        //     required: false,
-        // },
-        // totalCashin: {
-        //     type: Number,
-        //     default: 0,
-        // },
-        // totalCashout: {
-        //     type: Number,
-        //     default: 0,
-        // }
     },
     { timestamps: true }
 );

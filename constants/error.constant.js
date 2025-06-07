@@ -33,7 +33,12 @@ const errors = {
         },
         expiredToken: {
             status: 401,
-            message: 'Your token has expired. Please log in again to continue.',
+            message: 'Your session has expired. Please log in again to continue.',
+            code: 'AU406',
+        },
+        expiredAgentToken: {
+            status: 401,
+            message: 'Your session has expired. Please request a new link in whatsapp.',
             code: 'AU406',
         },
         invalidToken: {
@@ -125,7 +130,7 @@ const errors = {
         badRequest: {
             status: 400,
             message:
-                'The request could not be understood by the server due to malformed syntax. Please check your request and try again.',
+                'The request could not be understood by the server due to malformed parameter. Please check your request and try again.',
             code: 'REQ400',
         },
         unauthorized: {
@@ -406,165 +411,50 @@ const errors = {
             message: 'This resource is not available or you don\'t have access to it. Please try again or contact our support team.',
             code: 'PERM102',
         },
-        viewBottles: {
-            status: 403,
-            message: 'You are not allowed to view bottles. Please contact our support team.',
-            code: 'PERM103',
-        },
-        editMyBottles: {
-            status: 403,
-            message: 'You are not allowed to edit your bottles. Please contact our support team.',
-            code: 'PERM104',
-        },
-        deleteMyBottles: {
-            status: 403,
-            message: 'You are not allowed to delete your bottles. Please contact our support team.',
-            code: 'PERM105',
-        },
-        addMyBottles: {
-            status: 403,
-            message: 'You are not allowed to add your bottles. Please contact our support team.',
-            code: 'PERM106',
-        },
-        createOrder: {
-            status: 403,
-            message: 'You are not allowed to create orders. Please contact our support team.',
-            code: 'PERM107',
-        },
-        editOrder: {
-            status: 403,
-            message: 'You are not allowed to edit orders. Please contact our support team.',
-            code: 'PERM108',
-        },
-        viewOrders: {
-            status: 403,
-            message: 'You are not allowed to view orders. Please contact our support team.',
-            code: 'PERM109',
-        },
-        viewOrderHistory: {
-            status: 403,
-            message: 'You are not allowed to view order history. Please contact our support team.',
-            code: 'PERM110',
-        },
-        changeOrderStatus: {
-            status: 403,
-            message: 'You are not allowed to change order status. Please contact our support team.',
-            code: 'PERM111',
-        },
-        deleteOrderHistory: {
-            status: 403,
-            message: 'You are not allowed to delete order history. Please contact our support team.',
-            code: 'PERM112',
-        },
         viewMyProfile: {
             status: 403,
             message: 'You are not allowed to view your profile. Please contact our support team.',
-            code: 'PERM113',
+            code: 'PERM103',
         },
         editMyProfile: {
             status: 403,
             message: 'You are not allowed to edit your profile. Please contact our support team.',
-            code: 'PERM114',
+            code: 'PERM104',
         },
         createMyProfile: {
             status: 403,
             message: 'You are not allowed to create your profile. Please contact our support team.',
-            code: 'PERM115',
+            code: 'PERM105',
         },
         processPayment: {
             status: 403,
             message: 'You are not allowed to process payments. Please contact our support team.',
-            code: 'PERM116',
-        },
-        viewTickets: {
-            status: 403,
-            message: 'You are not allowed to view tickets. Please contact our support team.',
-            code: 'PERM117',
-        },
-        createTicket: {
-            status: 403,
-            message: 'You are not allowed to create tickets. Please contact our support team.',
-            code: 'PERM118',
-        },
-        editTicket: {
-            status: 403,
-            message: 'You are not allowed to edit tickets. Please contact our support team.',
-            code: 'PERM119',
-        },
-        viewStoreBottles: {
-            status: 403,
-            message: 'You are not allowed to view store bottles. Please contact our support team.',
-            code: 'PERM120',
-        },
-        editStoreBottles: {
-            status: 403,
-            message: 'You are not allowed to edit store bottles. Please contact our support team.',
-            code: 'PERM121',
-        },
-        deleteStoreBottles: {
-            status: 403,
-            message: 'You are not allowed to delete store bottles. Please contact our support team.',
-            code: 'PERM122',
-        },
-        addStoreBottles: {
-            status: 403,
-            message: 'You are not allowed to add store bottles. Please contact our support team.',
-            code: 'PERM123',
-        },
-        viewStoreProfile: {
-            status: 403,
-            message: 'You are not allowed to view store profiles. Please contact our support team.',
-            code: 'PERM124',
-        },
-        editStoreProfile: {
-            status: 403,
-            message: 'You are not allowed to edit store profiles. Please contact our support team.',
-            code: 'PERM125',
-        },
-        createStore: {
-            status: 403,
-            message: 'You are not allowed to create stores. Please contact our support team.',
-            code: 'PERM126',
+            code: 'PERM106',
         },
         requestPayment: {
             status: 403,
             message: 'You are not allowed to request payments. Please contact our support team.',
-            code: 'PERM127',
+            code: 'PERM107',
         },
         viewAgentProfile: {
             status: 403,
             message: 'You are not allowed to view agent profiles. Please contact our support team.',
-            code: 'PERM128',
+            code: 'PERM108',
         },
         editAgentProfile: {
             status: 403,
             message: 'You are not allowed to edit agent profiles. Please contact our support team.',
-            code: 'PERM129',
+            code: 'PERM109',
         },
         createAgentProfile: {
             status: 403,
             message: 'You are not allowed to create agent profiles. Please contact our support team.',
-            code: 'PERM130',
+            code: 'PERM110',
         },
-        editBottles: {
+        addProduct: {
             status: 403,
-            message: 'You are not allowed to edit bottles. Please contact our support team.',
-            code: 'PERM131',
-        },
-        deleteBottles: {
-            status: 403,
-            message: 'You are not allowed to delete bottles. Please contact our support team.',
-            code: 'PERM132',
-        },
-        addBottles: {
-            status: 403,
-            message: 'You are not allowed to add bottles, please contact our support team if this is not suppose to happen.',
-            code: 'PERM133',
-        },
-        addStore: {
-            status: 403,
-            message: 'You are not allowed to create a store, please contact our support team if this is not suppose to happen.',
-            code: 'PERM134',
+            message: 'You are not allowed to add a product. Please contact our support team.',
+            code: 'PERM111',
         },
     },
     orderStatus: {

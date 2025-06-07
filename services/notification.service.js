@@ -32,10 +32,7 @@ export class NotificationService {
                 userId,
                 role,
                 primaryPhone: userPrimaryPhone,
-                firstName,
-                lastName,
-                nickName,
-                storeId
+                name: firstName,
             } = this.req.authInfo;
 
             let info = {};
@@ -120,7 +117,7 @@ export class NotificationService {
             const isStoreSending = !!sender && sender.toUpperCase() === this.gateway.from.STORE;
             const { header, footer } = await this.setHeaderFooter(isStoreSending);
             if (isStoreSending) {
-                const { data, status } = await this.user.getUserInfo({ userId, role, restrictions: { primaryPhone: 1, firstName: 1, lastName: 1, nickName: 1 } })
+                const { data, status } = await this.user.getUserInfo({ userId, role, restrictions: { primaryPhone: 1, name: 1 } })
                 if (status === "error" || !data) {
                     throw new Error(data || 'Failed to get recipient info');
                 }

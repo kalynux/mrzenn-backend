@@ -7,13 +7,11 @@ export class Common {
 
     get getCollectionForRole() {
         return {
-            [ROLE.SUPER_ADMIN]: COLLECTION.ADMINS,
-            [ROLE.SUPER_ASSISTANT]: COLLECTION.ADMINS,
             [ROLE.ADMIN]: COLLECTION.AGENCE_ADMIN,
             [ROLE.ASSISTANT]: COLLECTION.AGENCE_ADMIN,
             [ROLE.DELIVERY_AGENT]: COLLECTION.DELIVERY_AGENT,
-            [ROLE.USER]: COLLECTION.USERS,
-            [false || undefined]: COLLECTION.USERS,
+            [ROLE.VENDOR]: COLLECTION.VENDORS,
+            [false || undefined]: COLLECTION.VENDORS,
         };
     }
 
@@ -31,7 +29,6 @@ export class Common {
         return fetch(url)
             .then((response) => {
                 if (!response.ok) {
-                    console.log(response);
                     throw new Error('Network response had an error');
                 }
                 return response.arrayBuffer();

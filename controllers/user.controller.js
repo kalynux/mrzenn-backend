@@ -36,6 +36,24 @@ export async function resetPasswordEnd(req, res, next) {
     });
 }
 
+export async function getAgentsEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.getAgents({ req, res }).then((response) => {
+        res.send(response);
+    }).catch((err) => {
+        next(err);
+    });
+}
+
+export async function getAgentByCodeEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.getAgentByCode({ req, res }).then((response) => {
+        res.send(response);
+    }).catch((err) => {
+        next(err);
+    });
+}
+
 // export async function getStoreInfoEnd(req, res, next) {
 //     const user = new UserService(req, res);
 //     return user.getStoreInfo({ req, res }).then((response) => {

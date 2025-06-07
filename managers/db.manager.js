@@ -10,12 +10,15 @@ import Customers from "../models/customers.model.js";
 import Vendors from "../models/vendors.model.js";
 import VendorsPlan from "../models/vendors_plan.model.js";
 import Plans from "../models/plans.model.js";
+import Activity from "../models/activity.model.js";
+import DeliveryLogs from "../models/deliveryLogs.model.js";
 
 const utils = new Utility();
 
 export default class DBManager {
     constructor() {
         this.Customers = Customers;
+        this.Activity = Activity;
         this.DeliveryAgent = DeliveryAgent;
         this.PaymentTransactions = PaymentTransactions;
         this.Plans = Plans;
@@ -23,7 +26,8 @@ export default class DBManager {
         this.Rating = Rating;
         this.VendorsPlan = VendorsPlan;
         this.Vendors = Vendors;
-        
+        this.DeliveryLogs = DeliveryLogs;
+
         this.mongoose = mongoose;
 
         dbConnection.mongoose();
@@ -64,7 +68,6 @@ export default class DBManager {
     async getOne({ modelName, filters = {}, restrictions: projection = {} }) {
         const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
         try {
-            console.log({ modelName, newFilters, projection })
             const result = await this[modelName].findOne(newFilters, projection).lean();
             return this.succeed(result);
         } catch (error) {
@@ -115,10 +118,14 @@ export default class DBManager {
     }
 
     // Function to read records
-    async getMany({ modelName, filters = {}, restrictions: projection = {} }) {
+    async getMany({ modelName, filters = {}, restrictions: projection = {}, sort = null }) {
         const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
         try {
-            const result = await this[modelName].find(newFilters, projection);
+            let query = this[modelName].find(newFilters, projection);
+            if (sort) {
+                query = query.sort(sort)
+            }
+            const result = await query
             return this.succeed(result);
         } catch (error) {
             console.log(`Error reading ${modelName} records: ${error.message}`);

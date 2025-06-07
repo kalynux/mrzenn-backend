@@ -14,7 +14,7 @@ export function authStrictToken(req, res, next) {
     //     return res.send(resp.getRes(resp.getError('auth', 'revokedToken')));
     // }
     if (!token || !refreshToken) return res.send(resp.getRes(resp.getError('auth', 'expiredToken')));
-    console.log({ token, refreshToken })
+    // console.log({ token, refreshToken })
     const tokenInfo = enc.getTokenInfo(token);
     if (!tokenInfo) return res.send(resp.getRes(resp.getError('auth', 'invalidToken')));
     if (tokenInfo == 'EXPIRED') {
@@ -43,15 +43,39 @@ export function authStrictToken(req, res, next) {
 
 export function authToken(req, res, next) {
     const token = req.headers.authorization && req.headers.authorization.split(' ')[1];
+    const refreshToken = req.cookies['refreshToken'];
+    console.log({ token })
+
     if (!token) {
         req.authInfo = {};
         return next();
     }
+
     const tokenInfo = enc.getTokenInfo(token);
-    if (!tokenInfo || tokenInfo == 'EXPIRED') {
+    console.log({ tokenInfo })
+    if (!tokenInfo) {
         req.authInfo = {};
         return next();
     };
+    if (tokenInfo == 'EXPIRED') {
+        const validRefreshToken = enc.validateRefreshToken(refreshToken);
+        if (!validRefreshToken || validRefreshToken === 'EXPIRED') {
+            req.authInfo = {};
+            return next();
+        } else {
+            req['refreshTokenInfo'] = validRefreshToken
+            const auth = new AuthService();
+            return auth.authUser({ req, res }).then(() => {
+                if (res.accessToken) res.set(res.accessToken.name, res.accessToken.token);
+                if (res.refreshToken) res.cookie(res.refreshToken.name, res.refreshToken.token, res.refreshToken.props);
+                const tokenInfo = enc.getTokenInfo(res.accessToken.token);
+                req.authInfo = tokenInfo;
+                return next()
+            }).catch((err) => {
+                return next(err);
+            });
+        }
+    }
     if (tokenInfo) { req.authInfo = tokenInfo };
     next();
 }

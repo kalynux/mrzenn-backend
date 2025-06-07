@@ -1,31 +1,43 @@
 import { COLLECTION } from "../constants/db.constant.js";
+import { appInfo } from "../constants/utils.constant.js";
 import DBManager from "../managers/db.manager.js";
-import { formatMessage, languageMessage, textMessage } from "./message.service.js";
-// import { WhatsappService } from "./whatsapp.service.js";
+import enc from "../managers/enc.manager.js";
+import Utility from "../utils/util.js";
+import { Common } from "./common.service.js";
+import { formatMessage, helpCommandMessage, languageMessage, textMessage } from "./message.service.js";
+import bcrypt from 'bcrypt';
 
 export class CodeExecutor {
     constructor(redis, user) {
         this.db = new DBManager();
-        // this.wa = new WhatsappService();
+        this.utils = new Utility();
         this.restrictions = { __v: 0, createdAt: 0, updatedAt: 0 };
         this.redis = redis;
         this.user = user
         this.openConversationTime = 23 * 60 * 60;
     }
 
-    async savedUserConversation({ whatsapp, message, response }) {
+    async savedUserConversation({ message, response, type }) {
+        const product = await this.getProductFromStorage()
+
+        const savedTypes = ['error', 'ai']
+
         return await this.db.updateOne({
-            modelName: COLLECTION.CUSTOMERS,
-            filters: { whatsapp },
+            modelName: COLLECTION.ACTIVITY,
+            filters: { "user.whatsapp": this.user.phone, ...(product && !product.error ? { productId: product._id, vendorId: product.vendorId._id } : {}) },
             updateData: {
+                "user.name": this.user.name,
                 '$push': {
                     messages: {
                         user: message,
-                        bot: response || 'Bot Generated'
+                        bot: type && savedTypes.includes(type) ? response : 'bot generated',
+                        type,
+                        createdAt: new Date()
                     }
                 }
             },
             restrictions: this.restrictions,
+            option: { upsert: true }
         })
     }
 
@@ -47,7 +59,12 @@ export class CodeExecutor {
         await this.updateConversationCode({
             customerNumber: this.user.phone,
             code: 'product',
-            content: typeof product.product_code === 'string' ? product.product_code : JSON.stringify(product.product_code),
+            content: product.product_code,
+        });
+        // save user last product call
+        await this.savedUserInfo({
+            customerNumber: this.user.phone,
+            product_code: product.product_code,
         });
         return product
     }
@@ -103,14 +120,14 @@ export class CodeExecutor {
         const footer = textMessage.footer_vendor[this.user.lang]
             .replace('{{product.vendorId.name}}', product.vendorId.name)
 
-        console.log({ deliveryFee: product.deliveryAgentId.delivery_fee.standard, hasfee: product.hasDeliveryFee })
+        // console.log({ delivery_fee: product.deliveryAgentId._id && `${product.deliveryAgentId}`.delivery_fee.standard, hasfee: product.hasDeliveryFee })
 
         const message = {
             message: (textMessage.productBodyMessage[this.user.lang])
                 .replace('{{product.name}}', product.name)
                 .replace('{{product.price}}', product.price)
-                .replace('{{product.delivery_fee}}', product.hasDeliveryFee ? 'FREE' : `${product.deliveryAgentId.delivery_fee.standard} FCFA`)
-                .replace('{{product.region}}', product.region)
+                .replace('{{product.delivery_fee}}', product.hasDeliveryFee ? textMessage.free[this.user.lang] : `${product.deliveryAgentId._id ? `${product.deliveryAgentId.delivery_fee.standard} FCFA` : ''}`)
+                .replace('{{product.region}}', product.region.join(', '))
                 .replace('{{product.country}}', product.country)
                 .replace('{{product.product_code}}', product.product_code)
                 .replace('{{product.description}}', product.description)
@@ -120,7 +137,7 @@ export class CodeExecutor {
             header: {
                 type: "image",
                 image: {
-                    link: product.image
+                    link: product.image[0]
                 }
                 // type: "image",
                 // image: {
@@ -128,7 +145,7 @@ export class CodeExecutor {
                 // }
             },
             footer: {
-                text: this.getShortText(footer, 60)
+                text: this.utils.getShortText(footer, 60)
             },
             buttons: [
                 {
@@ -170,14 +187,16 @@ export class CodeExecutor {
             user: this.user,
         });
 
+        // no need to reponse on No product in context as we are dealing with language update only
         const product = await this.getProductFromStorage()
-        console.log({ product, PRODUCTINLANG: 'PRODUCTINLANG' })
+
+        console.log({ INLANG_PRODUCT: product })
 
         const productText = `\n\n${textMessage.clickTheProductBtn[this.user.lang].replace('{{product}}', `*${product?.name}*`)}`
 
         const message = {
-            message: (textMessage.languageUpdatedSuccess[this.user.lang]).replace('{{product}}', product ? productText : ''),
-            ...(product && {
+            message: (textMessage.languageUpdatedSuccess[this.user.lang]).replace('{{product}}', product && !product.error ? productText : ''),
+            ...(product && !product.error && {
                 type: 'button',
                 buttons: [
                     {
@@ -190,7 +209,7 @@ export class CodeExecutor {
                 ]
             })
         }
-        return this.succeed(formatMessage(message, product ? 'interactive' : 'text'));
+        return this.succeed(formatMessage(message, product && !product.error ? 'interactive' : 'text'));
     }
 
     async interested(code, content) {
@@ -199,6 +218,8 @@ export class CodeExecutor {
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
         // Prepare delivery options based on product availability
@@ -227,11 +248,15 @@ export class CodeExecutor {
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
-        const url = new URL(`https://mrzenn.com/${product.product_code}/delivery`);
+        const url = new URL(`${appInfo.client_url}/user/delivery/${product._id}`);
+        url.searchParams.set('code', product.product_code);
         url.searchParams.set('tel', this.user.phone);
         url.searchParams.set('name', this.user.name || '')
+        url.searchParams.set('language', this.user.lang || '')
 
         const message = {
             type: 'cta_url',
@@ -282,13 +307,15 @@ export class CodeExecutor {
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
         const message = {
             type: 'button',
             header: { type: 'text', text: textMessage.pickup[this.user.lang] },
             message: textMessage.pickupProductAtAddress[this.user.lang].replace('{{product.name}}', product.name).replace('{{product.pickupAddress}}', product.pickupAddress),
-            footer: { text: this.getShortText(textMessage.contactInfoForPickup[this.user.lang].replace('{{product.vendorId.name}}', product.vendorId.name), 60) },
+            footer: { text: this.utils.getShortText(textMessage.contactInfoForPickup[this.user.lang].replace('{{product.vendorId.name}}', product.vendorId.name), 60) },
             buttons: [{
                 type: 'reply',
                 reply: {
@@ -306,6 +333,8 @@ export class CodeExecutor {
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
         const message = product
@@ -321,12 +350,12 @@ export class CodeExecutor {
                         rows: [
                             {
                                 id: `@gallery:${product.product_code}`,
-                                title: this.getShortText(textMessage.viewGallery[this.user.lang], 24),
+                                title: this.utils.getShortText(textMessage.viewGallery[this.user.lang], 24),
                                 description: textMessage.viewGalleryDesc[this.user.lang].replace('{{product.name}}', product.name),
                             },
                             {
                                 id: `@faq:${product.product_code}`,
-                                title: this.getShortText(textMessage.viewFaq[this.user.lang], 24),
+                                title: this.utils.getShortText(textMessage.viewFaq[this.user.lang], 24),
                                 description: textMessage.viewFaqDesc[this.user.lang],
                             }
                         ]
@@ -336,12 +365,12 @@ export class CodeExecutor {
                         rows: [
                             {
                                 id: `@vendor_contact:${product.product_code}`,
-                                title: this.getShortText(textMessage.supplierContact[this.user.lang], 24),
+                                title: this.utils.getShortText(textMessage.supplierContact[this.user.lang], 24),
                                 description: textMessage.supplierContactDesc[this.user.lang].replace('{{product.vendorId.name}}', product.vendorId.name),
                             },
                             {
                                 id: `@more_from_vendor:${product.product_code}`,
-                                title: this.getShortText(textMessage.moreFromSupplier[this.user.lang], 24),
+                                title: this.utils.getShortText(textMessage.moreFromSupplier[this.user.lang], 24),
                                 description: textMessage.moreFromSupplierDesc[this.user.lang].replace('{{product.vendorId.name}}', product.vendorId.name),
                             }
                         ]
@@ -360,6 +389,8 @@ export class CodeExecutor {
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
         if (!product.gallery || product.gallery.length === 0) {
@@ -426,6 +457,8 @@ export class CodeExecutor {
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
         if (!product.faqs || product.faqs.length === 0) {
@@ -487,6 +520,8 @@ export class CodeExecutor {
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
         const vendor = await this.getVendorById(product.vendorId._id);
@@ -509,7 +544,7 @@ export class CodeExecutor {
                 },
                 phones: [{
                     phone: vendor.whatsapp,
-                    wa_id: vendor.whatsapp.slice(1)
+                    wa_id: vendor.whatsapp.replace('+', '')
                 }],
             }
         ]
@@ -560,6 +595,8 @@ export class CodeExecutor {
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
         const products = await this.getMoreVendorProduct(product.vendorId._id)
@@ -584,8 +621,8 @@ export class CodeExecutor {
                     title: this.user.lang === 'fr' ? "Produits" : "Products",
                     rows: products.map(product => ({
                         id: `@product:${product.product_code}`,
-                        title: this.getShortText(product.name, 24),
-                        description: this.getShortText(product.description, 24),
+                        title: this.utils.getShortText(product.name, 24),
+                        description: this.utils.getShortText(product.description, 24),
                     }))
                 }]
                 // }
@@ -595,12 +632,18 @@ export class CodeExecutor {
 
         return this.succeed(formatMessage(message, product ? 'interactive' : 'text'));
     }
+
     async ai(code, content) {
         const product = await this.getProductFromStorage(content)
+
+        console.log({ IN_AI: product })
+
 
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
+        } else if (product && product?.error) {
+            return product
         }
 
         const { metadata, prompt } = this.formatPrompt(content, product)
@@ -651,11 +694,11 @@ export class CodeExecutor {
             return `${i + 1}. ${question}\n ${answer}\n\n`
         })}`
         const price = `Product price : ${product.price} FCFA`
-        const delivery = product.hasDeliveryFee ? `This product is free to delivery` : `Not delivery is not included`
+        const delivery = product.hasDeliveryFee ? `Has no delivery fee (Delivery fee is FREE)${product.deliveryAgentId._id && `\n${product.deliveryAgentId.name}`}` : `There is a delivery fee to pay apart from the normal product price${product.deliveryAgentId._id && `\n${product.deliveryAgentId.name} at ${product.deliveryAgentId.delivery_fee.standard} FCFA${!!product.deliveryAgentId.delivery_fee?.express && ` for Standard and ${product.deliveryAgentId.delivery_fee.express} FCFA for Express delivery`}`}`
         const store = `This product is sold by : ${product.vendorId.name}`
         const deliveryMethod = product.deliveryMethods.length === 2 ? `There 2 ways of getting this product\n1. Home delivery\n2. Pickup at the store\nNote: store location : ${product.pickupAddress}` : product.deliveryMethods.includes('home_delivery') ? 'Home delivery is the only way to get this product' : `Pickup at the store is the only way to get this product. Note: store location : ${product.pickupAddress}`
         const payment = 'Payment is done on delivery'
-        const zone = `${product.region}, ${product.country} are our zone of operation`
+        const zone = `Our zone of operation are:\nCountry: ${product.country}\nRegions: ${product.region.join(', ')}`
         const language = `Your response should be in ${this.user.lang === 'fr' ? 'French' : 'English'}. As the user is ${this.user.lang === 'fr' ? 'French' : 'English'} speaking.`
 
         // const prompt = `User query: ${message}\n\n` +
@@ -687,39 +730,104 @@ export class CodeExecutor {
         return { metadata, prompt }
     }
 
-    async getProductFromStorage(content) {
-        const product = this.getData(await this.getConversationProduct({
-            customerNumber: this.user.phone,
-            code: 'product',
-        }));
+    async reset_password(code, content) {
+        const { whatsapp, role } = enc.decryptData({ data: content })
+        console.log({ whatsapp, role, phone: this.user.phone })
 
+        if (whatsapp.replace('+', '') !== this.user.phone) return this.failed('UNAUTHORIZED_SENDER')
+
+        const common = new Common()
+        const utils = new Utility()
+        const newPassword = `${utils.generateRandomString({ type: 'number', length: 4 })}MRZENN`;
+        const password = await bcrypt.hash(newPassword, 12);
+
+        const { data, status } = await this.db.updateOne({
+            modelName: common.getCollectionForRole[role],
+            filters: { whatsapp },
+            updateData: { password },
+            restrictions: this.restrictions
+        })
+
+        if (status === 'error' || !data) return this.failed('ERROR_UPDATING_PASSWORD')
+
+        const message = textMessage.passwordUpdated[this.user.lang].replace('{{password}}', newPassword);
+        return this.succeed(formatMessage(message, 'text'));
+    }
+
+    async help(code, content) {
+        const messageObj = helpCommandMessage[this.user.lang]
+        const message = [
+            messageObj.header + "\n\n",
+            messageObj.products + "\n",
+            messageObj.product + "\n\n",
+            messageObj.faq + "\n\n",
+            messageObj.gallery + "\n\n",
+            messageObj.more_from_vendor + "\n\n",
+            messageObj.vendor_contact + "\n\n",
+            messageObj.delivery + "\n",
+            // messageObj.address + "\n\n",
+            messageObj.home_delivery + "\n\n",
+            messageObj.pickup + "\n\n",
+            messageObj.system + "\n",
+            messageObj.lang + "\n\n",
+            messageObj.more_options
+        ].join('');
+
+        return this.succeed(formatMessage(message, 'text'));
+    }
+
+    async getProductFromStorage(content) {
         const pattern = /^[A-Z]{3,}-[A-Z]{2}\d$/i
 
         if (content && pattern.test(content)) {
             const product = await this.getProductByCode(content.toUpperCase())
-
             console.log({ product, INSTORAGE: 'INSTORAGE' })
-            if (typeof product === 'string') return null
-            return product
-        } else if (product && product?.name) {
+
+            if (typeof product === 'string') return this.failed(product)
+
             return product
         } else {
-            const productCode = await this.getConversationCode({
+            const product = this.getData(await this.getConversationProduct({
+                customerNumber: this.user.phone,
+                code: 'product',
+            }));
+
+            if (product && product?.name) return product
+
+            let productCode = await this.getConversationCode({
                 customerNumber: this.user.phone,
                 code: 'product',
             });
-            if (!productCode) return null
-            const product = await this.getProductByCode(productCode.toUpperCase())
-            if (typeof product === 'string') return this.failed(product)
-            return product
+
+            console.log({ productCode })
+
+            if (!productCode) {
+                const { data, status } = await this.db.getOne({
+                    modelName: COLLECTION.CUSTOMERS,
+                    filters: { whatsapp: this.user.phone }
+                })
+
+                console.log({ data, status })
+
+                if (status === 'error' || !data || !data?.lastProduct) return null
+                console.log('lastproduct', !data?.lastProduct)
+
+                productCode = data.lastProduct
+            }
+
+            const productFromDB = await this.getProductByCode(productCode.toUpperCase())
+
+            if (typeof productFromDB === 'string') return this.failed(productFromDB)
+
+            return productFromDB
         }
     }
 
-    async savedUserInfo({ customerNumber, user }) {
+    async savedUserInfo({ customerNumber, user, product_code }) {
         const { data, status } = await this.db.updateOne({
             modelName: COLLECTION.CUSTOMERS,
             filters: { whatsapp: customerNumber },
-            updateData: { language: user.lang, name: user.name },
+            updateData: { ...(user ? { language: user.lang, name: user.name } : {}), ...(product_code ? { lastProduct: product_code } : {}) },
             option: { upsert: true }
         });
 

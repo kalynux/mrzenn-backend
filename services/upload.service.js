@@ -161,13 +161,11 @@ export class UploadService extends FileManager {
         let urls = {};
 
         for (const field of this.allowedFields) {
-            console.log(field);
             const files = fileFields[field];
 
             // Check if files is defined and is an array
             if (files && Array.isArray(files)) {
                 const uploadPromises = files.map(async (file) => {
-                    console.log('In storeFiles', file.fieldname);
                     try {
                         const url = await super.saveFile({
                             file,

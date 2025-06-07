@@ -49,8 +49,8 @@ export const textMessage = {
         fr: 'Livraison à domicile'
     },
     pickup: {
-        en: 'Pick it up in-store.',
-        fr: 'Retirez-le au magasin.'
+        en: 'Pick it up in-store',
+        fr: 'Retirez au magasin'
     },
     footer_delivery: {
         en: `🚚 Delivery: {{delivery_methods}}`,
@@ -89,8 +89,8 @@ export const textMessage = {
         fr: 'Remplissez le formulaire pour la livraison de *{{product.name}}*. Notre agent vous contactera après soumission.'
     },
     deliveryFormButton: {
-        en: 'Submit for Delivery',
-        fr: 'Soumettre pour livraison'
+        en: 'Delivery Details',
+        fr: 'Détails Livraison'
     },
     productBodyMessage: {
         en: `*{{product.name}}*\n\n` +
@@ -163,6 +163,329 @@ export const textMessage = {
     noFaqFound: {
         en: 'No FAQs available for *{{product.name}}*',
         fr: 'Aucune FAQ disponible pour *{{product.name}}*'
+    },
+    passwordUpdated: {
+        en: 'Your password was updated successfully.\nYour new password: *{{password}}*\n\n_Please update the password after login._',
+        fr: 'Votre mot de passe a été mis à jour avec succès.\nVotre nouveau mot de passe: *{{password}}*\n\n_Veuillez modifier votre mot de passe après la connexion._'
+    },
+    free: {
+        en: 'FREE',
+        fr: 'GRATUIT'
+    },
+    markAsRead: {
+        en: 'Mark as read',
+        fr: 'Marquer comme lu'
+    },
+    onTheWay: {
+        en: 'On the way!',
+        fr: 'En route !'
+    },
+    defaultAgentMsgToCx: {
+        en: 'I am the delivery agent in charge of *{{product.quantity}} x {{product.name}}*',
+        fr: 'Je suis l\'agent de livraison en charge de *{{product.quantity}} x {{product.name}}*'
+    },
+    orderOptions: {
+        en: 'Order Options',
+        fr: 'Options de commande'
+    },
+    checkOrderStatus: {
+        en: 'Check Order Status',
+        fr: 'Vérifier le statut de la commande'
+    },
+    checkOrderStatusDesc: {
+        en: 'View the status of {{order.code}}',
+        fr: 'Consulter le statut de la commande {{order.code}}'
+    },
+    markAsDelivered: {
+        en: 'Mark as DELIVERED',
+        fr: 'Marquer comme LIVRÉ'
+    },
+    markAsDeliveredDesc: {
+        en: 'I have recieve the product for {{order.code}}',
+        fr: 'J\'ai reçu le produit pour la commande {{order.code}}'
+    },
+    orderSuccessfullyPlaced: {
+        en: 'Order Successfully Placed!',
+        fr: 'Commande passée avec succès !'
+    },
+    noAdditionalNotes: {
+        en: 'No additional note provided',
+        fr: 'Aucune note supplémentaire fournie'
+    },
+    deliveryAgentMessage: {
+        en: `🏡 *DELIVERY LOCATION*\n` +
+            `👤 *Customer*: {{customer.name}}\n` +
+            `📞 *Contact*: {{customer.phone}}\n` +
+            `🗺️ *Address*: {{customer.address}}\n\n` +
+            // `{{customer.link}}\n\n` +
+            
+            `ℹ️ *SPECIAL INSTRUCTIONS*\n` +
+            `> {{order.notes}}\n\n` +
+
+            '📝 *ORDER DETAILS* `{{total_cost}} FCFA`\n' +
+            `• *Item*: {{product.name}}\n` +
+            `• *Price*: {{product.price}} FCFA\n` +
+            `• *Qty*: {{order.quantity}}\n` +
+            `• *Amount*: {{order.total_amount}} FCFA\n` +
+            `• *Delivery Fee*: {{order.delivery_fee}}\n` +
+            `• *Code*: {{product.code}}\n\n` +
+
+            `📍 *PICKUP LOCATION*\n` +
+            `🏢 *Vendor*: {{vendor.name}}\n` +
+            `📞 *Contact*: {{vendor.phone}}\n\n` +
+            // `{{vendor.link}}\n\n` +
+
+            `📦 *ORDER INFORMATION* 📦\n` +
+            `🆔 *Order Code*: {{order.code}}\n` +
+            `📅 *Created At*: {{order.createdAt}}\n\n`,
+
+        fr: `🏡 *LIEU DE LIVRAISON*\n` +
+            `👤 *Client*: {{customer.name}}\n` +
+            `📞 *Contact*: {{customer.phone}}\n` +
+            `🗺️ *Adresse*: {{customer.address}}\n\n` +
+            // `{{customer.link}}\n\n` +
+            
+            `ℹ️ *INSTRUCTIONS SPÉCIALES*\n` +
+            `> {{order.notes}}\n\n` +
+
+            '📝 *DÉTAILS COMMANDE* `{{total_cost}} FCFA`\n' +
+            `• *Article*: {{product.name}}\n` +
+            `• *Prix*: {{product.price}} FCFA\n` +
+            `• *Qté*: {{order.quantity}}\n` +
+            `• *Montant*: {{order.total_amount}} FCFA\n` +
+            `• *Frais Livraison*: {{order.delivery_fee}}\n` +
+            `• *Code*: {{product.code}}\n\n` +
+
+            `📍 *LIEU DE RAMASSAGE*\n` +
+            `🏢 *Vendeur*: {{vendor.name}}\n` +
+            `📞 *Contact*: {{vendor.phone}}\n\n` +
+            // `{{vendor.link}}\n\n` +
+
+            `📦 *INFO DE COMMANDE* 📦\n` +
+            `🆔 *N° Commande*: {{order.code}}\n` +
+            `📅 *Crée le*: {{order.createdAt}}\n\n`
+    },
+    deliveryMessage: {
+        en: `🏡 *DELIVERY LOCATION*\n` +
+            `👤 *Customer*: {{customer.name}}\n` +
+            `📞 *Contact*: {{customer.phone}}\n` +
+            `🗺️ *Address*: {{customer.address}}\n\n` +
+
+            '📝 *ORDER DETAILS* `{{total_cost}} FCFA`\n' +
+            `• *Item*: {{product.name}}\n` +
+            `• *Price*: {{product.price}} FCFA\n` +
+            `• *Qty*: {{order.quantity}}\n` +
+            `• *Amount*: {{order.total_amount}} FCFA\n` +
+            `• *Delivery Fee*: {{order.delivery_fee}}\n` +
+            `• *Code*: {{product.code}}\n\n` +
+
+            `ℹ️ *SPECIAL INSTRUCTIONS*\n` +
+            `> {{order.notes}}\n\n` +
+
+            `📦 *ORDER INFORMATION* 📦\n` +
+            `🆔 *Order Code*: {{order.code}}\n` +
+            `📅 *Created At*: {{order.createdAt}}\n\n`,
+
+        fr: `🏡 *LIEU DE LIVRAISON*\n` +
+            `👤 *Client*: {{customer.name}}\n` +
+            `📞 *Contact*: {{customer.phone}}\n` +
+            `🗺️ *Adresse*: {{customer.address}}\n\n` +
+
+            '📝 *DÉTAILS COMMANDE* `{{total_cost}} FCFA`\n' +
+            `• *Article*: {{product.name}}\n` +
+            `• *Prix*: {{product.price}} FCFA\n` +
+            `• *Qté*: {{order.quantity}}\n` +
+            `• *Montant*: {{order.total_amount}} FCFA\n` +
+            `• *Frais Livraison*: {{order.delivery_fee}}\n` +
+            `• *Code*: {{product.code}}\n\n` +
+
+            `ℹ️ *INSTRUCTIONS SPÉCIALES*\n` +
+            `> {{order.notes}}\n\n` +
+
+            `📦 *INFO DE COMMANDE* 📦\n` +
+            `🆔 *N° Commande*: {{order.code}}\n` +
+            `📅 *Crée le*: {{order.createdAt}}\n\n`
+    }
+}
+
+export const helpCommandMessage = {
+    en: {
+        header: "📱 *BOT COMMAND REFERENCE* 📱",
+        account: "🔹 *Account & Profile*",
+        products: "🛒 *Product Commands*",
+        delivery: "🚚 *Delivery Options*",
+        system: "⚙️ *System & Help*",
+
+        name: "• `@name:YourName` *(Required)*\n" +
+            "  - Provide your full name for delivery\n" +
+            "  - Letters only (1-30 chars)\n" +
+            "  - Example: `@name:JohnDoe`",
+
+        tel: "• `@tel:+CountryCodeNumber` *(Required)*\n" +
+            "  - Provide your phone number for delivery\n" +
+            "  - Format: + followed by 6-15 digits\n" +
+            "  - Example: `@tel:+2348123456789`",
+
+        reset_password: "• `@reset_password:token` *(Required)*\n" +
+            "  - Reset your password\n" +
+            "  - Valid JWT token (Received on the platform mrzenn.com)\n" +
+            "  - Example: `@reset_password:eyJhbGci...`",
+
+        product: "• `@product:CODE` *(Required)*\n" +
+            "  - Get product details\n" +
+            "  - Format: ABC-XY1 (3+ letters, 2 letters + 1 digit)\n" +
+            "  - Example: `@product:SHO-NI5`",
+
+        address: "• `@address:YourAddress` *(Required)*\n" +
+            "  - Set delivery address\n" +
+            "  - 1-30 chars (letters, numbers, commas)\n" +
+            "  - Example: `@address:123MainSt,Lagos`",
+
+        lang: "• `@lang` or `@lang:en/fr` *(Optional)*\n" +
+            "  - Change language preference\n" +
+            "  - Values: en or fr\n" +
+            "  - Examples:\n" +
+            "    `@lang` (Select a language)\n" +
+            "    `@lang:fr` (sets to French)",
+
+        home_delivery: "• `@home_delivery` *(Optional)*\n" +
+            "  - Request home delivery\n" +
+            "  - No value needed\n" +
+            "  - Examples:\n" +
+            "    `@home_delivery` (Get delivered at home, will need to provide your information)\n" +
+            "    `@home_delivery:SHO-NI5` (Sets the product code to get it delivered)",
+
+        pickup: "• `@pickup` *(Optional)*\n" +
+            "  - Choose store pickup\n" +
+            "  - No value needed\n" +
+            "  - Examples:\n" +
+            "    `@pickup` (Get pickup address for the product)\n" +
+            "    `@pickup:SHO-NI5` (Sets the product code to get it's pickup address)",
+
+        interested: "• `@interested` or `@interested:CODE` *(Optional)*\n" +
+            "  - Show interest in a product\n" +
+            "  - Examples:\n" +
+            "    `@interested` (Express general interest)\n" +
+            "    `@interested:SHO-NI5` (Show interest in specific product)",
+
+        more_options: "• `@more_options` or `@more_options:CODE` *(Optional)*\n" +
+            "  - Get more options/variations for a product\n" +
+            "  - Examples:\n" +
+            "    `@more_options` (Get options for current product)\n" +
+            "    `@more_options:SHO-NI5` (Get options for specific product)",
+
+        gallery: "• `@gallery` or `@gallery:CODE` *(Optional)*\n" +
+            "  - View product gallery/images\n" +
+            "  - Examples:\n" +
+            "    `@gallery` (View current product gallery)\n" +
+            "    `@gallery:SHO-NI5` (View gallery for specific product)",
+
+        faq: "• `@faq` or `@faq:CODE` *(Optional)*\n" +
+            "  - Get frequently asked questions\n" +
+            "  - Examples:\n" +
+            "    `@faq` (Get general FAQs)\n" +
+            "    `@faq:SHO-NI5` (Get FAQs for specific product)",
+
+        vendor_contact: "• `@vendor_contact` or `@vendor_contact:CODE` *(Optional)*\n" +
+            "  - Contact the product vendor\n" +
+            "  - Examples:\n" +
+            "    `@vendor_contact` (Contact current vendor)\n" +
+            "    `@vendor_contact:SHO-NI5` (Contact vendor for specific product)",
+
+        more_from_vendor: "• `@more_from_vendor` or `@more_from_vendor:CODE` *(Optional)*\n" +
+            "  - See more products from same vendor\n" +
+            "  - Examples:\n" +
+            "    `@more_from_vendor` (See vendor's other products)\n" +
+            "    `@more_from_vendor:SHO-NI5` (See more from product's vendor)"
+    },
+    fr: {
+        header: "📱 *RÉFÉRENCE DES COMMANDES DU BOT* 📱",
+        account: "🔹 *Compte & Profil*",
+        products: "🛒 *Commandes Produits*",
+        delivery: "🚚 *Options de Livraison*",
+        system: "⚙️ *Système & Aide*",
+
+        name: "• `@name:VotreNom` *(Obligatoire)*\n" +
+            "  - Indiquez votre nom complet pour la livraison\n" +
+            "  - Lettres seulement (1-30 caractères)\n" +
+            "  - Exemple: `@name:JeanDupont`",
+
+        tel: "• `@tel:+CodePaysNuméro` *(Obligatoire)*\n" +
+            "  - Indiquez votre numéro de téléphone pour la livraison\n" +
+            "  - Format: + suivi de 6-15 chiffres\n" +
+            "  - Exemple: `@tel:+33123456789`",
+
+        reset_password: "• `@reset_password:token` *(Obligatoire)*\n" +
+            "  - Réinitialiser votre mot de passe\n" +
+            "  - JWT token valide (Reçu sur la plateforme mrzenn.com)\n" +
+            "  - Exemple: `@reset_password:eyJhbGci...`",
+
+        product: "• `@product:CODE-DU-PRODUIT` *(Obligatoire)*\n" +
+            "  - Obtenir les détails d'un produit\n" +
+            "  - Format: ABC-XY1 (3+ lettres, 2 lettres + 1 chiffre)\n" +
+            "  - Exemple: `@product:SHO-NI5`",
+
+        address: "• `@address:VotreAdresse` *(Obligatoire)*\n" +
+            "  - Définir l'adresse de livraison\n" +
+            "  - 1-30 caractères (lettres, chiffres, virgules)\n" +
+            "  - Exemple: `@address:123RuePrincipale,Paris`",
+
+        lang: "• `@lang` ou `@lang:en/fr` *(Optionnel)*\n" +
+            "  - Changer la langue\n" +
+            "  - Valeurs: en ou fr\n" +
+            "  - Exemples:\n" +
+            "    `@lang` (Sélectionner une langue)\n" +
+            "    `@lang:fr` (définit en Français)",
+
+        home_delivery: "• `@home_delivery` ou `@home_delivery:CODE-DU-PRODUIT` *(Optionnel)*\n" +
+            "  - Demander une livraison à domicile\n" +
+            "  - Aucune valeur nécessaire\n" +
+            "  - Exemples:\n" +
+            "    `@home_delivery` (Livraison à domicile, vous devrez fournir vos informations)\n" +
+            "    `@home_delivery:SHO-NI5` (Définit le code produit pour la livraison)",
+
+        pickup: "• `@pickup` ou `@pickup:CODE-DU-PRODUIT` *(Optionnel)*\n" +
+            "  - Choisir le retrait en magasin\n" +
+            "  - Aucune valeur nécessaire\n" +
+            "  - Exemples:\n" +
+            "    `@pickup` (Obtenir l'adresse de retrait pour le produit)\n" +
+            "    `@pickup:SHO-NI5` (Définit le code produit pour obtenir son adresse de retrait)",
+
+        interested: "• `@interested` ou `@interested:CODE-DU-PRODUIT` *(Optionnel)*\n" +
+            "  - Montrer de l'intérêt pour un produit\n" +
+            "  - Exemples:\n" +
+            "    `@interested` (Intérêt général)\n" +
+            "    `@interested:SHO-NI5` (Intérêt pour un produit spécifique)",
+
+        more_options: "• `@more_options` ou `@more_options:CODE-DU-PRODUIT` *(Optionnel)*\n" +
+            "  - Obtenir plus d'options/variations pour un produit\n" +
+            "  - Exemples:\n" +
+            "    `@more_options` (Options pour le produit actuel)\n" +
+            "    `@more_options:SHO-NI5` (Options pour un produit spécifique)",
+
+        gallery: "• `@gallery` ou `@gallery:CODE-DU-PRODUIT` *(Optionnel)*\n" +
+            "  - Voir la galerie d'images du produit\n" +
+            "  - Exemples:\n" +
+            "    `@gallery` (Voir la galerie du produit actuel)\n" +
+            "    `@gallery:SHO-NI5` (Voir la galerie d'un produit spécifique)",
+
+        faq: "• `@faq` ou `@faq:CODE-DU-PRODUIT` *(Optionnel)*\n" +
+            "  - Obtenir les questions fréquemment posées\n" +
+            "  - Exemples:\n" +
+            "    `@faq` (FAQ sur le produit)\n" +
+            "    `@faq:SHO-NI5` (FAQ pour un produit spécifique)",
+
+        vendor_contact: "• `@vendor_contact` ou `@vendor_contact:CODE-DU-PRODUIT` *(Optionnel)*\n" +
+            "  - Contacter le vendeur du produit\n" +
+            "  - Exemples:\n" +
+            "    `@vendor_contact` (Contacter le vendeur actuel)\n" +
+            "    `@vendor_contact:SHO-NI5` (Contacter le vendeur d'un produit spécifique)",
+
+        more_from_vendor: "• `@more_from_vendor` ou `@more_from_vendor:CODE-DU-PRODUIT` *(Optionnel)*\n" +
+            "  - Voir plus de produits du même vendeur\n" +
+            "  - Exemples:\n" +
+            "    `@more_from_vendor` (Voir d'autres produits du vendeur)\n" +
+            "    `@more_from_vendor:SHO-NI5` (Voir plus du vendeur d'un produit spécifique)"
     }
 }
 
@@ -222,6 +545,14 @@ export const errorMessage = {
     INVALID_CONTENT: {
         en: 'Invalid value for the command. Please check the format and try again. \n_Send *@help* for more information._',
         fr: 'Valeur de commande invalide. Veuillez vérifier le format et réessayer.  \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    UNAUTHORIZED_SENDER: {
+        en: 'This action is not expected from this sender',
+        fr: 'Cette action n\'est pas attendue de cet expéditeur.',
+    },
+    ERROR_UPDATING_PASSWORD: {
+        en: 'An unexpected error occured, while updating the password, please try again later',
+        fr: 'Une erreur inattendue s\'est produite lors de la mise à jour du mot de passe, veuillez réessayer plus tard',
     }
     // PRODUCT_FETCHING: {}
 }

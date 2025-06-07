@@ -14,19 +14,22 @@ import { MongoSanitizer, Sanitizer } from './middlewares/sanitisers.midware.js';
 import { authRoute } from './routes/auth.route.js';
 import { paymentRoute } from './routes/payment.route.js';
 import { userRoute } from './routes/user.route.js';
-import { requestRoute } from "./routes/request.route.js";
 import midErrorHandler from "./middlewares/error.midware.js";
 import { webhookRoute } from "./routes/webhook.route.js";
 import redisClient from "./managers/redis.manager.js";
-import { isProd } from "./constants/db.constant.js";
+import { productRoute } from "./routes/product.route.js";
+import { activityRoute } from "./routes/activity.route.js";
+import { deliveryRoute } from "./routes/delivery.route.js";
+import { plansRoute } from "./routes/plans.route.js";
+import { appInfo } from "./constants/utils.constant.js";
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env[isProd ? 'PORT' : 'PORT_DEV'] || 8900;
-const version = process.env.APP_VERSION || 'v1'
-const allSource = '0.0.0.0';
-const allowedOrigins = [process.env.CLIENT_URL, 'https://localhost'];
+const PORT = appInfo.port || 8900;
+const version = appInfo.version || 'v1'
+const allSource = appInfo.client_ip;
+const allowedOrigins = [appInfo.client_url];
 
 
 // HANDLE ERROR // HANDLE ERROR // HANDLE ERROR
@@ -90,7 +93,7 @@ app.use(MongoSanitizer());
 app.use((req, res, next) => {
     const origin = req.get('origin') || 'Unknown Origin';
     const logMessage = `${new Date().toISOString()} - Origin: ${origin} - Method: ${req.method
-        } - URL: ${req.originalUrl}\n`;
+        } - URL: ${req.originalUrl} - IPAddress: ${req.ip}\n`;
 
     fs.appendFile('logs/request-log.txt', logMessage, (err) => {
         if (err) {
@@ -106,9 +109,12 @@ app.use((req, res, next) => {
 // endPoints :::: V1 API
 app.use('/api/v1', authRoute);
 app.use('/api/v1', paymentRoute);
-app.use('/api/v1', requestRoute);
 app.use('/api/v1', userRoute);
 app.use('/api/v1', webhookRoute);
+app.use('/api/v1', productRoute);
+app.use('/api/v1', activityRoute);
+app.use('/api/v1', deliveryRoute);
+app.use('/api/v1', plansRoute);
 // app.use('/api/v1', preferenceRoute);
 // app.use('/api/v1', agentRoutes);
 

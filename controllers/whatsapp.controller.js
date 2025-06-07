@@ -5,7 +5,7 @@ import { WhatsappService } from "../services/whatsapp.service.js";
 export async function verifyWAWebhook(req, res, next) {
     console.log(req.query)
     const { hub_mode, hub_verify_token, hub_challenge } = req.query;
-    const { VERIFY_TOKEN } = process.env;
+    const VERIFY_TOKEN = process.env.VERIFY_TOKEN;
     if (hub_mode && hub_verify_token) {
         if (hub_mode === "subscribe" && hub_verify_token === VERIFY_TOKEN) {
             console.log("WEBHOOK_VERIFIED");
@@ -50,10 +50,10 @@ export async function initWaMessage(req, res, next) {
                     type: "text"
                 }
             }
-            
+
             // info user about replying
             await wa.sendMessage(contacts[0].wa_id, replyingQuery)
-            
+
             // get user and set user information
             const user_lang = await wa.getUserLanguage(messages[0].from);
             console.log({ user_lang })

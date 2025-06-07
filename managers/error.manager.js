@@ -41,9 +41,9 @@ class ErrorHandler {
     handle(error, context) {
         try {
             const errorObject = {
-                message: error.message,
-                status: error.status,
-                code: error.code,
+                message: error?.message || 'Unknown',
+                status: error?.status || 'Unknown',
+                code: error?.code || 'Unknown',
                 ...(!!context ? { context: context } : {}),
                 timestamp: new Date(),
             };
@@ -78,11 +78,9 @@ class ErrorHandler {
 
         const errorLog = this.errors
             .map((error) => {
-                return `${this.getDashDivider()}${error.timestamp.toISOString()} - \nMessage: ${
-                    error.message
-                } \nCode Status: ${error.status} \nBack-Office Code: ${
-                    error.code
-                } \nContext: ${JSON.stringify(error?.context)} \n`;
+                return `${this.getDashDivider()}${error.timestamp.toISOString()} - \nMessage: ${error.message
+                    } \nCode Status: ${error.status} \nBack-Office Code: ${error.code
+                    } \nContext: ${JSON.stringify(error?.context)} \n`;
             })
             .join(this.getDashDivider());
 

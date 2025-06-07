@@ -26,6 +26,13 @@ export class WhatsAppMessageParser {
                     pattern: /^\+\d{1,4}\d{6,14}$/
                 },
             },
+            reset_password: {
+                pattern: /^@reset_password:([a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+)$/,
+                contentValidation: {
+                    pattern: /^[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+$/,
+                    transformer: (content) => content.trim() // JWT should not be modified
+                }
+            },
 
             // Commands with optional content
             lang: {
