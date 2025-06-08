@@ -12,16 +12,18 @@ export const appInfo = {
     client_ip: process.env[isProd ? 'CLIENT_IP_PROD' : 'CLIENT_IP'],
     client_domain: process.env[isProd ? 'CLIENT_DOMAIN_PROD' : 'CLIENT_DOMAIN'],
 }
-
+const testDome = `.${appInfo.client_domain}`
+console.log('textDomain', testDome)
 export const tokenExpireIn = '10m';
 export const agentRefreshTokenExpireIn = '2h';
 export const refreshTokenExpireIn = '32d';
 export const tokenCookieProps = {
     httpOnly: true,
-    domain: `onrender.com`,
+    domain: testDome,
     path: '/',
     sameSite: 'none',
     secure: true,
+    maxAge: 30*24*60*60*1000
 };
 
 export const carriers = {
