@@ -74,7 +74,7 @@ export class AuthService {
                         // Save User
                         const { status, data } = await this.db.save({
                             modelName,
-                            data: { ...req.cleanUserData, password: userPass },
+                            data: { ...req.cleanUserData, password: userPass, ...(userRole === ROLE.DELIVERY_AGENT ? { agent_code: this.utils.generateRandomString({ type: 'alphaNumeric', length: 6 }).toUpperCase() } : {}) },
                         });
 
                         // Handle save errors

@@ -105,7 +105,11 @@ export const agentSchema = z
         delivery_fee: z.object({
             standard: z.number().min(500),
             express: z.number().min(1).optional()
-        })
+        }),
+        password: z.string()
+            .min(4)
+            .max(16)
+            .regex(simplePassRegex),
     })
 
 export const agentUpdateSchema = z
@@ -124,7 +128,15 @@ export const agentUpdateSchema = z
         delivery_fee: z.object({
             standard: z.number().min(500),
             express: z.number().min(1)
-        }).partial()
+        }).partial(),
+        password: z.string()
+            .min(4)
+            .max(16)
+            .regex(simplePassRegex),
+        newPassword: z.string()
+            .min(4)
+            .max(16)
+            .regex(simplePassRegex),
     })
     .partial()
 
