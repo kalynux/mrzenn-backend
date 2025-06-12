@@ -1,6 +1,5 @@
 import cron from "node-cron";
 import dotenv from "dotenv";
-// import Queue from "bull";
 dotenv.config()
 
 export class CronManager {

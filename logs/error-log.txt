@@ -1015,3 +1015,51 @@ From: CastError: Cast to Boolean failed for value "{ '$cond': { if: { '$lt': [Ar
     at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
     at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
 ----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-12T16:55:08.584Z - 
+Message: You can not delete a product that has a PENDING, READ, ON_HOLD status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-12T16:55:08.585Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-12T16:56:22.458Z - 
+Message: You can not delete a product that has a PENDING, READ, ON_HOLD status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-12T16:56:22.458Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-12T16:56:43.562Z - 
+Message: You can not delete a product that has a PENDING, READ, ON_HOLD status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-12T16:56:22.458Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-12T16:56:43.563Z - 
+Message: You can not delete a product that has a PENDING, READ, ON_HOLD status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 

@@ -1,4 +1,4 @@
-import { COLLECTION, PLAN_STATUS, PLAN_TYPE } from "../constants/db.constant.js";
+import { COLLECTION, ORDER_STATUS, PLAN_STATUS, PLAN_TYPE } from "../constants/db.constant.js";
 import { appInfo } from "../constants/utils.constant.js";
 import DBManager from "../managers/db.manager.js";
 import enc from "../managers/enc.manager.js";
@@ -8,6 +8,7 @@ import { formatMessage, helpCommandMessage, languageMessage, textMessage } from 
 import bcrypt from 'bcrypt';
 
 export class CodeExecutor {
+    static #messageId = null;
     constructor(redis, user) {
         this.db = new DBManager();
         this.utils = new Utility();
@@ -15,6 +16,15 @@ export class CodeExecutor {
         this.redis = redis;
         this.user = user
         this.openConversationTime = 23 * 60 * 60;
+    }
+
+    static set messageId(id) {
+        this.#messageId = id;
+    }
+
+    // Static getter
+    static get messageId() {
+        return this.#messageId;
     }
 
     async savedUserConversation({ message, response, type }) {
@@ -622,6 +632,179 @@ export class CodeExecutor {
         return this.succeed(formatMessage(message, product ? 'interactive' : 'text'));
     }
 
+    // AGENT COMMANDS : START
+    // AGENT COMMANDS : START
+    // AGENT COMMANDS : START
+    async get_my_order(code, content) {
+        const { id, status } = content
+        const { data: orderData, status: orderStatus } = await this.db.getManyWithRefs({
+            modelName: COLLECTION.DELIVERY_LOGS,
+            filters: { deliveryAgentId: id, status },
+            refs: ['deliveryAgentId', { path: 'vendorId', select: 'name primaryPhone' }, { path: 'productId', select: 'name price quantity hasDeliveryFee product_code image' }]
+        });
+
+        const agentMessage = orderData.map(order => {
+            console.log({ ThePRODUCTINFO: order })
+            console.log({ ThePRODUCTID: order.productId })
+            console.log({ ThePRODUCT: order.productId._id })
+            const productCost = Number(order.userInfo.quantity) * Number(order.productId.price)
+            const totalCost = productCost + (order.productId.hasDeliveryFee ? 0 : Number(order.deliveryAgentId.delivery_fee[order.userInfo.deliveryType]))
+            return {
+                message: textMessage.deliveryAgentMessage[order.deliveryAgentId.language || 'fr']
+                    .replace('{{customer.name}}', order.userInfo.name)
+                    .replace('{{customer.phone}}', order.userInfo.phone || order.userInfo.whatsapp)
+                    .replace('{{customer.address}}', order.userInfo.address.replace(/[\r\n,]+/g, ', '))
+                    .replace('{{total_cost}}', totalCost)
+                    .replace('{{product.name}}', order.productId.name)
+                    .replace('{{product.price}}', order.productId.price)
+                    .replace('{{order.quantity}}', order.userInfo.quantity)
+                    .replace('{{order.total_amount}}', productCost)
+                    .replace('{{order.delivery_fee}}', order.productId.hasDeliveryFee ? textMessage.free[order.deliveryAgentId.language || 'fr'] : `${order.deliveryAgentId.delivery_fee[order.userInfo.deliveryType]} FCFA`)
+                    .replace('{{product.code}}', order.productId.product_code)
+                    .replace('{{order.notes}}', (order.userInfo.notes || textMessage.noAdditionalNotes[order.deliveryAgentId.language || 'fr']).replace(/[\r\n]+/g, '\n\n> '))
+                    .replace('{{vendor.name}}', order.vendorId.name)
+                    .replace('{{vendor.phone}}', order.vendorId.primaryPhone)
+                    .replace('{{order.code}}', order.order_code)
+                    .replace('{{order.createdAt}}', new Date(order.createdAt).toLocaleString())
+                    .replace('{{order.updatedAt}}', new Date(order.updatedAt).toLocaleString()),
+                type: 'button',
+                header: {
+                    type: "image",
+                    image: {
+                        link: order.productId.image[0]
+                    }
+                },
+                buttons: [
+                    {
+                        type: "reply",
+                        reply: {
+                            id: `@agent_has_seen:${order._id}`,
+                            title: textMessage.markAsRead[order.deliveryAgentId.language || 'fr']
+                        }
+                    },
+                    {
+                        type: "reply",
+                        reply: {
+                            id: `@agent_on_way:${order._id}`,
+                            title: textMessage.onTheWay[order.deliveryAgentId.language || 'fr']
+                        }
+                    }
+                ]
+            }
+        })
+
+        const allMessages = agentMessage.map(msg => formatMessage(msg, 'interactive'))
+        return this.succeed(allMessages)
+    }
+
+    async agent_has_seen(code, content) {
+        const { data, status } = await this.db.updateOne({
+            modelName: COLLECTION.DELIVERY_LOGS,
+            filters: { _id: content },
+            updateData: { status: ORDER_STATUS.READ },
+            restrictions: { order_code: 1, status: 1, updatedAt: 1 },
+        });
+
+        if (status === 'error' || !data) return 'ERROR_UPDATING_ORDER_STATUS';
+        if (CodeExecutor.messageId) {
+            const message = {
+                message_id: CodeExecutor.messageId,
+                emoji: '👍'
+            }
+
+            return this.succeed(formatMessage(message, 'reaction'));
+        } else {
+            const message = textMessage.orderStatusMessage[this.user.lang]
+                .replace('{{order.code}}', data.order_code)
+                .replace('{{order.status}}', data.status)
+                .replace('{{order.updatedAt}}', new Date(data.updatedAt).toLocaleString())
+
+            return this.succeed(formatMessage(message, 'text'));
+        }
+    }
+
+    async agent_on_way(code, content) {
+        const { data, status } = await this.db.updateOne({
+            modelName: COLLECTION.DELIVERY_LOGS,
+            filters: { _id: content },
+            updateData: { status: ORDER_STATUS.ON_THE_WAY },
+            restrictions: { order_code: 1, status: 1, updatedAt: 1 },
+        });
+
+        if (status === 'error' || !data) return 'ERROR_UPDATING_ORDER_STATUS';
+        if (CodeExecutor.messageId) {
+            const message = {
+                message_id: CodeExecutor.messageId,
+                emoji: '🛵'
+            }
+
+            return this.succeed(formatMessage(message, 'reaction'));
+        } else {
+            const message = textMessage.orderStatusMessage[this.user.lang]
+                .replace('{{order.code}}', data.order_code)
+                .replace('{{order.status}}', data.status)
+                .replace('{{order.updatedAt}}', new Date(data.updatedAt).toLocaleString())
+
+            return this.succeed(formatMessage(message, 'text'));
+        }
+    }
+
+    async check_order_status(code, content) {
+        const { data, status } = await this.db.getOne({
+            modelName: COLLECTION.DELIVERY_LOGS,
+            filters: { _id: content },
+            restrictions: { order_code: 1, status: 1, updatedAt: 1 },
+        });
+
+        if (status === 'error' || !data) return 'ERROR_ORDER_STATUS';
+        // if (CodeExecutor.messageId) {
+        //     const message = {
+        //         message_id: CodeExecutor.messageId,
+        //         emoji: '📦'
+        //     }
+
+        //     return this.succeed(formatMessage(message, 'reaction'));
+        // }
+        const message = textMessage.orderStatusMessage[this.user.lang]
+            .replace('{{order.code}}', data.order_code)
+            .replace('{{order.status}}', data.status)
+            .replace('{{order.updatedAt}}', new Date(data.updatedAt).toLocaleString())
+
+        return this.succeed(formatMessage(message, 'text'));
+    }
+
+    async mark_as_delivered(code, content) {
+        const { data, status } = await this.db.updateOne({
+            modelName: COLLECTION.DELIVERY_LOGS,
+            filters: { _id: content },
+            updateData: { status: ORDER_STATUS.DELIVERED },
+            restrictions: { order_code: 1, status: 1, updatedAt: 1 },
+        });
+
+        if (status === 'error' || !data) return 'ERROR_UPDATING_ORDER_STATUS';
+        if (CodeExecutor.messageId) {
+            const message = {
+                message_id: CodeExecutor.messageId,
+                emoji: '📦'
+            }
+
+            return this.succeed(formatMessage(message, 'reaction'));
+        } else {
+            const message = textMessage.orderStatusMessage[this.user.lang]
+                .replace('{{order.code}}', data.order_code)
+                .replace('{{order.status}}', data.status)
+                .replace('{{order.updatedAt}}', new Date(data.updatedAt).toLocaleString())
+
+            return this.succeed(formatMessage(message, 'text'));
+        }
+    }
+
+
+
+    // AGENT COMMANDS : STOP
+    // AGENT COMMANDS : STOP
+    // AGENT COMMANDS : STOP
+
     async ai(code, content) {
         const product = await this.getProductFromStorage(content)
 
@@ -765,6 +948,12 @@ export class CodeExecutor {
         return this.succeed(formatMessage(message, 'text'));
     }
 
+    // UTILS
+    // UTILS
+    // UTILS
+    // UTILS
+    // UTILS
+
     async getProductFromStorage(content) {
 
         const product = await this.getUserProduct(content)
@@ -783,10 +972,9 @@ export class CodeExecutor {
         } else {
             await this.updateUserVendorRelation({ customerNumber: this.user.phone, vendorId: product.vendorId._id, product_code: product.product_code })
             // update user plan
-            const { data, status } = await this.db.getOneWithARef({
+            const { data, status } = await this.db.getOne({
                 modelName: COLLECTION.VENDORS_PLAN,
-                filters: { vendorId: product.vendorId._id, availability: true },
-                referenceField: 'planId'
+                filters: { vendorId: product.vendorId._id, availability: true }
             })
 
             if (status === 'error' || !data) return this.failed('ERROR_PLAN')

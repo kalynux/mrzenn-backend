@@ -1,4 +1,6 @@
+import { stringify } from "uuid";
 import { errorMessage, formatMessage, languageMessage } from "../services/message.service.js";
+import { CodeExecutor } from "../services/waCodeExecutor.service.js";
 import { WhatsappService } from "../services/whatsapp.service.js";
 
 
@@ -34,6 +36,8 @@ export async function initWaMessage(req, res, next) {
 
         const isNewMessage = await wa.isNewMessage(messages[0].id);
 
+        CodeExecutor.messageId = messages[0].id
+
         console.log({ isNewMessage })
 
         if (!isNewMessage) {
@@ -60,18 +64,19 @@ export async function initWaMessage(req, res, next) {
                 name: contacts[0].profile.name,
             };
             await wa.updateConversation(messages[0].from, user_lang);
+            console.log({ USERFULLMESSAGE: JSON.stringify(messages, null, 2) })
 
             // check if the message is a button reply
-            const userMessage = messages[0].text?.body || messages[0].interactive?.button_reply?.id || messages[0].interactive?.list_reply?.id;
+            const userMessage = messages[0].text?.body || messages[0].interactive?.button_reply?.id || messages[0].interactive?.list_reply?.id || messages[0].button?.payload;
             console.log({ userMessage })
             // parse the message to extract the content and the code
             const { code, content, error } = wa.parse(userMessage);
             console.log({ code, content, error })
 
             // update the vendor plan
-            
-            
-            
+
+
+
             if (error && code) {
                 throw new Error(code);
             } else {

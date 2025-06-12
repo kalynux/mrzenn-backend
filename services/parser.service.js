@@ -107,6 +107,41 @@ export class WhatsAppMessageParser {
                     transformer: (content) => content?.toUpperCase()
                 },
             },
+            get_my_order: {
+                pattern: /^@get_my_order:\s*(\{.*\})$/,
+                contentValidation: {
+                    pattern: /^\{.*\}$/,
+                    transformer: (content) => JSON.parse(content.trim())
+                }
+            },
+            agent_has_seen: {
+                pattern: /^@agent_has_seen:\s*([a-fA-F0-9]{24})$/,
+                contentValidation: {
+                    pattern: /^[a-fA-F0-9]{24}$/,
+                    transformer: (content) => content.trim()
+                }
+            },
+            agent_on_way: {
+                pattern: /^@agent_on_way:\s*([a-fA-F0-9]{24})$/,
+                contentValidation: {
+                    pattern: /^[a-fA-F0-9]{24}$/,
+                    transformer: (content) => content.trim()
+                }
+            },
+            check_order_status: {
+                pattern: /^@check_order_status:\s*([a-fA-F0-9]{24})$/,
+                contentValidation: {
+                    pattern: /^[a-fA-F0-9]{24}$/,
+                    transformer: (content) => content.trim()
+                }
+            },
+            mark_as_delivered: {
+                pattern: /^@mark_as_delivered:\s*([a-fA-F0-9]{24})$/,
+                contentValidation: {
+                    pattern: /^[a-fA-F0-9]{24}$/,
+                    transformer: (content) => content.trim()
+                }
+            },
 
             // Commands that never have content
             help: {
@@ -117,6 +152,7 @@ export class WhatsAppMessageParser {
     }
 
     parse(message) {
+        console.log({ MESSAGEPARSING: message })
         if (typeof message !== 'string') {
             return this._error('INVALID_FORMAT');
         }

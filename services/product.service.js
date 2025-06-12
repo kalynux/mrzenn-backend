@@ -1,4 +1,4 @@
-import { COLLECTION, ROLE } from '../constants/db.constant.js';
+import { COLLECTION, ORDER_STATUS, ROLE } from '../constants/db.constant.js';
 import DBManager from '../managers/db.manager.js';
 import Utility from '../utils/util.js';
 import { Common } from './common.service.js';
@@ -257,6 +257,17 @@ export class ProductService {
                 })
 
                 if (toDeleteStatus === 'error') throw new Error(toDelete ?? 'Un expected error occured');
+
+                const pendingStatus = [ORDER_STATUS.PENDING, ORDER_STATUS.READ, ORDER_STATUS.ON_HOLD]
+
+                // check if product is currently in order log
+                const { data: orderData, status: orderStatus } = await this.db.getOne({
+                    modelName: COLLECTION.DELIVERY_LOGS,
+                    filters: { productId, status: { $in: pendingStatus } },
+                })
+
+                if (orderStatus === 'error') throw new Error(orderData ?? 'Un expected error occured');
+                if (orderData) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You can not delete a product that has a ${pendingStatus.join(', ')} status`)));
 
                 const { image, gallery } = toDelete
 

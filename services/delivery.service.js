@@ -1,5 +1,5 @@
 import fs from "fs";
-import { AGENT_STATUS_IN_STORE, COLLECTION, PLAN_STATUS, PLAN_TYPE, ROLE } from '../constants/db.constant.js';
+import { AGENT_STATUS_IN_STORE, COLLECTION, ORDER_STATUS, PLAN_STATUS, PLAN_TYPE, ROLE } from '../constants/db.constant.js';
 import DBManager from '../managers/db.manager.js';
 import Utility from '../utils/util.js';
 import { Common } from './common.service.js';
@@ -66,7 +66,7 @@ export class DeliveryService {
 
                 // console.log({ orderData, agentData, vendorData, customerData })
                 const productCost = Number(orderData.userInfo.quantity) * Number(productData.price)
-                console.log({ productCost })
+                
                 const totalCost = productCost + (productData.hasDeliveryFee ? 0 : Number(agentData.delivery_fee[orderData.userInfo.deliveryType]))
 
                 const agentMessage = {
@@ -87,7 +87,8 @@ export class DeliveryService {
                         .replace('{{vendor.phone}}', vendorData.primaryPhone)
                         // .replace('{{vendor.link}}', `https://wa.me/${vendorData.whatsapp.replace('+', '')}?text=${encodeURIComponent(textMessage.defaultAgentMsgToCx[vendorData.language || agentData.language || 'fr'].replace('{{product.name}}', productData.name).replace('{{product.quantity}}', orderData.userInfo.quantity) + '\n\n')}`)
                         .replace('{{order.code}}', orderData.order_code)
-                        .replace('{{order.createdAt}}', new Date(orderData.createdAt).toLocaleString()),
+                        .replace('{{order.createdAt}}', new Date(orderData.createdAt).toLocaleString())
+                        .replace('{{order.updatedAt}}', new Date(orderData.updatedAt).toLocaleString()),
                     type: 'button',
                     header: {
                         type: "image",
@@ -176,7 +177,7 @@ export class DeliveryService {
                                     "parameters": [
                                         {
                                             "type": "payload",
-                                            "payload": "@agent_order_status:pending"
+                                            "payload": `@get_my_order:${JSON.stringify({ id: agentData._id, status: ORDER_STATUS.PENDING })}`
                                         }
                                     ]
                                 },

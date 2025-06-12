@@ -212,13 +212,24 @@ export const textMessage = {
         en: 'No additional note provided',
         fr: 'Aucune note supplémentaire fournie'
     },
+    orderStatusMessage: {
+        en: `📦 *ORDER STATUS*\n` +
+            `🆔 *Order Code*: *{{order.code}}*\n` +
+            '🔄 *Status*: `{{order.status}}`\n' +
+            `🕒 *Last Update*: {{order.updatedAt}}\n\n`,
+
+        fr: `📦 *STATUT DE COMMANDE*\n` +
+            `🆔 *Code commande*: *{{order.code}}*\n` +
+            '🔄 *Statut*: `{{order.status}}`\n' +
+            `🕒 *Dernière mise à jour*: {{order.updatedAt}}\n\n`
+    },
     deliveryAgentMessage: {
         en: `🏡 *DELIVERY LOCATION*\n` +
             `👤 *Customer*: {{customer.name}}\n` +
             `📞 *Contact*: {{customer.phone}}\n` +
             `🗺️ *Address*: {{customer.address}}\n\n` +
             // `{{customer.link}}\n\n` +
-            
+
             `ℹ️ *SPECIAL INSTRUCTIONS*\n` +
             `> {{order.notes}}\n\n` +
 
@@ -237,14 +248,15 @@ export const textMessage = {
 
             `📦 *ORDER INFORMATION* 📦\n` +
             `🆔 *Order Code*: {{order.code}}\n` +
-            `📅 *Created At*: {{order.createdAt}}\n\n`,
+            `📅 *Created At*: {{order.createdAt}}\n` +
+            `📅 *Updated At*: {{order.updatedAt}}\n\n`,
 
         fr: `🏡 *LIEU DE LIVRAISON*\n` +
             `👤 *Client*: {{customer.name}}\n` +
             `📞 *Contact*: {{customer.phone}}\n` +
             `🗺️ *Adresse*: {{customer.address}}\n\n` +
             // `{{customer.link}}\n\n` +
-            
+
             `ℹ️ *INSTRUCTIONS SPÉCIALES*\n` +
             `> {{order.notes}}\n\n` +
 
@@ -263,7 +275,8 @@ export const textMessage = {
 
             `📦 *INFO DE COMMANDE* 📦\n` +
             `🆔 *N° Commande*: {{order.code}}\n` +
-            `📅 *Crée le*: {{order.createdAt}}\n\n`
+            `📅 *Crée le*: {{order.createdAt}}\n` +
+            `📅 *Mis à jour*: {{order.updatedAt}}\n\n`
     },
     deliveryMessage: {
         en: `🏡 *DELIVERY LOCATION*\n` +
@@ -695,7 +708,13 @@ export const formatMessage = (message, type = 'text') => {
                     }
                 }))
             }
-        }
+        },
+        reaction: {
+            messaging_product: 'whatsapp',
+            recipient_type: "individual",
+            type: 'reaction',
+            reaction: message
+        },
     }
 
     return messgeFormat[type];

@@ -1,5 +1,4 @@
 import passport from 'passport';
-import Redis from 'ioredis';
 import { RateLimiterRedis } from 'rate-limiter-flexible';
 import { COLLECTION, loginAttemptCount, REDIS_DB, ROLE } from '../constants/db.constant.js';
 import errors from '../constants/error.constant.js';
