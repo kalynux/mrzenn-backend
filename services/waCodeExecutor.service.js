@@ -1,4 +1,4 @@
-import { COLLECTION } from "../constants/db.constant.js";
+import { COLLECTION, PLAN_STATUS, PLAN_TYPE } from "../constants/db.constant.js";
 import { appInfo } from "../constants/utils.constant.js";
 import DBManager from "../managers/db.manager.js";
 import enc from "../managers/enc.manager.js";
@@ -55,10 +55,10 @@ export class CodeExecutor {
         if (status === 'error') return 'PRODUCT_FETCHING';
         if (!product) return 'PRODUCT_NOT_FOUND';
 
-        await this.updateConversationProduct({ contactNumber: this.user.phone, code: 'product', product })
+        await this.updateConversationProduct({ customerNumber: this.user.phone, code: 'product', product })
         await this.updateConversationCode({
             customerNumber: this.user.phone,
-            code: 'product',
+            code: 'product_code',
             content: product.product_code,
         });
         // save user last product call
@@ -102,17 +102,6 @@ export class CodeExecutor {
     async product(code, content) {
         console.log({ code, content, inProduct: 'INPRODUCT' })
         console.log({ userInCodeExecutor: this.user })
-        // update the context product of this contact
-        // await this.updateConversationCode({
-        //     customerNumber: this.user.phone,
-        //     code,
-        //     content: typeof content === 'string' ? content : JSON.stringify(content),
-        // });
-
-        // // check user language
-        // if (!this.user.lang || this.user.lang === 'dfault') {
-        //     return this.succeed(languageMessage);
-        // }
 
         const product = await this.getProductByCode(content)
         if (typeof product === 'string') return this.failed(product)
@@ -777,6 +766,53 @@ export class CodeExecutor {
     }
 
     async getProductFromStorage(content) {
+
+        const product = await this.getUserProduct(content)
+
+        if (!product) {
+            return product;
+        } else if (product && product?.error) {
+            return product;
+        }
+        // update user plan
+        // check if user already has contact with vendor 
+        const isUserVendorRelation = await this.getUserVendorRelation({ customerNumber: this.user.phone, vendorId: product.vendorId._id })
+        console.log({ isUserVendorRelation })
+        if (isUserVendorRelation) {
+            return product
+        } else {
+            await this.updateUserVendorRelation({ customerNumber: this.user.phone, vendorId: product.vendorId._id, product_code: product.product_code })
+            // update user plan
+            const { data, status } = await this.db.getOneWithARef({
+                modelName: COLLECTION.VENDORS_PLAN,
+                filters: { vendorId: product.vendorId._id, availability: true },
+                referenceField: 'planId'
+            })
+
+            if (status === 'error' || !data) return this.failed('ERROR_PLAN')
+
+            const isBalanceOk = data.balance > data.price
+            await this.db.updateOne({
+                modelName: COLLECTION.VENDORS_PLAN,
+                filters: { _id: data._id },
+                updateData: {
+                    $set: {
+                        ...(data.plan_type === PLAN_TYPE.AUTO && !isBalanceOk && { status: PLAN_STATUS.EXPIRED, availability: false })
+                    },
+                    // For AUTO plans, deduct the price, for others just keep balance as is
+                    $inc: {
+                        balance: data.plan_type === PLAN_TYPE.AUTO ? -data.price : 0,
+                        conversations: 1
+                    }
+                },
+                restrictions: { _id: 1 }
+            });
+
+            return product
+        }
+    }
+
+    async getUserProduct(content) {
         const pattern = /^[A-Z]{3,}-[A-Z]{2}\d$/i
 
         if (content && pattern.test(content)) {
@@ -796,7 +832,7 @@ export class CodeExecutor {
 
             let productCode = await this.getConversationCode({
                 customerNumber: this.user.phone,
-                code: 'product',
+                code: 'product_code',
             });
 
             console.log({ productCode })
@@ -866,6 +902,27 @@ export class CodeExecutor {
         await this.redis.expire(key, this.openConversationTime); // Set 23h TTL
     }
 
+    async updateUserVendorRelation({ customerNumber, vendorId, product_code }) {
+        const key = `whatsapp:${customerNumber}:${vendorId}`;
+        await this.redis.set(key, product_code);
+        await this.redis.expire(key, this.openConversationTime); // Set 23h TTL
+    }
+
+    async getConversationCode({ customerNumber, code }) {
+        const key = `whatsapp:${code}:${customerNumber}`;
+        return await this.redis.get(key);
+    }
+
+    async getConversationProduct({ customerNumber, code }) {
+        const key = `whatsapp:${code}:${customerNumber}`;
+        return await this.redis.get(key);
+    }
+
+    async getUserVendorRelation({ customerNumber, vendorId }) {
+        const key = `whatsapp:${customerNumber}:${vendorId}`;
+        return await this.redis.get(key);
+    }
+
     getData(data) {
         try {
             const parsedData = JSON.parse(data);
@@ -879,17 +936,6 @@ export class CodeExecutor {
         if (typeof length !== 'number') throw new Error("Invalid length type passed in text shortener");
 
         return text.length > length ? text.substring(0, (length - 3)) + '...' : text
-    }
-
-
-    async getConversationCode({ customerNumber, code }) {
-        const key = `whatsapp:${code}:${customerNumber}`;
-        return await this.redis.get(key);
-    }
-
-    async getConversationProduct({ customerNumber, code }) {
-        const key = `whatsapp:${code}:${customerNumber}`;
-        return await this.redis.get(key);
     }
 
     succeed(data) {

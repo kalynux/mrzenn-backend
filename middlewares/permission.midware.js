@@ -1,10 +1,12 @@
+import { COLLECTION } from "../constants/db.constant.js";
+import DBManager from "../managers/db.manager.js";
 import PermisionManager from '../managers/perm.manager.js';
 import { Resp } from '../services/response.service.js';
 
 const resp = new Resp();
-const perm = new PermisionManager();
 
 export function checkPermissions(req, res, next) {
+    const perm = new PermisionManager();
     if (req.body.backAction) {
         const backAction = req.body.backAction;
         if (req.authInfo) {
@@ -23,5 +25,33 @@ export function checkPermissions(req, res, next) {
         }
     } else {
         return res.send(resp.getRes(resp.getError('permission', 'unknownAction')));
+    }
+}
+
+export async function setUserPlans(req, res, next) {
+    const db = new DBManager();
+    if (req.authInfo) {
+        const { userId, role } = req.authInfo;
+        try {
+            const { data, status } = await db.getManyWithRefs({
+                modelName: COLLECTION.VENDORS_PLAN,
+                filters: { vendorId: userId },
+                refs: [
+                    { path: 'planId', select: 'name type actual_price promotion_price promotion duration conversation_limit interaction options' }
+                ]
+            });
+
+            if (status === 'error') throw new Error(data ?? 'Un expected error occured');
+
+            const { imagesPerProduct, products, faqs } = data[0].planId.options
+            req['imagesPerProduct'] = imagesPerProduct
+            req['products'] = products
+            req['faqs'] = faqs
+            return next()
+        } catch (error) {
+            return res.send(resp.getRes(resp.getError(undefined, undefined, error)))
+        }
+    } else {
+        return res.send(resp.getRes(resp.getError('auth', 'expiredToken')));
     }
 }

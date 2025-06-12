@@ -131,13 +131,12 @@ export function checkUserIdInfo(req, res, next) {
 /////// PRODUCTS
 export function checkAddProductInfo(req, res, next) {
     // Parse and clean store data
-
-    req.body.isAvailable = req.body.isAvailable ? utils.stringToBoolean(req.body.isAvailable) : {};
-    req.body.hasDeliveryFee = req.body.hasDeliveryFee ? utils.stringToBoolean(req.body.hasDeliveryFee) : [];
-    req.body.deliveryMethods = req.body.deliveryMethods ? JSON.parse(req.body.deliveryMethods) : [];
-    req.body.paymentOptions = req.body.paymentOptions ? JSON.parse(req.body.paymentOptions) : [];
-    req.body.region = req.body.region ? JSON.parse(req.body.region) : [];
-    req.body.faqs = req.body.faqs ? JSON.parse(req.body.faqs) : [];
+    req.body.isAvailable = req.body.isAvailable ? utils.stringToBoolean(req.body.isAvailable) : undefined;
+    req.body.hasDeliveryFee = req.body.hasDeliveryFee ? utils.stringToBoolean(req.body.hasDeliveryFee) : undefined;
+    req.body.deliveryMethods = req.body.deliveryMethods && req.body.deliveryMethods.length ? JSON.parse(req.body.deliveryMethods) : [];
+    req.body.paymentOptions = req.body.paymentOptions && req.body.paymentOptions.length ? JSON.parse(req.body.paymentOptions) : [];
+    req.body.region = req.body.region && req.body.region.length ? JSON.parse(req.body.region) : [];
+    req.body.faqs = req.body.faqs && req.body.faqs.length ? JSON.parse(req.body.faqs) : [];
 
     const { success, data, error } = validation.zIsValidAddProductInput(req.body);
 
@@ -157,14 +156,14 @@ export function checkAddProductInfo(req, res, next) {
 
 export function checkUpdateProductInfo(req, res, next) {
     // Parse and clean store data
-    req.body.params = req.body.params ? JSON.parse(req.body.params) : undefined;
+    // req.body.params = req.body.params && req.body.params.length ? JSON.parse(req.body.params) : undefined;
     req.body.isAvailable = req.body.isAvailable ? utils.stringToBoolean(req.body.isAvailable) : undefined;
     req.body.hasDeliveryFee = req.body.hasDeliveryFee ? utils.stringToBoolean(req.body.hasDeliveryFee) : undefined;
-    req.body.deliveryMethods = req.body.deliveryMethods ? JSON.parse(req.body.deliveryMethods) : undefined;
-    req.body.paymentOptions = req.body.paymentOptions ? JSON.parse(req.body.paymentOptions) : undefined;
-    req.body.region = req.body.region ? JSON.parse(req.body.region) : undefined;
-    req.body.faqs = req.body.faqs ? JSON.parse(req.body.faqs) : undefined;
-    req.body.imagesToRemove = req.body.imagesToRemove ? JSON.parse(req.body.imagesToRemove) : undefined;
+    req.body.deliveryMethods = req.body.deliveryMethods && req.body.deliveryMethods.length ? JSON.parse(req.body.deliveryMethods) : undefined;
+    req.body.paymentOptions = req.body.paymentOptions && req.body.paymentOptions.length ? JSON.parse(req.body.paymentOptions) : undefined;
+    req.body.region = req.body.region && req.body.region.length ? JSON.parse(req.body.region) : undefined;
+    req.body.faqs = req.body.faqs && req.body.faqs.length ? JSON.parse(req.body.faqs) : undefined;
+    req.body.imagesToRemove = req.body.imagesToRemove && req.body.imagesToRemove.length ? JSON.parse(req.body.imagesToRemove) : undefined;
     // 
     // req.body.replaceImage = req.body.replaceImage ? utils.stringToBoolean(req.body.replaceImage) : false;
     // req.body.replaceGallery = req.body.replaceGallery ? utils.stringToBoolean(req.body.replaceGallery) : false;

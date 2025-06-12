@@ -40,7 +40,7 @@ export default class FileManager {
 
     bufferToStream(buffer) {
         const readable = new Readable();
-        readable._read = () => {}; // No-op
+        readable._read = () => { }; // No-op
         readable.push(buffer);
         readable.push(null); // Signal the end of the stream
         return readable;
@@ -123,7 +123,7 @@ export default class FileManager {
                     reject(false);
                     return;
                 };
-                
+
                 try {
                     const jsonData = JSON.parse(data);
                     resolve(jsonData);
@@ -148,12 +148,12 @@ export default class FileManager {
         return `${size.toFixed(2)} ${sizes[index]}`;
     };
 
-    async saveFile({ file, path }) {
+    async saveFile({ file, path, onProgress }) {
         const filetype = this.getFileType(file);
         file.filename = this.getGeneratedFileName(file.originalname, { filetype });
-        return await this.firebase.storeFile({ file, path });
+        return await this.firebase.storeFile({ file, path, onProgress });
     };
-    
+
     async deleteFile({ fileUrl, path, file }) {
         const filePath = this.firebase.getFilePathFromUrl(fileUrl);
         return await this.firebase.deleteFile(filePath);

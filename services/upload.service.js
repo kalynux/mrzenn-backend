@@ -154,7 +154,42 @@ export class UploadService extends FileManager {
         return { success: true };
     }
 
-    async storeFiles({ fileFields, directory }) {
+    // async storeFiles({ fileFields, directory }) {
+    //     if (!directory || directory[directory.length - 1] !== '/') {
+    //         throw new Error(`Invalid directory path. Directory: ${directory}`);
+    //     }
+    //     let urls = {};
+
+    //     for (const field of this.allowedFields) {
+    //         const files = fileFields[field];
+
+    //         // Check if files is defined and is an array
+    //         if (files && Array.isArray(files)) {
+    //             const uploadPromises = files.map(async (file) => {
+    //                 try {
+    //                     const url = await super.saveFile({
+    //                         file,
+    //                         path: `${directory}/`,
+    //                     });
+    //                     return url;
+    //                 } catch (error) {
+    //                     throw new Error(
+    //                         `Failed to upload file ${file.originalname}: ${error.message}`
+    //                     );
+    //                 }
+    //             });
+
+    //             // Await for all uploads to resolve and collect URLs
+    //             urls[field] = await Promise.all(uploadPromises);
+    //         } else {
+    //             console.warn(`No files found for field: ${field}`);
+    //             urls[field] = []; // Optionally store an empty array for that field
+    //         }
+    //     }
+
+    //     return urls; // Return the accumulated URLs
+    // }
+    async storeFiles({ fileFields, directory, onFileUploadProgress }) {
         if (!directory || directory[directory.length - 1] !== '/') {
             throw new Error(`Invalid directory path. Directory: ${directory}`);
         }
@@ -165,11 +200,26 @@ export class UploadService extends FileManager {
 
             // Check if files is defined and is an array
             if (files && Array.isArray(files)) {
-                const uploadPromises = files.map(async (file) => {
+                const uploadPromises = files.map(async (file, index) => {
                     try {
+                        let lastProgress = 0;
                         const url = await super.saveFile({
                             file,
                             path: `${directory}/`,
+                            onProgress: (progress) => {
+                                // Only send progress updates if it's increased significantly
+                                if (progress - lastProgress >= 5 || progress === 100) {
+                                    if (onFileUploadProgress) {
+                                        onFileUploadProgress({
+                                            field,
+                                            fileIndex: index,
+                                            progress,
+                                            fileName: file.originalname
+                                        });
+                                    }
+                                    lastProgress = progress;
+                                }
+                            }
                         });
                         return url;
                     } catch (error) {

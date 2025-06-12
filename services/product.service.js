@@ -1,12 +1,9 @@
-import fs from "fs";
-import { AGENT_STATUS_IN_STORE, COLLECTION, ROLE } from '../constants/db.constant.js';
+import { COLLECTION, ROLE } from '../constants/db.constant.js';
 import DBManager from '../managers/db.manager.js';
 import Utility from '../utils/util.js';
 import { Common } from './common.service.js';
-import { NotificationService } from "./notification.service.js";
 import { Resp } from './response.service.js';
 import FileManager from "../managers/file.manager.js";
-import bcrypt from 'bcrypt';
 
 export class ProductService {
     constructor(req, res, next) {
@@ -20,7 +17,6 @@ export class ProductService {
         this.fileManager = new FileManager()
         this.restrictions = { __v: 0, password: 0, orders: 0, agreeToTerms: 0, notchRecipientId: 0, bottles: 0 };
     }
-
 
     generateProductCode(category) {
         const cleanCategory = category
@@ -44,16 +40,41 @@ export class ProductService {
         return new Promise(async (resolve, reject) => {
             try {
                 // check image file
-                if (!req.files.image) throw new Error("No image file provide. An image is required for every product");
+                if (!req.files.image) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "No image file provide. An image is required for every product")));
 
                 const details = req.cleanProductData;
                 const { userId, role } = req.authInfo;
 
+                // Check if is within subscribe plan
+                // faqs
+                if (details.faqs && req.faqs && details.faqs.length > req.faqs) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of Faqs. Your plan allow ${req.faqs} max`)))
+                // products
+                const { data: countData, status: countStatus } = await this.db.count({
+                    modelName: COLLECTION.PRODUCTS,
+                    filters: { vendorId: userId }
+                })
+                console.log({ countData, countStatus })
+                if (req.products && countData >= req.products) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of Products. Your plan allow ${req.products} max`)))
+                // throw new Error("Testing");
+
+
+                // proceed
                 const product_code = this.generateProductCode(details?.category)
 
                 const { data, status } = await this.db.save({
                     modelName: COLLECTION.PRODUCTS,
                     data: { ...details, vendorId: userId, product_code },
+                    onFileUploadProgress: async (progressInfo) => {
+                        console.log({ FileUploadProgress: JSON.stringify(progressInfo, null, 2) })
+                        // await this.sendWebSocketUpdate({
+                        //     type: 'progress',
+                        //     field: progressInfo.field,
+                        //     fileIndex: progressInfo.fileIndex,
+                        //     progress: progressInfo.progress,
+                        //     fileName: progressInfo.fileName,
+                        //     message: `Uploading ${progressInfo.fileName}: ${Math.round(progressInfo.progress)}%`
+                        // });
+                    }
                 });
 
                 if (status === 'error') throw new Error(data ?? 'Un expected error occured');
@@ -76,7 +97,7 @@ export class ProductService {
                             restrictions: this.restrictions,
                         });
 
-                        if (updatedData.status === 'error' || !!!updatedData.data) throw new Error(updatedData.data);
+                        if (updatedData.status === 'error' || !updatedData.data) throw new Error(updatedData.data);
 
                         productData = updatedData.data;
                     } catch (error) {
@@ -103,7 +124,11 @@ export class ProductService {
                 const { imagesToRemove, productId, ...details } = req.cleanProductData;
                 const { userId, role } = req.authInfo;
 
+                // Check if is within subscribe plan
+                // faqs
+                if (details.faqs && req.faqs && details.faqs.length > req.faqs) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of Faqs. Your plan allow ${req.faqs} max`)))
 
+                // proceed
                 let newFiles = {}
                 // check if we need to update the image or gallery
                 if (req.files) {
@@ -125,6 +150,19 @@ export class ProductService {
                         updateData: { $pull: { gallery: { $in: imagesToRemove } } }
                     })
                 }
+
+                // check that total gallery is within plan subscription
+                const { data: galleryData, status: galleryStatus } = this.db.getOne({
+                    modelName: COLLECTION.PRODUCTS,
+                    filters: { _id: productId, vendorId: userId },
+                    restrictions: { gallery: 1 }
+                })
+
+                if (galleryStatus == 'error') throw new Error(galleryData ?? 'Un expected error occured');
+
+                const maxImagesForGallery = req?.files?.gallery ? galleryData.gallery.length + req.files.gallery.length : galleryData.gallery.length
+                const totalImagesForGallery = imagesToRemove ? maxImagesForGallery - imagesToRemove.length : maxImagesForGallery
+                if (req.imagesPerProduct && totalImagesForGallery > req.imagesPerProduct) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of images for a product gallery. Your plan allow ${req.imagesPerProduct} max`)))
 
                 // Proceed to update the database
                 const { data, status } = await this.db.updateOne({

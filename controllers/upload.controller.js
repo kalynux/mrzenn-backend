@@ -7,8 +7,10 @@ export async function getFile(req, res, next) {
         const resp = new Resp();
         const upload = new UploadService(req, res, next);
 
-        const fileObject = fileProperties.product.newFileProps;
-        const customLimits = fileProperties.product.newFilePropsLimits;
+        const { newFileProps, newFilePropsLimits } = fileProperties.product
+
+        const fileObject = newFileProps.map(fileProps => fileProps.field === 'gallery' ? ({ ...fileProps, maxNumber: Number(req?.imagesPerProduct) || fileProps.maxNumber }) : fileProps);
+        const customLimits = { ...newFilePropsLimits, files: req?.imagesPerProduct ? Number(req?.imagesPerProduct) + 1 : newFilePropsLimits.files };
 
         upload.conditions = fileObject;
         const multerMiddleware = upload.getMultFile({ customLimits });

@@ -116,7 +116,7 @@ export const agentUpdateSchema = z
     .object({
         name: z.string().min(3).max(100),
         email: z.string().email(),
-        region: z.array(z.string().min(3)).min(1),
+        region: z.array(z.string().min(3)),
         primaryPhone: phoneValidationSchema,
         whatsapp: phoneValidationSchema,
         isPublic: z.boolean(),

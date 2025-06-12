@@ -1,5 +1,5 @@
 import fs from "fs";
-import { AGENT_STATUS_IN_STORE, COLLECTION, ROLE } from '../constants/db.constant.js';
+import { AGENT_STATUS_IN_STORE, COLLECTION, PLAN_STATUS, PLAN_TYPE, ROLE } from '../constants/db.constant.js';
 import DBManager from '../managers/db.manager.js';
 import Utility from '../utils/util.js';
 import { Common } from './common.service.js';
@@ -27,7 +27,6 @@ export class DeliveryService {
     addDeliveryInfo({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
-                const { name, address, phone, note, productId, vendorId, deliveryAgentId } = req.body.params;
                 const details = req.cleanDeliveryData
 
                 const order_code = 'ORD-' + (this.utils.generateRandomString({ type: 'alphaNumeric', length: 5 })).toUpperCase()
@@ -37,32 +36,32 @@ export class DeliveryService {
                     data: { ...details, order_code }
                 });
 
-                if (orderStatus === 'error' || !orderData) throw new Error(data ?? 'Un expected error occured');
+                if (orderStatus === 'error' || !orderData) throw new Error(orderData ?? 'Un expected error occured');
 
                 // send whatsapp message to delivery agent
                 const { data: agentData, status: agentStatus } = await this.db.getOne({
                     modelName: COLLECTION.DELIVERY_AGENT,
                     filters: { _id: orderData.deliveryAgentId }
                 })
-                if (agentStatus === 'error' || !agentData) throw new Error(data ?? 'Un expected error occured');
+                if (agentStatus === 'error' || !agentData) throw new Error(agentData ?? 'Un expected error occured');
 
                 const { data: productData, status: productStatus } = await this.db.getOne({
                     modelName: COLLECTION.PRODUCTS,
                     filters: { _id: orderData.productId }
                 })
-                if (productStatus === 'error' || !productData) throw new Error(data ?? 'Un expected error occured');
+                if (productStatus === 'error' || !productData) throw new Error(productData ?? 'Un expected error occured');
 
                 const { data: vendorData, status: vendorStatus } = await this.db.getOne({
                     modelName: COLLECTION.VENDORS,
                     filters: { _id: orderData.vendorId }
                 })
-                if (vendorStatus === 'error' || !vendorData) throw new Error(data ?? 'Un expected error occured');
+                if (vendorStatus === 'error' || !vendorData) throw new Error(vendorData ?? 'Un expected error occured');
 
                 const { data: customerData, status: customerStatus } = await this.db.getOne({
                     modelName: COLLECTION.CUSTOMERS,
                     filters: { whatsapp: orderData.userInfo.whatsapp.replace('+', '') }
                 })
-                if (customerStatus === 'error') throw new Error(data ?? 'Un expected error occured');
+                if (customerStatus === 'error') throw new Error(customerData ?? 'Un expected error occured');
 
 
                 // console.log({ orderData, agentData, vendorData, customerData })
@@ -116,6 +115,34 @@ export class DeliveryService {
 
                 const canSendToAgent = await this.wa.isWithin24hrWindow(agentData.whatsapp.replace('+', ''))
                 console.log({ canSendToAgent })
+
+                // apply the agent message fee
+                // update user plan
+                const { data, status } = await this.db.getOneWithARef({
+                    modelName: COLLECTION.VENDORS_PLAN,
+                    filters: { vendorId: vendorData._id, availability: true },
+                    referenceField: 'planId'
+                })
+
+                if (status === 'error' || !data) throw new Error(data ?? 'Un expected error occured');
+
+                const isBalanceOk = data.balance > data.price
+                console.log({ isBalanceOk, data })
+                await this.db.updateOne({
+                    modelName: COLLECTION.VENDORS_PLAN,
+                    filters: { _id: data._id },
+                    updateData: {
+                        $set: {
+                            ...(data.plan_type === PLAN_TYPE.AUTO && !isBalanceOk && { status: PLAN_STATUS.EXPIRED, availability: false })
+                        },
+                        // For AUTO plans, deduct the agent option cost, for others just keep balance as is
+                        $inc: {
+                            balance: data.plan_type === PLAN_TYPE.AUTO ? -data.planId.interaction.agent : 0,
+                            conversations: 1
+                        }
+                    },
+                    restrictions: { _id: 1 }
+                });
 
                 if (canSendToAgent) {
                     await this.wa.sendMessage(agentData.whatsapp.replace('+', ''), formatMessage(agentMessage, 'interactive'))

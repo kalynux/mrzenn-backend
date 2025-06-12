@@ -1,0 +1,1017 @@
+
+----------------------------------------------------------------------
+2025-06-08T02:19:27.778Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T02:46:22.991Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T15:38:43.352Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T15:38:43.352Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T15:38:43.355Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T15:38:43.352Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T15:38:43.355Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T15:39:09.422Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T17:15:40.241Z - 
+Message: TypeError: WebSocket.Server is not a constructor
+From: TypeError: WebSocket.Server is not a constructor
+    at createWebSocketRoute (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/ws.middleware.js:8:17)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/routes/product.route.js:12:61
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/auth.midware.js:34:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:25:55.301Z - 
+Message: ReferenceError: appInfo is not defined
+From: ReferenceError: appInfo is not defined
+    at createWebSocketRoute (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/ws.middleware.js:8:62)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/routes/product.route.js:12:61
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/auth.midware.js:34:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:26:43.002Z - 
+Message: TypeError: WebSocket.Server is not a constructor
+From: TypeError: WebSocket.Server is not a constructor
+    at createWebSocketRoute (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/ws.middleware.js:9:17)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/routes/product.route.js:12:61
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/auth.midware.js:34:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:33:16.262Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:33:31.347Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:34:44.475Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:35:12.830Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:36:38.525Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:36:48.965Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:38:07.637Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:38:20.932Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:39:06.832Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:119:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:39:36.866Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:112:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:39:48.386Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:119:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:40:02.775Z - 
+Message: ReferenceError: createWebSocketRoute is not defined
+From: ReferenceError: createWebSocketRoute is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:119:5
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:40:15.764Z - 
+Message: TypeError: WebSocket.Server is not a constructor
+From: TypeError: WebSocket.Server is not a constructor
+    at createWebSocketRoute (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/ws.middleware.js:9:17)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:120:20
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:40:42.360Z - 
+Message: TypeError: WebSocket.Server is not a constructor
+From: TypeError: WebSocket.Server is not a constructor
+    at createWebSocketRoute (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/ws.middleware.js:9:17)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:113:25
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T17:44:14.589Z - 
+Message: SyntaxError: Invalid URL: [object Object]
+From: SyntaxError: Invalid URL: [object Object]
+    at initAsClient (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\ws\lib\websocket.js:692:13)
+    at new WebSocket (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\ws\lib\websocket.js:88:7)
+    at createWebSocketRoute (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/ws.middleware.js:9:17)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/server.js:113:25
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T18:04:26.030Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T18:04:26.030Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T18:04:31.918Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T18:04:26.030Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T18:04:31.918Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T18:05:15.899Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T18:14:43.358Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T18:14:43.358Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-08T18:14:54.255Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T18:21:16.339Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-08T18:22:16.373Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-09T11:39:48.096Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-09T11:43:58.870Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-09T11:43:58.870Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T11:44:24.512Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-09T11:44:24.741Z - 
+Message: TypeError: this.cleanupWebSocketServer is not a function
+From: TypeError: this.cleanupWebSocketServer is not a function
+    at WebSocket.<anonymous> (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/managers/ws.manager.js:61:26)
+    at WebSocket.emit (node:events:530:35)
+    at WebSocket.emitClose (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\ws\lib\websocket.js:272:10)
+    at Socket.socketOnClose (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\ws\lib\websocket.js:1341:15)
+    at Socket.emit (node:events:518:28)
+    at TCP.<anonymous> (node:net:337:12)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T11:47:31.641Z - 
+Message: TypeError: Error in addProduct: Cannot read properties of undefined (reading 'get')
+From: TypeError: Error in addProduct: Cannot read properties of undefined (reading 'get')
+    at WebSocketManager.sendMessage (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/managers/ws.manager.js:80:47)
+    at ProductService.sendWsMessage (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:26:26)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:50:22
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:48:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:146:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T12:41:40.341Z - 
+Message: TypeError: Error in addProduct: req.sendWsMessage is not a function
+From: TypeError: Error in addProduct: req.sendWsMessage is not a function
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:50:21
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:48:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:146:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:15:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T12:58:10.160Z - 
+Message: TypeError: Error in addProduct: req.sendWsMessage is not a function
+From: TypeError: Error in addProduct: req.sendWsMessage is not a function
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:51:21
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:48:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:146:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:15:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:15:18.605Z - 
+Message: Error: Failed to upload file 2497045.png: onProgress is not defined
+From: Error: Failed to upload file 2497045.png: onProgress is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/upload.service.js:226:31
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Promise.all (index 0)
+    at async UploadService.storeFiles (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/upload.service.js:233:31)
+    at async req.saveFile (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:61:46)
+    at async file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:79:38
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:15:18.606Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-09T14:15:18.614Z - 
+Message: [object Object]
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:15:18.678Z - 
+Message: TypeError: this.send is not a function
+From: TypeError: this.send is not a function
+    at Timeout._onTimeout (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/managers/ws.manager.js:67:43)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:15:22.372Z - 
+Message: Error: Failed to upload file 2497045.png: onProgress is not defined
+From: Error: Failed to upload file 2497045.png: onProgress is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/upload.service.js:226:31
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Promise.all (index 0)
+    at async UploadService.storeFiles (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/upload.service.js:233:31)
+    at async req.saveFile (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:61:46)
+    at async file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:79:38
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:15:18.606Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:15:22.372Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-09T14:15:22.379Z - 
+Message: [object Object]
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:15:22.457Z - 
+Message: TypeError: this.send is not a function
+From: TypeError: this.send is not a function
+    at Timeout._onTimeout (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/managers/ws.manager.js:67:43)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:25:29.094Z - 
+Message: Error: Failed to upload file 2497045.png: onProgress is not defined
+From: Error: Failed to upload file 2497045.png: onProgress is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/upload.service.js:226:31
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Promise.all (index 0)
+    at async UploadService.storeFiles (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/upload.service.js:233:31)
+    at async req.saveFile (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:61:46)
+    at async file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:90:38
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:25:29.095Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-09T14:25:29.101Z - 
+Message: [object Object]
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:25:29.179Z - 
+Message: TypeError: this.send is not a function
+From: TypeError: this.send is not a function
+    at Timeout._onTimeout (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/managers/ws.manager.js:67:43)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:36:55.211Z - 
+Message: Error: Failed to upload file 2497045.png: onProgress is not defined
+From: Error: Failed to upload file 2497045.png: onProgress is not defined
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/upload.service.js:226:31
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Promise.all (index 0)
+    at async UploadService.storeFiles (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/upload.service.js:233:31)
+    at async req.saveFile (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:61:46)
+    at async file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:90:38
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:36:55.218Z - 
+Message: [object Object]
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:36:55.211Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-09T14:36:55.288Z - 
+Message: TypeError: this.send is not a function
+From: TypeError: this.send is not a function
+    at Timeout._onTimeout (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/managers/ws.manager.js:67:43)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T14:54:55.473Z - 
+Message: TypeError: this.send is not a function
+From: TypeError: this.send is not a function
+    at Timeout._onTimeout (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/managers/ws.manager.js:67:43)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-09T15:03:41.618Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'send')
+From: TypeError: Cannot read properties of undefined (reading 'send')
+    at Timeout._onTimeout (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/managers/ws.manager.js:67:41)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:13:27.211Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T01:13:27.211Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:13:32.329Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T01:13:27.211Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:13:32.329Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:13:47.852Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T01:13:27.211Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:13:32.329Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:13:47.852Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:14:11.884Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T01:13:27.211Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:13:32.329Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:13:47.852Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:14:11.884Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:14:11.891Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T01:16:04.841Z - 
+Message: ReferenceError: COLLECTION is not defined
+From: ReferenceError: COLLECTION is not defined
+    at setUserPlans (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:36:28)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/auth.midware.js:41:5)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at Route.dispatch (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:114:3)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\index.js:284:15
+    at Function.process_params (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\index.js:346:12)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:19:53.223Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'options')
+From: TypeError: Cannot read properties of undefined (reading 'options')
+    at setUserPlans (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:46:74)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:21:22.957Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'options')
+From: TypeError: Cannot read properties of undefined (reading 'options')
+    at setUserPlans (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:47:74)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:24:06.486Z - 
+Message: Error: Error in addProduct: No image file provide. An image is required for every product
+From: Error: Error in addProduct: No image file provide. An image is required for every product
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:43:45
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:40:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:146:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:25:51.233Z - 
+Message: No image file provide. An image is required for every product
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:25:51.233Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T01:27:54.616Z - 
+Message: Error: Error in addProduct: No image file provide. An image is required for every product
+From: Error: Error in addProduct: No image file provide. An image is required for every product
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:43:45
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:40:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:146:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:30:55.327Z - 
+Message: Too many files uploaded 
+Code Status: 400 
+Back-Office Code: FTM400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T01:33:50.306Z - 
+Message: Error: Error in addProduct: No image file provide. An image is required for every product
+From: Error: Error in addProduct: No image file provide. An image is required for every product
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:43:45
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:40:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:146:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:41:14.934Z - 
+Message: You have exceeded the number of Faqs. Your plan allow 5 max
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:30:55.327Z - 
+Message: Too many files uploaded 
+Code Status: 400 
+Back-Office Code: FTM400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:41:14.935Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T01:47:48.232Z - 
+Message: SyntaxError: "undefined" is not valid JSON
+From: SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:140:42)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:64:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:52:53.512Z - 
+Message: SyntaxError: "undefined" is not valid JSON
+From: SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:140:66)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:64:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:55:11.102Z - 
+Message: SyntaxError: "undefined" is not valid JSON
+From: SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:140:66)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:64:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:56:23.480Z - 
+Message: SyntaxError: "undefined" is not valid JSON
+From: SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:140:66)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:64:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:57:03.046Z - 
+Message: SyntaxError: "undefined" is not valid JSON
+From: SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:140:66)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:64:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T01:59:17.166Z - 
+Message: SyntaxError: "undefined" is not valid JSON
+From: SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:140:66)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/upload.controller.js:64:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:03:36.131Z - 
+Message: Error: Error in addProduct: Testing
+From: Error: Error in addProduct: Testing
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:58:23
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:40:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:146:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:05:39.089Z - 
+Message: Error: Error in addProduct: Testing
+From: Error: Error in addProduct: Testing
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:58:23
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:40:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:145:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:07:41.052Z - 
+Message: Error: Error in addProduct: Testing
+From: Error: Error in addProduct: Testing
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:58:23
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:40:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:145:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:08:42.398Z - 
+Message: Error: Error in addProduct: Testing
+From: Error: Error in addProduct: Testing
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:58:23
+    at new Promise (<anonymous>)
+    at ProductService.addProduct (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/services/product.service.js:40:16)
+    at addProductEnd (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/controllers/product.controller.js:5:20)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkAddProductInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:145:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:17:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:09:52.276Z - 
+Message: You have exceeded the number of Products. Your plan allow 12 max
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:09:52.280Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T02:12:44.598Z - 
+Message: You have exceeded the number of Products. Your plan allow 12 max
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:12:44.598Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T02:12:44.604Z - 
+Message: [object Object]
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:13:58.491Z - 
+Message: You have exceeded the number of Products. Your plan allow 12 max
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-06-10T02:13:58.492Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-10T02:17:33.255Z - 
+Message: Too many files uploaded 
+Code Status: 400 
+Back-Office Code: FTM400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-06-11T11:33:48.301Z - 
+Message: CastError: Cast to Boolean failed for value "{ '$cond': { if: { '$lt': [Array] }, then: false, else: true } }" (type Object) at path "availability" because of "CastError"
+From: CastError: Cast to Boolean failed for value "{ '$cond': { if: { '$lt': [Array] }, then: false, else: true } }" (type Object) at path "availability" because of "CastError"
+    at SchemaBoolean.cast (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\boolean.js:233:11)
+    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
+    at SchemaBoolean.castForQuery (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\schema\boolean.js:260:17)
+    at castUpdateVal (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:573:19)
+    at walkUpdatePath (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:294:22)
+    at castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\helpers\query\castUpdate.js:111:7)
+    at model.Query._castUpdate (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4587:10)
+    at model.Query._updateThunk (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3769:25)
+    at model.Query._updateOne (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:3857:23)
+    at model.Query.exec (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\mongoose\lib\query.js:4330:80)
+----------------------------------------------------------------------

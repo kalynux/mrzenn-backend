@@ -32,9 +32,6 @@ export async function initWaMessage(req, res, next) {
             return sendResponse(res, 400, "Bad Request");
         }
 
-        console.log(JSON.stringify(messages, null, 2))
-
-
         const isNewMessage = await wa.isNewMessage(messages[0].id);
 
         console.log({ isNewMessage })
@@ -51,7 +48,7 @@ export async function initWaMessage(req, res, next) {
                 }
             }
 
-            // info user about replying
+            // informing user that we are replying
             await wa.sendMessage(contacts[0].wa_id, replyingQuery)
 
             // get user and set user information
@@ -67,8 +64,14 @@ export async function initWaMessage(req, res, next) {
             // check if the message is a button reply
             const userMessage = messages[0].text?.body || messages[0].interactive?.button_reply?.id || messages[0].interactive?.list_reply?.id;
             console.log({ userMessage })
+            // parse the message to extract the content and the code
             const { code, content, error } = wa.parse(userMessage);
             console.log({ code, content, error })
+
+            // update the vendor plan
+            
+            
+            
             if (error && code) {
                 throw new Error(code);
             } else {
@@ -79,22 +82,6 @@ export async function initWaMessage(req, res, next) {
                 } else {
                     return sendResponse(res, 404, "Not Found");
                 }
-
-
-                // 
-
-                // if (!user_lang || user_lang === 'dfault') {
-                //     const response = await wa.sendMessage(messages[0].from, languageMessage);
-                //     console.log({ response: JSON.stringify(response, null, 2) })
-                //     return sendResponse(res, 200);
-                // } else {
-                //     wa.user = {
-                //         lang: user_lang,
-                //         phone: contacts[0].wa_id,
-                //         name: contacts[0].profile.name,
-                //     };
-                //     return await wa.handleMessage(messages[0], contacts);
-                // }
             }
         }
     } catch (err) {

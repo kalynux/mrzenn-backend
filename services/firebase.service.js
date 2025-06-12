@@ -44,7 +44,32 @@ export default class FirebaseService extends GoogleService {
         }
     }
 
-    async storeFile({ file, path }) {
+    // async storeFile({ file, path }) {
+    //     try {
+    //         if (!file) throw new Error('Please provide a file to store in Firebase');
+
+    //         const filePath = `${path}/${file.filename}`;
+    //         const storageRef = ref(this.storageBucket, filePath);
+    //         const metadata = {
+    //             contentType: file.mimetype,
+    //             customMetadata: {
+    //                 canAccess: true,
+    //             },
+    //         };
+    //         // await storageRef.put(file, { metadata: metadata });
+    //         const snapShot = await uploadBytesResumable(storageRef, file.buffer, metadata);
+    //         const downloadUrl = await this.getUrl(snapShot);
+
+    //         console.log('Got URL:', downloadUrl);
+    //         return downloadUrl;
+    //     } catch (error) {
+
+    //         error.message = `Error storeFile: ${error.message}`;
+    //         throw error;
+    //     }
+    // }
+
+    async storeFile({ file, path, onProgress = () => { } }) {
         try {
             if (!file) throw new Error('Please provide a file to store in Firebase');
 
@@ -56,14 +81,35 @@ export default class FirebaseService extends GoogleService {
                     canAccess: true,
                 },
             };
-            // await storageRef.put(file, { metadata: metadata });
-            const snapShot = await uploadBytesResumable(storageRef, file.buffer, metadata);
-            const downloadUrl = await this.getUrl(snapShot);
 
-            console.log('Got URL:', downloadUrl);
-            return downloadUrl;
+            const uploadTask = uploadBytesResumable(storageRef, file.buffer, metadata);
+
+            return new Promise((resolve, reject) => {
+                uploadTask.on('state_changed',
+                    (snapshot) => {
+                        // Progress callback
+                        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                        if (progress) {
+                            onProgress(progress);
+                        }
+                    },
+                    (error) => {
+                        // Error callback
+                        error.message = `Error storeFile: ${error.message}`;
+                        reject(error);
+                    },
+                    async () => {
+                        // Complete callback
+                        try {
+                            const downloadUrl = await this.getUrl(uploadTask.snapshot);
+                            resolve(downloadUrl);
+                        } catch (error) {
+                            reject(error);
+                        }
+                    }
+                );
+            });
         } catch (error) {
-
             error.message = `Error storeFile: ${error.message}`;
             throw error;
         }
