@@ -180,6 +180,30 @@ export const textMessage = {
         en: 'On the way!',
         fr: 'En route !'
     },
+    PENDING: {
+        en: 'Pending',
+        fr: 'En attente'
+    },
+    READ: {
+        en: 'Read',
+        fr: 'Lu'
+    },
+    ON_THE_WAY: {
+        en: 'On the way',
+        fr: 'En route'
+    },
+    DELIVERED: {
+        en: 'Delivered',
+        fr: 'Livré'
+    },
+    CANCELLED: {
+        en: 'Cancelled',
+        fr: 'Annulé'
+    },
+    ON_HOLD: {
+        en: 'On Hold',
+        fr: 'En pause'
+    },
     defaultAgentMsgToCx: {
         en: 'I am the delivery agent in charge of *{{product.quantity}} x {{product.name}}*',
         fr: 'Je suis l\'agent de livraison en charge de *{{product.quantity}} x {{product.name}}*'
@@ -233,11 +257,11 @@ export const textMessage = {
             `ℹ️ *SPECIAL INSTRUCTIONS*\n` +
             `> {{order.notes}}\n\n` +
 
-            '📝 *ORDER DETAILS* `{{total_cost}} FCFA`\n' +
+            '📝 *ORDER DETAILS* `FCFA {{total_cost}}`\n' +
             `• *Item*: {{product.name}}\n` +
-            `• *Price*: {{product.price}} FCFA\n` +
+            `• *Price*: FCFA {{product.price}}\n` +
             `• *Qty*: {{order.quantity}}\n` +
-            `• *Amount*: {{order.total_amount}} FCFA\n` +
+            `• *Amount*: FCFA {{order.total_amount}}\n` +
             `• *Delivery Fee*: {{order.delivery_fee}}\n` +
             `• *Code*: {{product.code}}\n\n` +
 
@@ -502,6 +526,83 @@ export const helpCommandMessage = {
     }
 }
 
+export const notificationMessage = {
+    PLAN_WARNING: {
+        subject: {
+            en: 'Plan Limit Warning',
+            fr: 'Avertissement de limite de plan'
+        },
+        message: {
+            en: 'Hi {{name}},\n Your {{planType}} plan is nearing its limits (FCFA {{balance}}). To avoid disruptions, please top up soon to maintain seamless service for your customers.',
+            fr: 'Bonjour {{name}},\n Votre plan {{planType}} approche de ses limites ({{balance}} FCFA). Pour éviter les interruptions, rechargez votre compte dès que possible pour assurer un service continu.'
+        }
+    },
+    PLAN_EXPIRED: {
+        subject: {
+            en: 'Plan Expired',
+            fr: 'Plan expiré'
+        },
+        message: {
+            en: 'Hi {{name}},\n Your {{planType}} plan has expired. Renew now to restore full service access.',
+            fr: 'Bonjour {{name}},\n Votre plan {{planType}} a expiré. Renouvelez-le maintenant pour rétablir l\'accès.'
+        }
+    },
+    PLAN_INACTIVE: {
+        subject: {
+            en: 'Plan Inactive',
+            fr: 'Plan inactif'
+        },
+        message: {
+            en: 'Hi {{name}},\n Your {{planType}} plan is inactive. Reactivate to continue using services.',
+            fr: 'Bonjour {{name}},\n Votre plan {{planType}} est inactif. Réactivez-le pour continuer à utiliser les services.'
+        }
+    },
+    NEW_PROMOTION: {
+        subject: {
+            en: 'New Promotion Available!',
+            fr: 'Nouvelle promotion disponible !'
+        },
+        message: {
+            en: 'Hi {{name}},\n A new promotion is available for your {{planType}} plan: {{promotionDetails}}. Activate now!',
+            fr: 'Bonjour {{name}},\n Une nouvelle promotion est disponible pour votre plan {{planType}} : {{promotionDetails}}. Profitez-en dès maintenant !'
+        }
+    },
+    NEW_FEATURE: {
+        subject: {
+            en: 'New Feature Released',
+            fr: 'Nouvelle fonctionnalité disponible'
+        },
+        message: {
+            en: 'Hi {{name}},\n Check out the new feature for your {{planType}} plan: {{featureName}}. Start using it today!',
+            fr: 'Bonjour {{name}},\n Découvrez la nouvelle fonctionnalité pour votre plan {{planType}} : {{featureName}}. Utilisez-la dès maintenant !'
+        }
+    },
+    NEW_ORDER: {
+        subject: {
+            en: 'New Order Received - {{orderCode}}',
+            fr: 'Nouvelle commande reçue - {{orderCode}}'
+        },
+        message: {
+            en: 'New order from {{customerName}} ({{customerPhone}}):\n\n' +
+                '📦 Product: {{productName}}\n' +
+                '💰 Price: FCFA {{price}}\n' +
+                '🔢 Quantity: {{quantity}}\n' +
+                '📅 Order Date: {{orderDate}}\n' +
+                '🚚 Delivery Agent: {{deliveryAgentName}} ({{deliveryAgentPhone}})\n' +
+                '🆔 Order Code: {{orderCode}}\n\n' +
+                '*Total Amount* : `FCFA {{totalPrice}}`',
+            fr: 'Nouvelle commande de {{customerName}} ({{customerPhone}}) :\n\n' +
+                '📦 Produit : {{productName}}\n' +
+                '💰 Prix : {{price}} FCFA\n' +
+                '🔢 Quantité : {{quantity}}\n' +
+                '📅 Date de commande : {{orderDate}}\n' +
+                '🚚 Livreur : {{deliveryAgentName}} ({{deliveryAgentPhone}})\n' +
+                '🆔 Code de commande : {{orderCode}}\n\n' +
+                '*Montant Total* : `{{totalPrice}} FCFA`'
+        }
+    }
+}
+
 export const errorMessage = {
     INVALID_CONTENT: {
         en: 'Incorrect value/message format for this command. \n_Send *@help* for more information._',
@@ -560,12 +661,24 @@ export const errorMessage = {
         fr: 'Valeur de commande invalide. Veuillez vérifier le format et réessayer.  \n_Envoyez *@help* pour plus d\'informations._',
     },
     UNAUTHORIZED_SENDER: {
-        en: 'This action is not expected from this sender',
-        fr: 'Cette action n\'est pas attendue de cet expéditeur.',
+        en: 'This action is not expected from from this chat.',
+        fr: 'Cette action n\'est pas attendue de ce chat.',
+    },
+    RESET_TOKEN_EXPIRED: {
+        en: 'The reset token has expired.',
+        fr: 'Le jeton de réinitialisation a expiré.',
     },
     ERROR_UPDATING_PASSWORD: {
         en: 'An unexpected error occured, while updating the password, please try again later',
         fr: 'Une erreur inattendue s\'est produite lors de la mise à jour du mot de passe, veuillez réessayer plus tard',
+    },
+    PRODUCT_INACTIVE: {
+        en: '*This product is temporarily unavailable.* \nThe vendor is working to resolve the issue.\n\n_We apologize for the inconvenience and appreciate your patience!_',
+        fr: 'Ce produit est temporairement indisponible. \nLe vendeur travaille à résoudre le problème.\n\n_Nous nous excusons pour l\'inconvénient et apprécions votre patience._',
+    },
+    PRODUCT_UNAVAILABLE: {
+        en: '*This product is currently unavailable.* \nThe vendor has removed it from their offerings.\n\n_Explore more from this vendor using *@more_from_vendor*_',
+        fr: '*Ce produit est actuellement indisponible.* \nLe vendeur l\'a retiré de son catalogue.\n\n_Découvrez plus de produits de ce vendeur avec *@more_from_vendor*_'
     }
     // PRODUCT_FETCHING: {}
 }

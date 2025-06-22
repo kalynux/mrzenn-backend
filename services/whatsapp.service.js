@@ -43,12 +43,9 @@ export class WhatsappService extends WhatsAppMessageParser {
     async isNewMessage(messagesId) {
         const key = `whatsapp_message_id:${messagesId}`
         const exists = await this.redis.exists(key);
-        console.log({ key, exists })
         if (exists === 1) {
-            console.log("Message already processed");
             return false;
         } else {
-            console.log("New message");
             await this.redis.set(key, 'processed');
             await this.redis.expire(key, 2 * 60 * 60); // Set 2h TTL
             return true;
@@ -56,7 +53,6 @@ export class WhatsappService extends WhatsAppMessageParser {
     }
 
     async sendMessage(to, message) {
-        console.log({ userInfoBeforeSending: this._user })
         const url = process.env.WHATSAPP_API_URL;
         const headers = {
             'Authorization': `Bearer ${process.env.WHATSAPP_TOKEN}`,
@@ -68,7 +64,6 @@ export class WhatsappService extends WhatsAppMessageParser {
             throwHttpErrors: false
         }).json();
 
-        console.log(response);
         return response;
     }
 
@@ -119,8 +114,6 @@ export class WhatsappService extends WhatsAppMessageParser {
 
         const { error, data } = await this.codeEx[code](code, content);
 
-        console.log(error, data)
-        console.log({ code })
         // saved the conversion
         await this.codeEx.savedUserConversation({ message: `@${code}${content && ':' + content}`, response: !error && code === 'ai' ? data.text.body : data, type: error ? 'error' : code === 'ai' ? code : undefined })
 

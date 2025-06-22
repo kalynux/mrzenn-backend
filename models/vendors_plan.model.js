@@ -22,6 +22,10 @@ const vendorsPlanSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
+    total_conversations: {
+        type: Number,
+        default: 0
+    },
     price: {
         type: Number,
         default: 0,
@@ -42,6 +46,10 @@ const vendorsPlanSchema = new mongoose.Schema({
         required: function () {
             return this.plan_type !== PLAN_TYPE.AUTO; // Not needed for pay-as-you-go
         }
+    },
+    notified: {
+        type: Number,
+        default: 0,
     },
     availability: {
         type: Boolean,

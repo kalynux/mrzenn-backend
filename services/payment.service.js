@@ -460,9 +460,6 @@ export class PaymentService {
     //                     paymentInfo.amount = this.applySystemCashOutFee(paymentInfo.amount);
     //                 }
 
-    //                 console.log({ paymentInfo })
-
-
     //                 // Process NotchPay cash out
     //                 const { transData, responseData, error } = await notchPay.processNotchPayCashOut({ userInfo, paymentInfo });
 
@@ -612,14 +609,14 @@ export class PaymentService {
     }
 
     async updateVendorPlanPayment({ planId, amountPaid, planType }) {
-        return await this.db.updateOne({
+        const updatedPlan = await this.db.updateOne({
             modelName: COLLECTION.VENDORS_PLAN,
             filters: { _id: planId },
             updateData: {
                 $set: {
                     status: PLAN_STATUS.ACTIVE,
                     availability: true,
-                    // balance: { $add: ["$balance", amountPaid] },
+                    notified: 0,
                     last_charged: new Date(),
                     ...(planType !== PLAN_TYPE.AUTO && {
                         end_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
@@ -629,8 +626,17 @@ export class PaymentService {
                     balance: amountPaid
                 }
             },
-            restrictions: { _id: 1 }
+            restrictions: { _id: 1, vendorId: 1 }
         });
+
+        await this.db.update({
+            modelName: COLLECTION.PRODUCTS,
+            filters: { vendorId: updatedPlan.data.vendorId },
+            updateData: { isActive: true },
+            restrictions: this.restrictions,
+        })
+
+        return updatedPlan
     }
 
     // async updateRequestPayment({ requestId, savedPaymentId }) {

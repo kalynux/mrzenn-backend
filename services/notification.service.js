@@ -20,73 +20,73 @@ export class NotificationService {
         this.resp = new Resp();
         this.db = new DBManager();
         this.user = new UserService();
-        this.store = new StoreService();
+        // this.store = new StoreService();
         this.gateway = smsGateway.httmSms;
         this.sender = this.gateway.from.SYSTEM;
         this.httpSMSClient = new HttpSms(this.gateway.apiKey)
     }
 
-    async userInfo(isStoreSending) {
-        try {
-            const {
-                userId,
-                role,
-                primaryPhone: userPrimaryPhone,
-                name: firstName,
-            } = this.req.authInfo;
+    // async userInfo(isStoreSending) {
+    //     try {
+    //         const {
+    //             userId,
+    //             role,
+    //             primaryPhone: userPrimaryPhone,
+    //             name: firstName,
+    //         } = this.req?.authInfo;
 
-            let info = {};
+    //         let info = {};
 
-            if (isStoreSending) {
-                const { data, status } = await this.store.fetchStoreInfo({
-                    storeId,
-                    restrictions: {
-                        contactNumber: 1,
-                        name: 1
-                    }
-                });
+    //         if (isStoreSending) {
+    //             // const { data, status } = await this.store.fetchStoreInfo({
+    //             //     storeId,
+    //             //     restrictions: {
+    //             //         contactNumber: 1,
+    //             //         name: 1
+    //             //     }
+    //             // });
 
-                if (status === 'error' || !data) {
-                    throw new Error(data || 'Failed to fetch store information');
-                }
+    //             // if (status === 'error' || !data) {
+    //             //     throw new Error(data || 'Failed to fetch store information');
+    //             // }
 
-                info = data;
-            } else {
-                info = {
-                    primaryPhone: userPrimaryPhone,
-                    firstName,
-                    lastName,
-                    nickName
-                };
-            }
+    //             // info = data;
+    //         } else {
+    //             info = {
+    //                 primaryPhone: userPrimaryPhone,
+    //                 firstName,
+    //                 lastName,
+    //                 nickName
+    //             };
+    //         }
 
-            const {
-                primaryPhone = userPrimaryPhone,
-                name: storeName,
-                contactNumber
-            } = info;
+    //         const {
+    //             primaryPhone = userPrimaryPhone,
+    //             name: storeName,
+    //             contactNumber
+    //         } = info;
 
-            const name = this.determineName({
-                storeName,
-                lastName,
-                firstName,
-                nickName
-            });
+    //         const name = this.determineName({
+    //             storeName,
+    //             lastName,
+    //             firstName,
+    //             nickName
+    //         });
 
-            const phone = contactNumber?.[0] || primaryPhone;
+    //         const phone = contactNumber?.[0] || primaryPhone;
 
-            return {
-                name,
-                phone,
-                userId,
-                role,
-                storeId
-            };
-        } catch (error) {
-            console.error('Error in Notification.userInfo:', error);
-            throw error;
-        }
-    }
+    //         return {
+    //             name,
+    //             phone,
+    //             userId,
+    //             role,
+    //             storeId
+    //         };
+    //     } catch (error) {
+    //         console.error('Error in Notification.userInfo:', error);
+    //         throw error;
+    //     }
+    // }
 
     determineName({ storeName, lastName, firstName, nickName }) {
         if (storeName) return storeName;
@@ -98,10 +98,12 @@ export class NotificationService {
 
     async setHeaderFooter(isStoreSending) {
         try {
-            const { name, phone } = await this.userInfo(isStoreSending)
+            // const { name, phone } = await this.userInfo(isStoreSending)
 
-            const header = isStoreSending ? this.gateway.storeHeader(name) : `${this.gateway.header} Hi ${name};\n`
-            const footer = isStoreSending ? this.gateway.storeFooter({ storeName: name, storePhone: phone }) : this.gateway.footer
+            // const header = isStoreSending ? this.gateway.storeHeader(name) : this.gateway.header
+            // const footer = isStoreSending ? this.gateway.storeFooter({ storeName: name, storePhone: phone }) : this.gateway.footer
+            const header = this.gateway.header
+            const footer = this.gateway.footer
             return { header, footer }
         } catch (error) {
             console.log('Notification.setHeaderFooter:', error)
@@ -154,7 +156,6 @@ export class NotificationService {
 
     async sendSMSToAuthUser({ sender, message, sendTo: { userId, role } }) {
         const data = await this.setMessage({ sender, message, sendTo: { userId, role } })
-        console.log({ data })
         const response = await this.httpSMSClient.messages.postSend({
             content: data.message,
             from: data.sender,
@@ -166,7 +167,6 @@ export class NotificationService {
 
     async sendSMS({ sender, message, sendTo: { userId, role } }) {
         const data = await this.setMessage({ sender, message, sendTo: { userId, role } })
-        console.log({ data })
         const response = await this.httpSMSClient.messages.postSend({
             content: data.message,
             from: data.sender,

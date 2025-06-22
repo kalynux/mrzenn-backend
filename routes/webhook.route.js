@@ -4,7 +4,6 @@ import { initWaMessage, verifyWAWebhook } from "../controllers/whatsapp.controll
 const router = express.Router()
 
 // router.post("/webhook/pay", paymentWebhook)
-// router.post("/webhook/httpsms", httpSmsWebHook)
 router.get("/webhook/whatsapp", verifyWAWebhook)
 router.post("/webhook/whatsapp", initWaMessage)
 

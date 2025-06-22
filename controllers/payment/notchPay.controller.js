@@ -25,9 +25,7 @@ export async function initNotchPayment(req, res, next) {
     axios.post(url, data, { headers: headers })
         .then(response => {
             console.log("URLCIH: INIT")
-            console.log(response.data)
             verifyNotchPayment(response.data.transaction.reference)
-            // console.log(response.data);
         })
         .catch(error => {
             console.error(error);
@@ -44,7 +42,6 @@ export async function verifyNotchPayment(ref) {
     })
         .then(response => {
             console.log("URLCIH: VERIFIED")
-            console.log(response.data)
             completeNotchPayment(response.data.transaction.reference)
         })
         .catch(error => {
@@ -69,7 +66,6 @@ export async function completeNotchPayment(ref) {
     axios.put(url, data, { headers: headers })
         .then(response => {
             console.log("URLCIH: COMPLETED")
-            console.log(response.data);
         })
         .catch(error => {
             console.error(error);

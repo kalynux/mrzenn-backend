@@ -33,7 +33,6 @@ export default class FirebaseService extends GoogleService {
         try {
             const url = new URL(fileUrl);
             const segments = url.pathname.split('/');
-            console.log({ segments })
             const fileName = segments[segments.length - 1];
 
             const deCodedName = decodeURIComponent(fileName)
@@ -43,31 +42,6 @@ export default class FirebaseService extends GoogleService {
             throw error;
         }
     }
-
-    // async storeFile({ file, path }) {
-    //     try {
-    //         if (!file) throw new Error('Please provide a file to store in Firebase');
-
-    //         const filePath = `${path}/${file.filename}`;
-    //         const storageRef = ref(this.storageBucket, filePath);
-    //         const metadata = {
-    //             contentType: file.mimetype,
-    //             customMetadata: {
-    //                 canAccess: true,
-    //             },
-    //         };
-    //         // await storageRef.put(file, { metadata: metadata });
-    //         const snapShot = await uploadBytesResumable(storageRef, file.buffer, metadata);
-    //         const downloadUrl = await this.getUrl(snapShot);
-
-    //         console.log('Got URL:', downloadUrl);
-    //         return downloadUrl;
-    //     } catch (error) {
-
-    //         error.message = `Error storeFile: ${error.message}`;
-    //         throw error;
-    //     }
-    // }
 
     async storeFile({ file, path, onProgress = () => { } }) {
         try {
@@ -165,7 +139,6 @@ export default class FirebaseService extends GoogleService {
             // Delete the file from Firebase Storage
             await deleteObject(storageRef);
 
-            console.log(`Successfully deleted: ${filePath}`);
             return { success: true, message: `Successfully deleted: ${filePath}` };
 
         } catch (error) {

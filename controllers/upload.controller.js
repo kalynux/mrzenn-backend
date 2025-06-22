@@ -16,8 +16,6 @@ export async function getFile(req, res, next) {
         const multerMiddleware = upload.getMultFile({ customLimits });
         multerMiddleware.fields(upload.multerFields)(req, res, async (err) => {
             if (err) {
-                console.log({ err });
-                console.log(err.code && !err.status);
                 if (err.code && !err.status) {
                     if (err.code == 'LIMIT_UNEXPECTED_FILE') {
                         return res.send(

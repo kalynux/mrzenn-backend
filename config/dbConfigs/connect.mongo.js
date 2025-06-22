@@ -25,7 +25,6 @@ class MongoConnect {
                 w: 'majority',
             });
 
-            // console.log('Connected to MongoDB successfully!');
         } catch (error) {
             console.error('Error connecting to MongoDB:', error.message);
             throw error
@@ -46,7 +45,6 @@ class MongoConnect {
             await client.connect();
             return client.db(dbname);
         } catch (error) {
-            console.log(error)
             throw new Error(error)
         }
     }

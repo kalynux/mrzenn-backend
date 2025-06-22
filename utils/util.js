@@ -268,8 +268,6 @@ export default class Utility {
                 break;
         }
 
-        // console.log({ start, end });
-
         // Build the character set based on the type
         switch (type) {
             case 'number':

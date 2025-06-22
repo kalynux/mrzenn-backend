@@ -1,5 +1,5 @@
 import fs from "fs";
-import { AGENT_STATUS_IN_STORE, COLLECTION, ORDER_STATUS, PLAN_STATUS, PLAN_TYPE, ROLE } from '../constants/db.constant.js';
+import { AGENT_STATUS_IN_STORE, COLLECTION, NOTIFICATION_TYPE, ORDER_STATUS, PLAN_STATUS, PLAN_TYPE, ROLE } from '../constants/db.constant.js';
 import DBManager from '../managers/db.manager.js';
 import Utility from '../utils/util.js';
 import { Common } from './common.service.js';
@@ -8,7 +8,8 @@ import { Resp } from './response.service.js';
 import FileManager from "../managers/file.manager.js";
 import bcrypt from 'bcrypt';
 import { WhatsappService } from "./whatsapp.service.js";
-import { formatMessage, textMessage } from "./message.service.js";
+import { formatMessage, notificationMessage, textMessage } from "./message.service.js";
+import { UserService } from "./user.service.js";
 
 export class DeliveryService {
     constructor(req, res, next) {
@@ -21,6 +22,7 @@ export class DeliveryService {
         this.db = new DBManager();
         this.wa = new WhatsappService()
         this.fileManager = new FileManager()
+        this.userService = new UserService()
         this.restrictions = { __v: 0, password: 0, orders: 0, agreeToTerms: 0, notchRecipientId: 0, bottles: 0 };
     }
 
@@ -64,9 +66,8 @@ export class DeliveryService {
                 if (customerStatus === 'error') throw new Error(customerData ?? 'Un expected error occured');
 
 
-                // console.log({ orderData, agentData, vendorData, customerData })
                 const productCost = Number(orderData.userInfo.quantity) * Number(productData.price)
-                
+
                 const totalCost = productCost + (productData.hasDeliveryFee ? 0 : Number(agentData.delivery_fee[orderData.userInfo.deliveryType]))
 
                 const agentMessage = {
@@ -115,7 +116,6 @@ export class DeliveryService {
                 }
 
                 const canSendToAgent = await this.wa.isWithin24hrWindow(agentData.whatsapp.replace('+', ''))
-                console.log({ canSendToAgent })
 
                 // apply the agent message fee
                 // update user plan
@@ -128,7 +128,6 @@ export class DeliveryService {
                 if (status === 'error' || !data) throw new Error(data ?? 'Un expected error occured');
 
                 const isBalanceOk = data.balance > data.price
-                console.log({ isBalanceOk, data })
                 await this.db.updateOne({
                     modelName: COLLECTION.VENDORS_PLAN,
                     filters: { _id: data._id },
@@ -231,6 +230,21 @@ export class DeliveryService {
                 }
 
                 await this.wa.sendMessage(orderData.userInfo.whatsapp.replace('+', ''), formatMessage(userMessage, 'interactive'))
+
+                // notify the vendor by text
+                const message = notificationMessage[NOTIFICATION_TYPE.NEW_ORDER].message[vendorData.language || 'fr']
+                    .replace('{{customerName}}', orderData.userInfo.name)
+                    .replace('{{customerPhone}}', orderData.userInfo.whatsapp || orderData.userInfo.phone)
+                    .replace('{{productName}}', productData.name)
+                    .replace('{{price}}', productData.price)
+                    .replace('{{quantity}}', orderData.userInfo.quantity)
+                    .replace('{{orderDate}}', new Date(orderData.createdAt).toLocaleString())
+                    .replace('{{deliveryAgentName}}', agentData.name)
+                    .replace('{{deliveryAgentPhone}}', agentData.whatsapp || agentData.primaryPhone)
+                    .replace('{{orderCode}}', orderData.order_code)
+                    .replace('{{totalPrice}}', totalCost);
+
+                await this.userService.notifyVendor({ message, vendors: [{ vendorId: vendorData._id, role: ROLE.VENDOR }] })
 
                 return resolve(this.resp.setCustomRes({
                     response: this.resp.getRes({ message: orderData }),

@@ -152,7 +152,6 @@ export class WhatsAppMessageParser {
     }
 
     parse(message) {
-        console.log({ MESSAGEPARSING: message })
         if (typeof message !== 'string') {
             return this._error('INVALID_FORMAT');
         }

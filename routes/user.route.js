@@ -10,7 +10,7 @@ const router = express.Router()
 router.post("/my/profile", authStrictToken, checkPermissions, getMyProfileEnd)
 router.post("/user/profile", authStrictToken, checkPermissions, getUserProfileEnd)
 router.post('/user/update', authStrictToken, checkPermissions, checkUserUpdateInfo, updateMyProfileEnd);
-router.post('/my/reset-password', checkResetPassInfo, resetPasswordEnd);
+router.post('/user/reset-password', checkResetPassInfo, resetPasswordEnd);
 router.post('/agents/list', authStrictToken, checkPermissions, getAgentsEnd);
 router.post('/agents/search', authStrictToken, checkPermissions, checkAgentCodeInfo, getAgentByCodeEnd);
 

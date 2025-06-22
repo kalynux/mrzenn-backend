@@ -14,7 +14,6 @@ export function authStrictToken(req, res, next) {
     //     return res.send(resp.getRes(resp.getError('auth', 'revokedToken')));
     // }
     if (!token || !refreshToken) return res.send(resp.getRes(resp.getError('auth', 'expiredToken')));
-    // console.log({ token, refreshToken })
     const tokenInfo = enc.getTokenInfo(token);
     if (!tokenInfo) return res.send(resp.getRes(resp.getError('auth', 'invalidToken')));
     if (tokenInfo == 'EXPIRED') {
@@ -44,7 +43,6 @@ export function authStrictToken(req, res, next) {
 export function authToken(req, res, next) {
     const token = req.headers.authorization && req.headers.authorization.split(' ')[1];
     const refreshToken = req.cookies['refreshToken'];
-    console.log({ token })
 
     if (!token) {
         req.authInfo = {};
@@ -52,7 +50,6 @@ export function authToken(req, res, next) {
     }
 
     const tokenInfo = enc.getTokenInfo(token);
-    console.log({ tokenInfo })
     if (!tokenInfo) {
         req.authInfo = {};
         return next();

@@ -53,7 +53,6 @@ export class ProductService {
                     modelName: COLLECTION.PRODUCTS,
                     filters: { vendorId: userId }
                 })
-                console.log({ countData, countStatus })
                 if (req.products && countData >= req.products) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of Products. Your plan allow ${req.products} max`)))
                 // throw new Error("Testing");
 
@@ -152,14 +151,14 @@ export class ProductService {
                 }
 
                 // check that total gallery is within plan subscription
-                const { data: galleryData, status: galleryStatus } = this.db.getOne({
+                const { data: galleryData, status: galleryStatus } = await this.db.getOne({
                     modelName: COLLECTION.PRODUCTS,
                     filters: { _id: productId, vendorId: userId },
                     restrictions: { gallery: 1 }
                 })
 
                 if (galleryStatus == 'error') throw new Error(galleryData ?? 'Un expected error occured');
-
+                
                 const maxImagesForGallery = req?.files?.gallery ? galleryData.gallery.length + req.files.gallery.length : galleryData.gallery.length
                 const totalImagesForGallery = imagesToRemove ? maxImagesForGallery - imagesToRemove.length : maxImagesForGallery
                 if (req.imagesPerProduct && totalImagesForGallery > req.imagesPerProduct) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of images for a product gallery. Your plan allow ${req.imagesPerProduct} max`)))

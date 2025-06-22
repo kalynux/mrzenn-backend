@@ -1,11 +1,12 @@
-import { COLLECTION, ORDER_STATUS, PLAN_STATUS, PLAN_TYPE } from "../constants/db.constant.js";
+import { COLLECTION, NOTIFICATION_TYPE, ORDER_STATUS, PLAN_STATUS, PLAN_TYPE, ROLE } from "../constants/db.constant.js";
 import { appInfo } from "../constants/utils.constant.js";
 import DBManager from "../managers/db.manager.js";
 import enc from "../managers/enc.manager.js";
 import Utility from "../utils/util.js";
 import { Common } from "./common.service.js";
-import { formatMessage, helpCommandMessage, languageMessage, textMessage } from "./message.service.js";
+import { formatMessage, helpCommandMessage, languageMessage, notificationMessage, textMessage } from "./message.service.js";
 import bcrypt from 'bcrypt';
+import { UserService } from "./user.service.js";
 
 export class CodeExecutor {
     static #messageId = null;
@@ -57,13 +58,15 @@ export class CodeExecutor {
             filters: { product_code },
             restrictions: this.restrictions,
             refs: [
-                { path: 'vendorId', select: 'name' },
+                { path: 'vendorId', select: 'name language' },
                 { path: 'deliveryAgentId', select: 'name delivery_fee' }
             ]
         })
 
         if (status === 'error') return 'PRODUCT_FETCHING';
         if (!product) return 'PRODUCT_NOT_FOUND';
+        if (!product.isActive) return 'PRODUCT_INACTIVE';
+        if (!product.isAvailable) return 'PRODUCT_UNAVAILABLE';
 
         await this.updateConversationProduct({ customerNumber: this.user.phone, code: 'product', product })
         await this.updateConversationCode({
@@ -110,8 +113,6 @@ export class CodeExecutor {
     }
 
     async product(code, content) {
-        console.log({ code, content, inProduct: 'INPRODUCT' })
-        console.log({ userInCodeExecutor: this.user })
 
         const product = await this.getProductByCode(content)
         if (typeof product === 'string') return this.failed(product)
@@ -119,7 +120,6 @@ export class CodeExecutor {
         const footer = textMessage.footer_vendor[this.user.lang]
             .replace('{{product.vendorId.name}}', product.vendorId.name)
 
-        // console.log({ delivery_fee: product.deliveryAgentId._id && `${product.deliveryAgentId}`.delivery_fee.standard, hasfee: product.hasDeliveryFee })
 
         const message = {
             message: (textMessage.productBodyMessage[this.user.lang])
@@ -129,7 +129,7 @@ export class CodeExecutor {
                 .replace('{{product.region}}', product.region.join(', '))
                 .replace('{{product.country}}', product.country)
                 .replace('{{product.product_code}}', product.product_code)
-                .replace('{{product.description}}', product.description)
+                .replace('{{product.description}}', this.utils.getShortText(product.description, 710))
                 .replace('{{product.delivery_methods}}', `\n${product.deliveryMethods.map(text => `•    ${textMessage[text][this.user.lang]}`).join('\n')} \n`)
                 .replace('{{product.payment_methods}}', `\n${product.paymentOptions.map(text => `•    ${textMessage[text][this.user.lang]}`).join('\n')} \n`),
             type: 'button',
@@ -138,10 +138,6 @@ export class CodeExecutor {
                 image: {
                     link: product.image[0]
                 }
-                // type: "image",
-                // image: {
-                //     link: "https://fastly.picsum.photos/id/0/5000/3333.jpg?hmac=_j6ghY5fCfSD6tvtcV74zXivkJSPIfR9B8w34XeQmvU"
-                // }
             },
             footer: {
                 text: this.utils.getShortText(footer, 60)
@@ -168,7 +164,6 @@ export class CodeExecutor {
     }
 
     async lang(code, content) {
-        console.log({ code, content, inLand: 'INLANG' })
         if (!content) return this.succeed(languageMessage);
 
         this.user = {
@@ -189,7 +184,6 @@ export class CodeExecutor {
         // no need to reponse on No product in context as we are dealing with language update only
         const product = await this.getProductFromStorage()
 
-        console.log({ INLANG_PRODUCT: product })
 
         const productText = `\n\n${textMessage.clickTheProductBtn[this.user.lang].replace('{{product}}', `*${product?.name}*`)}`
 
@@ -223,7 +217,6 @@ export class CodeExecutor {
 
         // Prepare delivery options based on product availability
         if (product.deliveryMethods.length === 1) {
-            console.log('IN_ONE_DELIVERY_METHOD:', product.deliveryMethods[0], content)
             return await this[product.deliveryMethods[0]](product.deliveryMethods[0], content)
         } else {
             const message = {
@@ -526,7 +519,6 @@ export class CodeExecutor {
         const vendor = await this.getVendorById(product.vendorId._id);
         if (typeof vendor === 'string') return this.failed(vendor)
 
-        console.log({ vendor })
 
         const contact = [
             {
@@ -644,9 +636,6 @@ export class CodeExecutor {
         });
 
         const agentMessage = orderData.map(order => {
-            console.log({ ThePRODUCTINFO: order })
-            console.log({ ThePRODUCTID: order.productId })
-            console.log({ ThePRODUCT: order.productId._id })
             const productCost = Number(order.userInfo.quantity) * Number(order.productId.price)
             const totalCost = productCost + (order.productId.hasDeliveryFee ? 0 : Number(order.deliveryAgentId.delivery_fee[order.userInfo.deliveryType]))
             return {
@@ -716,7 +705,7 @@ export class CodeExecutor {
         } else {
             const message = textMessage.orderStatusMessage[this.user.lang]
                 .replace('{{order.code}}', data.order_code)
-                .replace('{{order.status}}', data.status)
+                .replace('{{order.status}}', textMessage[data.status][this.user.lang])
                 .replace('{{order.updatedAt}}', new Date(data.updatedAt).toLocaleString())
 
             return this.succeed(formatMessage(message, 'text'));
@@ -742,7 +731,7 @@ export class CodeExecutor {
         } else {
             const message = textMessage.orderStatusMessage[this.user.lang]
                 .replace('{{order.code}}', data.order_code)
-                .replace('{{order.status}}', data.status)
+                .replace('{{order.status}}', textMessage[data.status][this.user.lang])
                 .replace('{{order.updatedAt}}', new Date(data.updatedAt).toLocaleString())
 
             return this.succeed(formatMessage(message, 'text'));
@@ -767,7 +756,7 @@ export class CodeExecutor {
         // }
         const message = textMessage.orderStatusMessage[this.user.lang]
             .replace('{{order.code}}', data.order_code)
-            .replace('{{order.status}}', data.status)
+            .replace('{{order.status}}', textMessage[data.status][this.user.lang])
             .replace('{{order.updatedAt}}', new Date(data.updatedAt).toLocaleString())
 
         return this.succeed(formatMessage(message, 'text'));
@@ -792,7 +781,7 @@ export class CodeExecutor {
         } else {
             const message = textMessage.orderStatusMessage[this.user.lang]
                 .replace('{{order.code}}', data.order_code)
-                .replace('{{order.status}}', data.status)
+                .replace('{{order.status}}', textMessage[data.status][this.user.lang])
                 .replace('{{order.updatedAt}}', new Date(data.updatedAt).toLocaleString())
 
             return this.succeed(formatMessage(message, 'text'));
@@ -808,9 +797,6 @@ export class CodeExecutor {
     async ai(code, content) {
         const product = await this.getProductFromStorage(content)
 
-        console.log({ IN_AI: product })
-
-
         if (!product) {
             const message = textMessage.noProductInContext[this.user.lang];
             return this.succeed(formatMessage(message, 'text'));
@@ -819,7 +805,6 @@ export class CodeExecutor {
         }
 
         const { metadata, prompt } = this.formatPrompt(content, product)
-        console.log({ metadata, prompt })
 
         const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
             method: "POST",
@@ -852,8 +837,6 @@ export class CodeExecutor {
         const ai_resp = data.choices[0].message.content
         const message = ai_resp ? `_${textMessage.aiGeneratedResponse[this.user.lang]}_\n\n${ai_resp}` : textMessage.noAIResponse[this.user.lang];
 
-        console.log({ AI_RESPONSE: ai_resp })
-        console.log({ MESSAGE_AI: message })
 
         return this.succeed(formatMessage(message, 'text'));
     }
@@ -861,6 +844,7 @@ export class CodeExecutor {
     formatPrompt(message, product) {
         const name = `Product name: ${product.name}`
         const description = `Product description: \n${product.description}`
+        const product_code = `Product Code/Caterory: \n${product.product_code}`
         const faq = `FAQ about product :\n${product.faqs.map((q, i) => {
             const { question, answer } = q
             return `${i + 1}. ${question}\n ${answer}\n\n`
@@ -869,7 +853,7 @@ export class CodeExecutor {
         const delivery = product.hasDeliveryFee ? `Has no delivery fee (Delivery fee is FREE)${product.deliveryAgentId._id && `\n${product.deliveryAgentId.name}`}` : `There is a delivery fee to pay apart from the normal product price${product.deliveryAgentId._id && `\n${product.deliveryAgentId.name} at ${product.deliveryAgentId.delivery_fee.standard} FCFA${!!product.deliveryAgentId.delivery_fee?.express && ` for Standard and ${product.deliveryAgentId.delivery_fee.express} FCFA for Express delivery`}`}`
         const store = `This product is sold by : ${product.vendorId.name}`
         const deliveryMethod = product.deliveryMethods.length === 2 ? `There 2 ways of getting this product\n1. Home delivery\n2. Pickup at the store\nNote: store location : ${product.pickupAddress}` : product.deliveryMethods.includes('home_delivery') ? 'Home delivery is the only way to get this product' : `Pickup at the store is the only way to get this product. Note: store location : ${product.pickupAddress}`
-        const payment = 'Payment is done on delivery'
+        const payment = 'Payment is done on delivery or pickup'
         const zone = `Our zone of operation are:\nCountry: ${product.country}\nRegions: ${product.region.join(', ')}`
         const language = `Your response should be in ${this.user.lang === 'fr' ? 'French' : 'English'}. As the user is ${this.user.lang === 'fr' ? 'French' : 'English'} speaking.`
 
@@ -881,14 +865,16 @@ export class CodeExecutor {
             `3. Never speculate or provide non-product information\n` +
             `4. Provide responses base on the product information below. (Focus on the product context below to give a response tailored to the product)\n\n` +
             `5. If the product context, does not provide enough information, reponse :"For these query, please refer to the vendor.\nYou can use the command *@vendor_contact*"\n` +
-            `6. Refer the user to type "@help" for a list of the commands applicable to the bot"\n` +
-            `7. 1000 characters is the  maximum length of the reponse"\n` +
-            `8. Use "XAF" as the default currency code\n` +
-            `9. ${language}\n` +
+            `6. Complete your sentences by appreciating a user's query ina very short text. Only suggest the "@help" and other assistance command when the user's query is out of the product context"\n` +
+            `7. Refer the user to type "@help" for a list of the commands applicable to the bot if user prompt has no sense and/or off-topic"\n` +
+            `8. 1000 characters is the  maximum length of the reponse"\n` +
+            `9. Use "XAF" as the default currency code\n` +
+            `10. ${language}\n` +
             `\n**PRODUCT CONTEXT:\n` +
             `${name}\n` +
             `${price}\n` +
             `${description}\n` +
+            `${product_code}\n` +
             `\n**Other information related to the product:\n` +
             `- ${delivery}\n` +
             `- ${deliveryMethod}\n` +
@@ -904,8 +890,8 @@ export class CodeExecutor {
 
     async reset_password(code, content) {
         const { whatsapp, role } = enc.decryptData({ data: content })
-        console.log({ whatsapp, role, phone: this.user.phone })
 
+        if (!whatsapp) return this.failed('RESET_TOKEN_EXPIRED')
         if (whatsapp.replace('+', '') !== this.user.phone) return this.failed('UNAUTHORIZED_SENDER')
 
         const common = new Common()
@@ -966,37 +952,94 @@ export class CodeExecutor {
         // update user plan
         // check if user already has contact with vendor 
         const isUserVendorRelation = await this.getUserVendorRelation({ customerNumber: this.user.phone, vendorId: product.vendorId._id })
-        console.log({ isUserVendorRelation })
         if (isUserVendorRelation) {
             return product
         } else {
-            await this.updateUserVendorRelation({ customerNumber: this.user.phone, vendorId: product.vendorId._id, product_code: product.product_code })
             // update user plan
             const { data, status } = await this.db.getOne({
                 modelName: COLLECTION.VENDORS_PLAN,
-                filters: { vendorId: product.vendorId._id, availability: true }
+                filters: { vendorId: product.vendorId._id}
             })
 
             if (status === 'error' || !data) return this.failed('ERROR_PLAN')
+            if (!data.availability) return this.failed('PRODUCT_INACTIVE')
 
-            const isBalanceOk = data.balance > data.price
-            await this.db.updateOne({
-                modelName: COLLECTION.VENDORS_PLAN,
-                filters: { _id: data._id },
-                updateData: {
-                    $set: {
-                        ...(data.plan_type === PLAN_TYPE.AUTO && !isBalanceOk && { status: PLAN_STATUS.EXPIRED, availability: false })
-                    },
-                    // For AUTO plans, deduct the price, for others just keep balance as is
-                    $inc: {
-                        balance: data.plan_type === PLAN_TYPE.AUTO ? -data.price : 0,
-                        conversations: 1
+
+            if (data.plan_type === PLAN_TYPE.AUTO) {
+                const isBalanceOk = data.balance > data.price
+                let notified = false
+                if (isBalanceOk) {
+                    // notify vendor on low balance
+                    if (data.balance < 1000 && data.notified < 2) {
+                        const userService = new UserService()
+                        const message = notificationMessage[NOTIFICATION_TYPE.PLAN_WARNING].message[product.vendorId.language || 'fr']
+                            .replace('{{name}}', product.vendorId.name)
+                            .replace('{{planType}}', data.plan_type)
+                            .replace('{{balance}}', data.balance);
+
+                        await userService.notifyVendor({ message, vendors: [{ vendorId: product.vendorId._id, role: ROLE.VENDOR }] })
+                        notified = true
                     }
-                },
-                restrictions: { _id: 1 }
-            });
 
-            return product
+                    await this.db.updateOne({
+                        modelName: COLLECTION.VENDORS_PLAN,
+                        filters: { _id: data._id },
+                        updateData: {
+                            $inc: {
+                                balance: -data.price,
+                                conversations: 1,
+                                total_conversations: 1,
+                                ...(notified && { notified: 1 })
+                            }
+                        },
+                        restrictions: { _id: 1 }
+                    });
+
+                    await this.updateUserVendorRelation({ customerNumber: this.user.phone, vendorId: product.vendorId._id, product_code: product.product_code })
+
+                    return product
+                } else {
+                    if (data.notified < 2) {
+                        const userService = new UserService()
+                        const message = notificationMessage[NOTIFICATION_TYPE.PLAN_EXPIRED].message[product.vendorId.language || 'fr']
+                            .replace('{{name}}', product.vendorId.name)
+                            .replace('{{planType}}', data.plan_type)
+
+                        await userService.notifyVendor({ message, vendors: [{ vendorId: product.vendorId._id, role: ROLE.VENDOR }] })
+                        notified = true
+                    }
+
+
+                    await this.db.updateOne({
+                        modelName: COLLECTION.VENDORS_PLAN,
+                        filters: { _id: data._id },
+                        updateData: {
+                            $set: {
+                                ...(data.plan_type === PLAN_TYPE.AUTO && { status: PLAN_STATUS.EXPIRED, availability: false })
+                            },
+                            $inc: {
+                                ...(notified && { notified: 1 })
+                            }
+                        },
+                        restrictions: { _id: 1 }
+                    });
+
+                    await this.db.update({
+                        modelName: COLLECTION.PRODUCTS,
+                        filters: { vendorId: product.vendorId._id },
+                        updateData: { isActive: false },
+                        restrictions: this.restrictions,
+                    })
+
+                    return null
+                }
+
+            } else {
+                // for static PLAN (non-AUTO)
+                await this.updateUserVendorRelation({ customerNumber: this.user.phone, vendorId: product.vendorId._id, product_code: product.product_code })
+
+                return product
+            }
         }
     }
 
@@ -1005,7 +1048,6 @@ export class CodeExecutor {
 
         if (content && pattern.test(content)) {
             const product = await this.getProductByCode(content.toUpperCase())
-            console.log({ product, INSTORAGE: 'INSTORAGE' })
 
             if (typeof product === 'string') return this.failed(product)
 
@@ -1023,7 +1065,6 @@ export class CodeExecutor {
                 code: 'product_code',
             });
 
-            console.log({ productCode })
 
             if (!productCode) {
                 const { data, status } = await this.db.getOne({
@@ -1031,10 +1072,8 @@ export class CodeExecutor {
                     filters: { whatsapp: this.user.phone }
                 })
 
-                console.log({ data, status })
 
                 if (status === 'error' || !data || !data?.lastProduct) return null
-                console.log('lastproduct', !data?.lastProduct)
 
                 productCode = data.lastProduct
             }
@@ -1084,7 +1123,6 @@ export class CodeExecutor {
     }
 
     async updateConversation({ customerNumber, lang = this.user.lang }) {
-        console.log({ customerNumber, lang })
         const key = `whatsapp:${customerNumber}`;
         await this.redis.set(key, lang);
         await this.redis.expire(key, this.openConversationTime); // Set 23h TTL

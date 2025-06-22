@@ -56,4 +56,22 @@ export class Monitor {
             { $set: { conversations: 0 } }
         );
     }
+
+    async checkVendorPlan() {
+        const now = new Date();
+
+        // Step 1: Get all plan with status of WARNING and notified is less than 2 
+        const warnedPlans = await VendorsPlan.find({
+            plan_type: 'AUTO',
+            status: PLAN_STATUS.WARNING,
+            notified: { $lt: 2 },
+            availability: true
+        }).lean();
+
+        if (warnedPlans.length > 0) {
+            // notify the vendor
+            
+        }
+
+    }
 }
