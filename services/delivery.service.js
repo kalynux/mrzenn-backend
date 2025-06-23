@@ -184,7 +184,10 @@ export class DeliveryService {
                         }
                     }
 
-                    await this.wa.sendMessage(agentData.whatsapp.replace('+', ''), message)
+                    const alreadySent = await this.wa.hasSendTemplate(agentData.whatsapp.replace('+', ''), 'notify_agent');
+                    if (!alreadySent) {
+                        await this.wa.sendMessage(agentData.whatsapp.replace('+', ''), message)
+                    }
                 }
 
                 // send confirmation to customer to let him know the order is placed

@@ -79,6 +79,18 @@ export class WhatsappService extends WhatsAppMessageParser {
         return exists === 1;
     }
 
+    async hasSendTemplate(customerNumber, template) {
+        const key = `whatsapp:${template}:${customerNumber}`;
+        const exists = await this.redis.get(key);
+        if (exists) {
+            return true
+        } else {
+            await this.redis.set(key, 1);
+            await this.redis.expire(key, this.openConversationTime);
+            return false
+        }
+    }
+
     async getUserLanguage(customerNumber) {
         const key = `whatsapp:${customerNumber}`;
         const lang = await this.redis.get(key);
