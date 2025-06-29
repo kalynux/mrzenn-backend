@@ -137,7 +137,7 @@ app.use(midErrorHandler);
 app.listen(PORT, allSource, () => {
     console.log(`Server is running at http://localhost:${PORT}`);
     const cron = new CronManager()
-    cron.everyMinute(async () => {
+    cron.everyDay(async () => {
         await monitor.checkAndExpireTrialPlans()
         // await monitor.checkVendorPlanState()
     })
