@@ -48,6 +48,10 @@ export const textMessage = {
         en: 'Home Delivery',
         fr: 'Livraison à domicile'
     },
+    renew_plan_btn: {
+        en: 'Renew',
+        fr: 'Renouveler'
+    },
     pickup: {
         en: 'Pick it up in-store',
         fr: 'Retirez au magasin'
@@ -85,12 +89,12 @@ export const textMessage = {
         fr: 'Contacter *{{product.vendorId.name}}* for more info'
     },
     deliveryFormMessage: {
-        en: 'Complete the form for *{{product.name}}* delivery. Our agent will contact you after submission.',
-        fr: 'Remplissez le formulaire pour la livraison de *{{product.name}}*. Notre agent vous contactera après soumission.'
+        en: 'Complete the order form for *{{product.name}}* delivery. Our delivery agent will contact you shortly after submission.',
+        fr: 'Remplissez le formulaire de commande pour la livraison de *{{product.name}}*. Notre agent de livraison vous contactera peu de temps après la soumission.'
     },
     deliveryFormButton: {
-        en: 'Delivery Details',
-        fr: 'Détails Livraison'
+        en: 'Place order',
+        fr: 'Passer la commande'
     },
     productBodyMessage: {
         en: `*{{product.name}}*\n\n` +
@@ -543,18 +547,18 @@ export const notificationMessage = {
             fr: 'Plan expiré'
         },
         message: {
-            en: 'Hi {{name}},\n Your {{planType}} plan has expired. Renew now to restore full service access.',
-            fr: 'Bonjour {{name}},\n Votre plan {{planType}} a expiré. Renouvelez-le maintenant pour rétablir l\'accès.'
+            en: 'Hi {{name}},\nYour plan ({{plan_type}}) has expired. Renew to restore full access to services.',
+            fr: 'Bonjour {{name}},\nVotre plan ({{plan_type}}) a expiré. Renouvelez-le pour rétablir l\'accès complet aux services.'
         }
     },
-    PLAN_INACTIVE: {
+    PLAN_WILL_EXPIRED: {
         subject: {
-            en: 'Plan Inactive',
-            fr: 'Plan inactif'
+            en: 'Plan Alert',
+            fr: 'Alerte de plan'
         },
         message: {
-            en: 'Hi {{name}},\n Your {{planType}} plan is inactive. Reactivate to continue using services.',
-            fr: 'Bonjour {{name}},\n Votre plan {{planType}} est inactif. Réactivez-le pour continuer à utiliser les services.'
+            en: 'Hi {{name}},\nYour plan ({{plan_type}}) will expire in 3 days. Renew now to avoid service interruption.',
+            fr: 'Bonjour {{name}},\nVotre plan ({{plan_type}}) expire dans 3 jours. Renouvelez maintenant pour éviter une interruption de service.'
         }
     },
     NEW_PROMOTION: {
@@ -673,12 +677,32 @@ export const errorMessage = {
         fr: 'Une erreur inattendue s\'est produite lors de la mise à jour du mot de passe, veuillez réessayer plus tard',
     },
     PRODUCT_INACTIVE: {
-        en: '*This product is temporarily unavailable.* \nThe vendor is working to resolve the issue.\n\n_We apologize for the inconvenience and appreciate your patience!_',
-        fr: 'Ce produit est temporairement indisponible. \nLe vendeur travaille à résoudre le problème.\n\n_Nous nous excusons pour l\'inconvénient et apprécions votre patience._',
+        en: '🚫 *Product Temporarily Unavailable* 🚫\n' +
+            'This product is inactive because the vendor\'s subscription has expired or deactivated. They need to renew their plan to reactivate it.\n\n' +
+            '🔹 *What you can do:*\n' +
+            '- Try again later or check back in 24-48 hours.\n' +
+            '- Contact the vendor directly : *@vendor_contact*.\n' +
+            '_We apologize for the inconvenience and appreciate your patience!_',
+        fr: '🚫 *Produit Temporairement Indisponible* 🚫\n' +
+            'Ce produit est inactif car l\'abonnement du vendeur a expiré ou deactivé. Il doit renouveler son abonnement pour le réactiver.\n\n' +
+            '🔹 *Que faire ?*\n' +
+            '- Réessayez plus tard ou revenez dans 24-48h.\n' +
+            '- Contactez directement le vendeur : *@vendor_contact*.\n' +
+            '_Nous nous excusons pour la gêne occasionnée et vous remercions de votre patience !_',
     },
     PRODUCT_UNAVAILABLE: {
-        en: '*This product is currently unavailable.* \nThe vendor has removed it from their offerings.\n\n_Explore more from this vendor using *@more_from_vendor*_',
-        fr: '*Ce produit est actuellement indisponible.* \nLe vendeur l\'a retiré de son catalogue.\n\n_Découvrez plus de produits de ce vendeur avec *@more_from_vendor*_'
+        en: '📛 *Product Unavailable* 📛\n' +
+            'This product has been *removed by the vendor* and is currently not offered.\n\n' +
+            '🔹 *What you can do:*\n' +
+            '- Browse similar products: *@more_from_vendor*\n' +
+            '- Contact the vendor directly : *@vendor_contact*.\n' +
+            '_We appreciate your understanding!_',
+        fr: '📛 *Produit Indisponible* 📛\n' +
+            'Ce produit a été *retiré par le vendeur* et n\'est plus disponible pour le moment.\n\n' +
+            '🔹 *Que faire ?*\n' +
+            '- Découvrez d\'autres produits : *@more_from_vendor* \n' +
+            '- Contactez directement le vendeur : *@vendor_contact*.\n' +
+            '_Merci de votre compréhension !_',
     }
     // PRODUCT_FETCHING: {}
 }

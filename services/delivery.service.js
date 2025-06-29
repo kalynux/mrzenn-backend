@@ -234,7 +234,9 @@ export class DeliveryService {
 
                 await this.wa.sendMessage(orderData.userInfo.whatsapp.replace('+', ''), formatMessage(userMessage, 'interactive'))
 
-                // notify the vendor by text
+                // notify the vendor by whatsapp or text (SMS)
+                const canSendToVendor = await this.wa.isWithin24hrWindow(vendorData.whatsapp.replace('+', ''))
+
                 const message = notificationMessage[NOTIFICATION_TYPE.NEW_ORDER].message[vendorData.language || 'fr']
                     .replace('{{customerName}}', orderData.userInfo.name)
                     .replace('{{customerPhone}}', orderData.userInfo.whatsapp || orderData.userInfo.phone)
@@ -247,7 +249,11 @@ export class DeliveryService {
                     .replace('{{orderCode}}', orderData.order_code)
                     .replace('{{totalPrice}}', totalCost);
 
-                await this.userService.notifyVendor({ message, vendors: [{ vendorId: vendorData._id, role: ROLE.VENDOR }] })
+                if (canSendToVendor) {
+                    await this.wa.sendMessage(vendorData.whatsapp.replace('+', ''), formatMessage(message, 'text'))
+                } else {
+                    await this.userService.notifyVendor({ message, vendors: [{ vendorId: vendorData._id, role: ROLE.VENDOR }] })
+                }
 
                 return resolve(this.resp.setCustomRes({
                     response: this.resp.getRes({ message: orderData }),

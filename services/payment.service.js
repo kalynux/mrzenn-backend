@@ -33,48 +33,69 @@ export class PaymentService {
             const { planId, paymentInfo, paymentType } = req.cleanInitPaymentData;
 
             try {
+                // Get the plan cx want to activate
+                const { data: planData, status: planStatus } = await this.planService.getPlanById(planId);
+
+                if (planStatus === 'error' || !planData) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, planData)));
+                }
+
+                const planPrice = planData.promotion ? planData.promotion_price : planData.actual_price
+
+                // check plan type and validate the amount
+                if (planData.type === PLAN_TYPE.FIX && paymentInfo.amount !== planPrice) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Incorrect amount, the amount ${paymentInfo.amount} FCFA is different from ${planPrice} FCFA`)));
+                } else if (planData.type === PLAN_TYPE.AUTO && paymentInfo.amount < MIN_PAYABLE_AMOUNT) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Amount paid is less than the minimum amount (${MIN_PAYABLE_AMOUNT} FCFA)`)));
+                }
+
+                // Get user existing plan first
+                const existingPlan = await this.db.getOne({
+                    modelName: COLLECTION.VENDORS_PLAN,
+                    filters: { vendorId: userId, plan_type: planData.type }
+                });
+
+                // create the vendor plan
+                const dataToSave = {
+                    vendorId: userId,
+                    planId,
+                    plan_type: planData.type,
+                    price: planPrice,
+                    // ...(planData.type === PLAN_TYPE.AUTO
+                    //     ? {}
+                    //     : { end_date: new Date() }
+                    // )
+                }
+
+                if (planData.type !== PLAN_TYPE.AUTO) {
+                    let baseDate = new Date();
+
+                    if (existingPlan && existingPlan.data && existingPlan.data.end_date) {
+                        const existingEndDate = new Date(existingPlan.data.end_date);
+                        // If existing end_date is in the future, extend from there
+                        if (existingEndDate > new Date()) {
+                            baseDate = existingEndDate;
+                        }
+                    }
+
+                    dataToSave.end_date = baseDate;
+                }
+
+                const { data: vendorPlanData, status: vendorPlanStatus } = await this.db.updateOne({
+                    modelName: COLLECTION.VENDORS_PLAN,
+                    filters: { vendorId: userId, plan_type: planData.type },
+                    updateData: dataToSave,
+                    option: { upsert: true }
+                })
+
+                if (vendorPlanStatus === 'error' || !vendorPlanData) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, vendorPlanData)));
+                }
+
                 if (this.gateway === PAYMENT_GATEWAY.MYCOOLPAY) {
-                    // Get the plan cx want to activate
-                    const { data: planData, status: planStatus } = await this.planService.getPlanById(planId);
-
-                    if (planStatus === 'error' || !planData) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, planData)));
-                    }
-
-                    const planPrice = planData.promotion ? planData.promotion_price : planData.actual_price
-
-                    // check plan type and validate the amount
-                    if (planData.type === PLAN_TYPE.FIX && paymentInfo.amount !== planPrice) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Incorrect amount, the amount ${paymentInfo.amount} FCFA is different from ${planPrice} FCFA`)));
-                    } else if (planData.type === PLAN_TYPE.AUTO && paymentInfo.amount < MIN_PAYABLE_AMOUNT) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Amount paid is less than the minimum amount (${MIN_PAYABLE_AMOUNT} FCFA)`)));
-                    }
-
                     // Initiate payment using MyCoolPay
                     const coolPay = new MyCoolPayService()
                     const { transData, responseData } = await coolPay.processMyCoolPayment(paymentInfo);
-
-                    // create the vendor plan
-                    const dataToSave = {
-                        vendorId: userId,
-                        planId,
-                        plan_type: planData.type,
-                        price: planPrice,
-                        ...(planData.type === PLAN_TYPE.AUTO
-                            ? {}
-                            : { end_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) }
-                        )
-                    }
-                    const { data: vendorPlanData, status: vendorPlanStatus } = await this.db.updateOne({
-                        modelName: COLLECTION.VENDORS_PLAN,
-                        filters: { vendorId: userId, plan_type: planData.type },
-                        updateData: dataToSave,
-                        option: { upsert: true }
-                    })
-
-                    if (vendorPlanStatus === 'error' || !vendorPlanData) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, vendorPlanData)));
-                    }
 
                     // Save payment information
                     const paymentTransaction = {
@@ -105,47 +126,9 @@ export class PaymentService {
                         field: 'info',
                     }));
                 } else if (this.gateway === PAYMENT_GATEWAY.NOTCHPAY) {
-                    // Get the plan cx want to activate
-                    const { data: planData, status: planStatus } = await this.planService.getPlanById(planId);
-
-                    if (planStatus === 'error' || !planData) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, planData)));
-                    }
-
-                    const planPrice = planData.promotion ? planData.promotion_price : planData.actual_price
-
-                    // check plan type and validate the amount
-                    if (planData.type === PLAN_TYPE.FIX && paymentInfo.amount !== planPrice) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Incorrect amount, the amount ${paymentInfo.amount} FCFA is different from ${planPrice} FCFA`)));
-                    } else if (planData.type === PLAN_TYPE.AUTO && paymentInfo.amount < MIN_PAYABLE_AMOUNT) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Amount paid is less than the minimum amount (${MIN_PAYABLE_AMOUNT} FCFA)`)));
-                    }
-
                     // Initiate payment using NotchPay
                     const notchPay = new NotchPayService()
                     const { transData, responseData } = await notchPay.processNotchPayment(paymentInfo);
-
-                    // create the vendor plan
-                    const dataToSave = {
-                        vendorId: userId,
-                        planId,
-                        plan_type: planData.type,
-                        price: planPrice,
-                        ...(planData.type === PLAN_TYPE.AUTO
-                            ? {}
-                            : { end_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) }
-                        )
-                    }
-                    const { data: vendorPlanData, status: vendorPlanStatus } = await this.db.updateOne({
-                        modelName: COLLECTION.VENDORS_PLAN,
-                        filters: { vendorId: userId, plan_type: planData.type },
-                        updateData: dataToSave,
-                        option: { upsert: true }
-                    })
-
-                    if (vendorPlanStatus === 'error' || !vendorPlanData) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, vendorPlanData)));
-                    }
 
                     // Save payment information
                     const paymentTransaction = {
@@ -228,7 +211,7 @@ export class PaymentService {
 
                         // Update the plan only if the amountpaid is different from 0
                         if (amountPaid > 0) {
-                            const { data: updatedVendorPlanData, status: updateVendorPlanStatus } = await this.updateVendorPlanPayment({ planId: savedPayment.typeId, amountPaid, planType: data.typeId.plan_type });
+                            const { data: updatedVendorPlanData, status: updateVendorPlanStatus } = await this.updateVendorPlanPayment({ planId: savedPayment.typeId, amountPaid, planType: data.typeId.plan_type, userId });
 
                             if (updateVendorPlanStatus === 'error' || !updatedVendorPlanData) {
                                 return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, updatedVendorPlanData)));
@@ -271,7 +254,7 @@ export class PaymentService {
 
                         // Update the plan only if the amountpaid is different from 0
                         if (amountPaid > 0) {
-                            const { data: updatedVendorPlanData, status: updateVendorPlanStatus } = await this.updateVendorPlanPayment({ planId: savedPayment.typeId, amountPaid, planType: data.typeId.plan_type });
+                            const { data: updatedVendorPlanData, status: updateVendorPlanStatus } = await this.updateVendorPlanPayment({ planId: savedPayment.typeId, amountPaid, planType: data.typeId.plan_type, userId });
 
                             if (updateVendorPlanStatus === 'error' || !updatedVendorPlanData) {
                                 return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, updatedVendorPlanData)));
@@ -608,7 +591,28 @@ export class PaymentService {
         });
     }
 
-    async updateVendorPlanPayment({ planId, amountPaid, planType }) {
+    async updateVendorPlanPayment({ planId, amountPaid, planType, userId }) {
+        // Get user existing plan first
+        const existingPlan = await this.db.getOne({
+            modelName: COLLECTION.VENDORS_PLAN,
+            filters: { vendorId: userId, plan_type: planType }
+        });
+
+        let baseDate = new Date();
+        if (planType !== PLAN_TYPE.AUTO) {
+            if (existingPlan && existingPlan.data && existingPlan.data.end_date) {
+                const existingEndDate = new Date(existingPlan.data.end_date);
+                // If existing end_date is in the future, extend from there
+                if (existingEndDate > new Date()) {
+                    baseDate = existingEndDate;
+                }
+            }
+        }
+
+        // Add plan duration
+        const newEndDate = new Date(baseDate);
+        newEndDate.setDate(newEndDate.getDate() + 30);
+
         const updatedPlan = await this.db.updateOne({
             modelName: COLLECTION.VENDORS_PLAN,
             filters: { _id: planId },
@@ -619,7 +623,8 @@ export class PaymentService {
                     notified: 0,
                     last_charged: new Date(),
                     ...(planType !== PLAN_TYPE.AUTO && {
-                        end_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+                        end_date: newEndDate
+                        // end_date: new Date(Date.now() + 2 * 1000)
                     })
                 },
                 $inc: {

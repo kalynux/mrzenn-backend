@@ -23,7 +23,8 @@
             "getPlanTransactions",
             "checkPaymentStatus",
             "getAgents",
-            "getAgentByCode"
+            "getAgentByCode",
+            "startFreeTrial"
         ]
     },
     "DELIVERY_AGENT": {

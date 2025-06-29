@@ -28,6 +28,13 @@ export class CronManager {
         });
     }
 
+    everySecond(load = () => { console.log('No function set for Every Seconds') }) {
+        if (typeof load !== "function") return null
+        cron.schedule('* * * * * *', () => {
+            load();
+        });
+    }
+
     everyWorkingDay(load = () => { console.log('No function set for Every Minutes') }) {
         if (typeof load !== "function") return null
         cron.schedule('0 0 * * 1-5', () => {
@@ -93,6 +100,6 @@ export class CronManager {
     //     return queues.getJob(jobId)
     // }
 
-    
+
 
 }

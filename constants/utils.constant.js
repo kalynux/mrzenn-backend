@@ -41,7 +41,7 @@ export const notiConst = {
 export const smsGateway = {
     httmSms: {
         sender: {
-            mtn: '+237672745831',
+            mtn: '+237652705926' || '+237672745831',
             orange: '+237691550800',
             camtel: '+237621236023',
         },

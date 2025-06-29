@@ -22,6 +22,8 @@ import { activityRoute } from "./routes/activity.route.js";
 import { deliveryRoute } from "./routes/delivery.route.js";
 import { plansRoute } from "./routes/plans.route.js";
 import { appInfo } from "./constants/utils.constant.js";
+import { CronManager } from "./managers/cron.manager.js";
+import monitor from "./managers/monitor.manager.js";
 
 dotenv.config();
 
@@ -120,24 +122,12 @@ app.use('/api/v1', plansRoute);
 // app.use('/api/v1', agentRoutes);
 
 // health check service
-app.use('/api/v1/health-check', (req, res) => { console.log('PING...'); res.sendStatus(200) });
+app.use('/api/v1/health-check', (req, res) => { res.sendStatus(200) });
 
 // dev check endpoints
-app.use('/ping', (req, res) => {
-    res.send('PONG');
+app.use('/up', (req, res) => {
+    res.send(`Up - ${new Date().toISOString()}`);
 });
-app.use('/pong', (req, res) => {
-    res.send('PING');
-});
-
-// // crons - JOBS - Test
-// app.use(() => {
-//     const cronManager = new CronManager();
-//     cronManager.everyDay(exRate.getLatesRate())
-//     cronManager.everyDay(exRate.getCredits(5000, "XAF"))
-// })
-
-
 
 
 // handle thrown errors 
@@ -146,6 +136,11 @@ app.use(midErrorHandler);
 // START SERVER // START SERVER // START SERVER
 app.listen(PORT, allSource, () => {
     console.log(`Server is running at http://localhost:${PORT}`);
+    const cron = new CronManager()
+    cron.everyMinute(async () => {
+        await monitor.checkAndExpireTrialPlans()
+        // await monitor.checkVendorPlanState()
+    })
 });
 
 

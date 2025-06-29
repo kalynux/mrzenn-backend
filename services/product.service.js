@@ -64,7 +64,7 @@ export class ProductService {
                     modelName: COLLECTION.PRODUCTS,
                     data: { ...details, vendorId: userId, product_code },
                     onFileUploadProgress: async (progressInfo) => {
-                        console.log({ FileUploadProgress: JSON.stringify(progressInfo, null, 2) })
+                        // console.log({ FileUploadProgress: JSON.stringify(progressInfo, null, 2) })
                         // await this.sendWebSocketUpdate({
                         //     type: 'progress',
                         //     field: progressInfo.field,

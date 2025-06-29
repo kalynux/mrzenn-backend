@@ -248,7 +248,7 @@ export class CodeExecutor {
         url.searchParams.set('code', product.product_code);
         url.searchParams.set('tel', this.user.phone);
         url.searchParams.set('name', this.user.name || '')
-        url.searchParams.set('language', this.user.lang || '')
+        url.searchParams.set('lang', this.user.lang || '')
 
         const message = {
             type: 'cta_url',
@@ -958,7 +958,7 @@ export class CodeExecutor {
             // update user plan
             const { data, status } = await this.db.getOne({
                 modelName: COLLECTION.VENDORS_PLAN,
-                filters: { vendorId: product.vendorId._id}
+                filters: { vendorId: product.vendorId._id }
             })
 
             if (status === 'error' || !data) return this.failed('ERROR_PLAN')

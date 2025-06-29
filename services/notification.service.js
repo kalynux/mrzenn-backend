@@ -106,7 +106,6 @@ export class NotificationService {
             const footer = this.gateway.footer
             return { header, footer }
         } catch (error) {
-            console.log('Notification.setHeaderFooter:', error)
             throw error;
         }
     }
@@ -149,7 +148,6 @@ export class NotificationService {
                 return config
             }
         } catch (error) {
-            console.log('Notification.setMessage:', error)
             throw error;
         }
     }

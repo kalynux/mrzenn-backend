@@ -36,9 +36,9 @@ export class MyCoolPayService {
             const data = {
                 transaction_amount: 100 || paymentInfo.amount, // please check this when going on (payment issue)
                 transaction_currency: paymentInfo?.currency || "XAF",
-                transaction_reason: paymentInfo?.reason || "Buying Gas Bottle at MrZenn",
+                transaction_reason: paymentInfo?.reason || "Subscribing to MrZenn Service",
                 app_transaction_ref: transRef,
-                customer_phone_number: '+237672745831' || paymentInfo.phone,
+                customer_phone_number: '+237652705926' || paymentInfo.phone,
                 customer_name: paymentInfo.name,
                 customer_email: paymentInfo?.email,
                 customer_lang: paymentInfo?.language || "en",
