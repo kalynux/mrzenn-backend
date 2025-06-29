@@ -8,7 +8,8 @@ import { NotificationService } from "./notification.service.js";
 import { Resp } from './response.service.js';
 import bcrypt from 'bcrypt';
 import enc from "../managers/enc.manager.js";
-import { notificationMessage } from "./message.service.js";
+import { formatMessage, notificationMessage } from "./message.service.js";
+import { WhatsappService } from "./whatsapp.service.js";
 
 export class UserService {
     constructor(req, res, next) {
@@ -16,10 +17,19 @@ export class UserService {
         this.res = res;
         this.next = next;
         this.utils = new Utility();
+        this.wa = new WhatsappService()
         this.restrictions = { __v: 0, password: 0, orders: 0, agreeToTerms: 0, notchRecipientId: 0, bottles: 0 };
         this.common = new Common();
         this.resp = new Resp();
         this.db = new DBManager();
+    }
+
+    async canWhatsappUser(number) {
+        return await this.wa.isWithin24hrWindow(number.replace('+', ''))
+    }
+
+    async sendWhatsappToUser(number, message, type = 'text') {
+        return await this.wa.sendMessage(number.replace('+', ''), formatMessage(message, type))
     }
 
     async getUserInfo({ userId, role, restrictions = {} }) {

@@ -58,7 +58,7 @@ export class CodeExecutor {
             filters: { product_code },
             restrictions: this.restrictions,
             refs: [
-                { path: 'vendorId', select: 'name language' },
+                { path: 'vendorId', select: 'name language whatsapp' },
                 { path: 'deliveryAgentId', select: 'name delivery_fee' }
             ]
         })
@@ -943,7 +943,7 @@ export class CodeExecutor {
     async getProductFromStorage(content) {
 
         const product = await this.getUserProduct(content)
-
+        console.log({ product })
         if (!product) {
             return product;
         } else if (product && product?.error) {
@@ -974,10 +974,16 @@ export class CodeExecutor {
                         const userService = new UserService()
                         const message = notificationMessage[NOTIFICATION_TYPE.PLAN_WARNING].message[product.vendorId.language || 'fr']
                             .replace('{{name}}', product.vendorId.name)
-                            .replace('{{planType}}', data.plan_type)
+                            .replace('{{plan_type}}', data.plan_type)
                             .replace('{{balance}}', data.balance);
 
-                        await userService.notifyVendor({ message, vendors: [{ vendorId: product.vendorId._id, role: ROLE.VENDOR }] })
+                        const canSendToVendor = await userService.canWhatsappUser(product.vendorId.whatsapp)
+
+                        if (canSendToVendor) {
+                            await userService.sendWhatsappToUser(product.vendorId.whatsapp, message)
+                        } else {
+                            await userService.notifyVendor({ message, vendors: [{ vendorId: product.vendorId._id, role: ROLE.VENDOR }] })
+                        }
                         notified = true
                     }
 
@@ -1003,9 +1009,15 @@ export class CodeExecutor {
                         const userService = new UserService()
                         const message = notificationMessage[NOTIFICATION_TYPE.PLAN_EXPIRED].message[product.vendorId.language || 'fr']
                             .replace('{{name}}', product.vendorId.name)
-                            .replace('{{planType}}', data.plan_type)
+                            .replace('{{plan_type}}', data.plan_type)
 
-                        await userService.notifyVendor({ message, vendors: [{ vendorId: product.vendorId._id, role: ROLE.VENDOR }] })
+                        const canSendToVendor = await userService.canWhatsappUser(product.vendorId.whatsapp)
+
+                        if (canSendToVendor) {
+                            await userService.sendWhatsappToUser(product.vendorId.whatsapp, message)
+                        } else {
+                            await userService.notifyVendor({ message, vendors: [{ vendorId: product.vendorId._id, role: ROLE.VENDOR }] })
+                        }
                         notified = true
                     }
 
@@ -1057,6 +1069,7 @@ export class CodeExecutor {
                 customerNumber: this.user.phone,
                 code: 'product',
             }));
+            console.log({ PRODUCTFOR8GETPRODUCT: product })
 
             if (product && product?.name) return product
 
@@ -1065,6 +1078,7 @@ export class CodeExecutor {
                 code: 'product_code',
             });
 
+            console.log({ PRODUCTFOR8GETPRODUCTCODE: productCode })
 
             if (!productCode) {
                 const { data, status } = await this.db.getOne({
@@ -1079,6 +1093,7 @@ export class CodeExecutor {
             }
 
             const productFromDB = await this.getProductByCode(productCode.toUpperCase())
+            console.log({ PRODUCTFOR8GETPRODUCTCODE_FROMDB: productFromDB })
 
             if (typeof productFromDB === 'string') return this.failed(productFromDB)
 

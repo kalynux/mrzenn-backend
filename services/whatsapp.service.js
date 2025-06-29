@@ -114,7 +114,7 @@ export class WhatsappService extends WhatsAppMessageParser {
         if (code === 'product') {
             await this.codeEx.updateConversationCode({
                 customerNumber: this._user.phone,
-                code,
+                code: 'product_code',
                 content: typeof content === 'string' ? content : JSON.stringify(content),
             })
         }

@@ -537,8 +537,8 @@ export const notificationMessage = {
             fr: 'Avertissement de limite de plan'
         },
         message: {
-            en: 'Hi {{name}},\n Your {{planType}} plan is nearing its limits (FCFA {{balance}}). To avoid disruptions, please top up soon to maintain seamless service for your customers.',
-            fr: 'Bonjour {{name}},\n Votre plan {{planType}} approche de ses limites ({{balance}} FCFA). Pour éviter les interruptions, rechargez votre compte dès que possible pour assurer un service continu.'
+            en: 'Hi {{name}},\n Your {{plan_type}} plan is nearing its limits (FCFA {{balance}}). To avoid disruptions, please top up soon to maintain seamless service for your customers.',
+            fr: 'Bonjour {{name}},\n Votre plan {{plan_type}} approche de ses limites ({{balance}} FCFA). Pour éviter les interruptions, rechargez votre compte dès que possible pour assurer un service continu.'
         }
     },
     PLAN_EXPIRED: {
@@ -567,8 +567,8 @@ export const notificationMessage = {
             fr: 'Nouvelle promotion disponible !'
         },
         message: {
-            en: 'Hi {{name}},\n A new promotion is available for your {{planType}} plan: {{promotionDetails}}. Activate now!',
-            fr: 'Bonjour {{name}},\n Une nouvelle promotion est disponible pour votre plan {{planType}} : {{promotionDetails}}. Profitez-en dès maintenant !'
+            en: 'Hi {{name}},\n A new promotion is available for your {{plan_type}} plan: {{promotionDetails}}. Activate now!',
+            fr: 'Bonjour {{name}},\n Une nouvelle promotion est disponible pour votre plan {{plan_type}} : {{promotionDetails}}. Profitez-en dès maintenant !'
         }
     },
     NEW_FEATURE: {
@@ -577,8 +577,8 @@ export const notificationMessage = {
             fr: 'Nouvelle fonctionnalité disponible'
         },
         message: {
-            en: 'Hi {{name}},\n Check out the new feature for your {{planType}} plan: {{featureName}}. Start using it today!',
-            fr: 'Bonjour {{name}},\n Découvrez la nouvelle fonctionnalité pour votre plan {{planType}} : {{featureName}}. Utilisez-la dès maintenant !'
+            en: 'Hi {{name}},\n Check out the new feature for your {{plan_type}} plan: {{featureName}}. Start using it today!',
+            fr: 'Bonjour {{name}},\n Découvrez la nouvelle fonctionnalité pour votre plan {{plan_type}} : {{featureName}}. Utilisez-la dès maintenant !'
         }
     },
     NEW_ORDER: {
