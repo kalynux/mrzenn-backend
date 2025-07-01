@@ -1,5 +1,7 @@
 export class WhatsAppMessageParser {
     constructor() {
+        this.personalCommands = ['reset_password', 'help']
+
         this.commandDefinitions = {
             product: {
                 pattern: /^@product:\s*[A-Z]{3,}-[A-Z]{2}\d$/i,

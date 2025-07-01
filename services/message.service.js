@@ -1,3 +1,5 @@
+import { appInfo } from "../constants/utils.constant.js"
+
 export const textMessage = {
     languageUpdatedSuccess: {
         dfault: 'Your messaging language has been successfully updated.{{product}}',
@@ -839,9 +841,9 @@ export const formatMessage = (message, type = 'text') => {
                     name: 'cta_url',
                     parameters: {
                         display_text: this.user.lang === 'fr'
-                            ? '📝 Formulaire de livraison'
-                            : '📝 Delivery Form',
-                        url: deliveryUrl.toString()
+                            ? '📝 Accueil'
+                            : '📝 Home',
+                        url: appInfo.client_url.toString()
                     }
                 }))
             }

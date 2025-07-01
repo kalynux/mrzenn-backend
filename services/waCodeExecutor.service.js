@@ -41,7 +41,7 @@ export class CodeExecutor {
                 '$push': {
                     messages: {
                         user: message,
-                        bot: type && savedTypes.includes(type) ? response : 'bot generated',
+                        bot: response,
                         type,
                         createdAt: new Date()
                     }
@@ -543,7 +543,7 @@ export class CodeExecutor {
         // redisplay the informations with buttons
         const contactInfo = [
             `*${vendor.name}*`,
-            `📞 ${vendor.phone}`,
+            vendor.phone ? `📞 Phone: ${vendor.phone}` : '',
             vendor.whatsapp ? `💬 WhatsApp: ${vendor.whatsapp}` : '',
             vendor.email ? `✉️ Email: ${vendor.email}` : '',
             vendor.address ? `📍 ${vendor.address}` : ''
@@ -943,7 +943,6 @@ export class CodeExecutor {
     async getProductFromStorage(content) {
 
         const product = await this.getUserProduct(content)
-        console.log({ product })
         if (!product) {
             return product;
         } else if (product && product?.error) {
@@ -1069,7 +1068,6 @@ export class CodeExecutor {
                 customerNumber: this.user.phone,
                 code: 'product',
             }));
-            console.log({ PRODUCTFOR8GETPRODUCT: product })
 
             if (product && product?.name) return product
 
@@ -1078,7 +1076,6 @@ export class CodeExecutor {
                 code: 'product_code',
             });
 
-            console.log({ PRODUCTFOR8GETPRODUCTCODE: productCode })
 
             if (!productCode) {
                 const { data, status } = await this.db.getOne({
@@ -1093,7 +1090,6 @@ export class CodeExecutor {
             }
 
             const productFromDB = await this.getProductByCode(productCode.toUpperCase())
-            console.log({ PRODUCTFOR8GETPRODUCTCODE_FROMDB: productFromDB })
 
             if (typeof productFromDB === 'string') return this.failed(productFromDB)
 

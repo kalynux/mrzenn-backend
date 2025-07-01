@@ -125,9 +125,20 @@ export class WhatsappService extends WhatsAppMessageParser {
         }
 
         const { error, data } = await this.codeEx[code](code, content);
+        const user_message = this.personalCommands.includes(code) ? 'user_message' : `@${code}${content && ':' + content}`;
+
+        const bot_response = error
+            ? this.personalCommands.includes(code) ? 'bot_generated_message' : data
+            : Array.isArray(data)
+                ? this.personalCommands.includes(code)
+                    ? 'bot_generated_message'
+                    : data.map(this.getMessage).join('\n—————————————————————\n')
+                : this.personalCommands.includes(code)
+                    ? 'bot_generated_message'
+                    : this.getMessage(data);
 
         // saved the conversion
-        await this.codeEx.savedUserConversation({ message: `@${code}${content && ':' + content}`, response: !error && code === 'ai' ? data.text.body : data, type: error ? 'error' : code === 'ai' ? code : undefined })
+        await this.codeEx.savedUserConversation({ message: user_message, response: bot_response, type: error ? 'error' : code })
 
         if (error) {
             throw new Error(data);
@@ -142,4 +153,19 @@ export class WhatsappService extends WhatsAppMessageParser {
             return await this.sendMessage(this._user.phone, data);
         }
     }
+
+    getMessage = (item) => [
+        item.text?.body,
+        item.image?.link,
+        item.image?.caption,
+        item.contacts,
+        item.interactive
+            ? [
+                item.interactive.header?.text || item.interactive.header?.link,
+                item.interactive.body?.text,
+                item.interactive.footer?.text,
+            ].filter(Boolean).join('\n')
+            : null,
+        item.reaction
+    ].filter(Boolean).join('\n');
 }
