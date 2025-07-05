@@ -342,7 +342,7 @@ export class AuthService {
                 restrictions: this.restrictions,
             });
 
-            if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
+            if (status === 'error' || !data) return resolve(this.resp.getRes(this.resp.getError()));
 
             const { _id: userId, name, role, email, whatsapp, isVerify, isActive } = data;
 
