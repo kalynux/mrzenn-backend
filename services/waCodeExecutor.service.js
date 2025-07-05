@@ -962,6 +962,7 @@ export class CodeExecutor {
 
             if (status === 'error' || !data) return this.failed('ERROR_PLAN')
             if (!data.availability) return this.failed('PRODUCT_INACTIVE')
+            if (data.status === PLAN_STATUS.TRIAL) return product
 
 
             if (data.plan_type === PLAN_TYPE.AUTO) {
