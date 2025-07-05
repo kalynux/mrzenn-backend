@@ -43,7 +43,7 @@ export class PlanService {
 
                 if (status === 'error') throw new Error(data ?? 'Un expected error occured');
 
-                if (data) resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Trial subscribtions are available only once.')));
+                if (data) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Trial subscribtions are available only once.')));
 
                 const { data: planData, status: planStatus } = await this.getPlanById(userPlanId);
                 if (planStatus === 'error' || !planData) throw new Error(planData ?? 'Un expected error occured');
