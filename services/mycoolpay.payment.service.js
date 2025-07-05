@@ -2,6 +2,7 @@ import got from "got";
 import Utility from "../utils/util.js";
 import { PaymentService } from "./payment.service.js";
 import { PAYMENT_CONFIG } from "../constants/db.constant.js";
+import { isProd } from "../constants/utils.constant.js";
 
 export class MyCoolPayService {
     constructor() {
@@ -34,11 +35,11 @@ export class MyCoolPayService {
             };
 
             const data = {
-                transaction_amount: 100 || paymentInfo.amount, // please check this when going on (payment issue)
+                transaction_amount: isProd ? paymentInfo.amount : 100, // please check this when going on (payment issue)
                 transaction_currency: paymentInfo?.currency || "XAF",
                 transaction_reason: paymentInfo?.reason || "Subscribing to MrZenn Service",
                 app_transaction_ref: transRef,
-                customer_phone_number: '+237652705926' || paymentInfo.phone,
+                customer_phone_number: isProd ? paymentInfo.phone : '+237652705926',
                 customer_name: paymentInfo.name,
                 customer_email: paymentInfo?.email,
                 customer_lang: paymentInfo?.language || "en",

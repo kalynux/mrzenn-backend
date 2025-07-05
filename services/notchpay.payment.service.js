@@ -4,6 +4,7 @@ import { PAYMENT_CONFIG } from "../constants/db.constant.js";
 import { UserService } from "./user.service.js";
 import DBManager from "../managers/db.manager.js";
 import { Common } from "./common.service.js";
+import { isProd } from "../constants/utils.constant.js";
 
 export class NotchPayService {
     constructor() {
@@ -40,13 +41,14 @@ export class NotchPayService {
                 }
             };
 
+
             const data = {
-                amount: 100 || paymentInfo.amount, // please check this when going on (payment issue)
+                amount: isProd ? paymentInfo.amount : 100, // please check this when going on (payment issue)
                 currency: paymentInfo?.currency || "XAF",
                 description: paymentInfo?.reason || "Subscribing to MrZenn Service",
                 reference: transRef,
                 customer: {
-                    phone: '+237652705926' || paymentInfo.phone,
+                    phone: isProd ? paymentInfo.phone : '+237652705926',
                     name: paymentInfo.name,
                     email: paymentInfo?.email,
                 }
