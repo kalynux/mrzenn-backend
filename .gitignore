@@ -8,7 +8,4 @@ ssl/
 **.trash.js
 *.txt
 logs/
-logs/*
-!logs/.gitkeep
-logs/request-log.txt
 
