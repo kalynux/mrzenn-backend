@@ -1,0 +1,72 @@
+
+----------------------------------------------------------------------
+2025-07-09T13:48:48.515Z - 
+Message: {
+  "issues": [
+    {
+      "code": "invalid_type",
+      "expected": "string",
+      "received": "null",
+      "path": [
+        "password"
+      ],
+      "message": "Expected string, received null"
+    }
+  ],
+  "name": "ZodError"
+}
+From: ZodError: [
+  {
+    "code": "invalid_type",
+    "expected": "string",
+    "received": "null",
+    "path": [
+      "password"
+    ],
+    "message": "Expected string, received null"
+  }
+]
+    at get error [as error] (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/node_modules/zod/lib/index.mjs:587:31)
+    at checkUserUpdateInfo (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/checker.midware.js:60:28)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/permission.midware.js:16:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\MrZenn\backend\node_modules\express\lib\router\route.js:144:13)
+    at file:///C:/Users/Fante/Desktop/projects/MrZenn/backend/middlewares/auth.midware.js:33:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-07-09T13:02:13.894Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-07-09T13:47:44.371Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-07-09T13:48:32.483Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-07-09T13:48:48.515Z - 
+Message: The request could not be understood by the server due to malformed parameter. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
