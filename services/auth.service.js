@@ -382,9 +382,6 @@ export class AuthService {
     logoutUser({ res }) {
         // create a blacklist table in redis to store log out token for a short period of time before deleting it
         return new Promise((resolve, reject) => {
-            if (!res) {
-                return reject(new Error('Response object is required'));
-            }
             res.cookie('refreshToken', '', {
                 maxAge: 0,
                 httpOnly: true,

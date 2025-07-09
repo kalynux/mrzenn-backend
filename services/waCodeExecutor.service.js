@@ -962,7 +962,20 @@ export class CodeExecutor {
 
             if (status === 'error' || !data) return this.failed('ERROR_PLAN')
             if (!data.availability) return this.failed('PRODUCT_INACTIVE')
-            if (data.status === PLAN_STATUS.TRIAL) return product
+            if (data.status === PLAN_STATUS.TRIAL) {
+                await this.db.updateOne({
+                    modelName: COLLECTION.VENDORS_PLAN,
+                    filters: { _id: data._id },
+                    updateData: {
+                        $inc: {
+                            conversations: 1,
+                            total_conversations: 1,
+                        }
+                    },
+                    restrictions: { _id: 1 }
+                });
+                return product
+            }
 
 
             if (data.plan_type === PLAN_TYPE.AUTO) {

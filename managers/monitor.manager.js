@@ -261,7 +261,7 @@ class Monitor {
                     status: PLAN_STATUS.TRIAL,
                     availability: true, // Only check plans that are still available
                     $or: [
-                        // Method 1: Check end_date (your original approach)
+                        // Method 1: Check end_date
                         {
                             end_date: { $exists: true, $lt: currentDate }
                         },

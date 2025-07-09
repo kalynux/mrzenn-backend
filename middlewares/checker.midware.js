@@ -26,7 +26,7 @@ export function checkUserLoginInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -48,7 +48,7 @@ export function checkUserInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error?.issues || l_error.issues,
                 field: 'errors',
             })
@@ -68,7 +68,7 @@ export function checkUserUpdateInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error?.issues,
                 field: 'errors',
             })
@@ -85,7 +85,7 @@ export function checkAgentCodeInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error?.issues,
                 field: 'errors',
             })
@@ -102,7 +102,7 @@ export function checkResetPassInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error?.issues,
                 field: 'errors',
             })
@@ -119,7 +119,7 @@ export function checkUserIdInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -146,7 +146,7 @@ export function checkAddProductInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -176,7 +176,7 @@ export function checkUpdateProductInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -194,7 +194,7 @@ export function checkUpdateProductStateInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -211,7 +211,7 @@ export function checkProductIdInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -230,7 +230,7 @@ export function checkDeliveryInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -250,7 +250,7 @@ export function checkChangePlanInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -267,7 +267,7 @@ export function checkUserPlanIdInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -288,7 +288,7 @@ export function checkInitPaymentInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })
@@ -305,7 +305,7 @@ export function checkPaymentStatusInfo(req, res, next) {
     } else {
         res.send(
             resp.setCustomRes({
-                response: resp.getError('request', 'badRequest'),
+                response: resp.getError('request', 'badRequest', error),
                 message: error.issues,
                 field: 'errors',
             })

@@ -64,7 +64,7 @@ class ErrorHandler {
             // ///////////
             console.log(error);
             // ///////////
-            const errorLog = `${this.getDashDivider()}${new Date().toISOString()} - \nMessage: ${error.toString()}\nFrom: ${(
+            const errorLog = `${this.getDashDivider()}${new Date().toISOString()} - \nMessage: ${Array.isArray(error) || typeof error === 'object' ? JSON.stringify(error, null, 2) : error.toString()}\nFrom: ${(
                 from ||
                 error?.stack ||
                 'NO SOUREC WAS SET'
