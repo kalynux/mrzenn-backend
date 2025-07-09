@@ -94,6 +94,7 @@ app.use(MongoSanitizer());
 
 // save the origins in a log file
 app.use((req, res, next) => {
+    if (req.originalUrl.includes('/health-check')) return next()
     const origin = req.get('origin') || 'Unknown Origin';
     const logMessage = `${new Date().toISOString()} - Origin: ${origin} - Method: ${req.method
         } - URL: ${req.originalUrl} - IPAddress: ${req.ip}\n`;
