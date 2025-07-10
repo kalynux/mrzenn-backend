@@ -1,4 +1,5 @@
 import { COLLECTION, MIN_PAYABLE_AMOUNT, PAYMENT_CONFIG, PAYMENT_GATEWAY, PLAN_STATUS, PLAN_TYPE, ROLE } from "../constants/db.constant.js";
+import errors from "../constants/error.constant.js";
 import successCode from "../constants/success.constant.js";
 import DBManager from "../managers/db.manager.js";
 import Utility from "../utils/util.js";
@@ -268,7 +269,7 @@ export class PaymentService {
                     } else {
                         return resolve(this.resp.setCustomRes({
                             response: this.resp.getRes({ message: { ...req.body.params, status: response.transaction.status, gateway: data.gateway } }),
-                            message: 'Same status. Please check later',
+                            message: errors.paymentStatus.sameStatus.code,
                             field: 'info',
                         }))
                     }

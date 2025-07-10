@@ -39,7 +39,7 @@ const errors = {
         expiredAgentToken: {
             status: 401,
             message: 'Your session has expired. Please request a new link in whatsapp.',
-            code: 'AU406',
+            code: 'AU4066',
         },
         invalidToken: {
             status: 402,
@@ -507,6 +507,13 @@ const errors = {
             status: 403,
             message: 'This status is not supported or you don\'t have access to it. Please try again or contact our support team.',
             code: 'OS409',
+        },
+    },
+    paymentStatus: {
+        sameStatus: {
+            status: 400,
+            message: 'Your payment status has not changed yet. Please check back again later.',
+            code: 'PYS200',
         },
     }
 };
