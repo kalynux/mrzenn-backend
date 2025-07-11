@@ -456,6 +456,12 @@ const errors = {
             message: 'You are not allowed to add a product. Please contact our support team.',
             code: 'PERM111',
         },
+        noPlanAvailable: {
+            status: 403,
+            message: 'NO_PLAN_AVAILABLE',
+            text: 'You do not have a plan. Please subscribe to a plan to proceed',
+            code: 'PERM1122',
+        }
     },
     orderStatus: {
         pending: {

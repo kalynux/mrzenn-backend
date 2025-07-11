@@ -10,7 +10,7 @@ const productsSchema = new mongoose.Schema({
     image: { type: [String], default: [] },
     gallery: { type: [String], default: [] },
     description: { type: String, required: true },
-    isActive: { type: Boolean, default: true },
+    isActive: { type: Boolean, default: false },
     isAvailable: { type: Boolean, default: true },
     hasDeliveryFee: { type: Boolean, default: false }, // if set to true, the means the price already contain the delivery fee (default is false so that user will know they will have to pay the delivery fee separately)
     deliveryMethods: {

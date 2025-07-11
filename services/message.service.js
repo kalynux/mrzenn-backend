@@ -609,6 +609,49 @@ export const notificationMessage = {
     }
 }
 
+export const cameroonRegions = {
+    adamawa: {
+        en: 'Adamawa',
+        fr: 'Adamaoua',
+    },
+    centre: {
+        en: 'Centre',
+        fr: 'Centre',
+    },
+    east: {
+        en: 'East',
+        fr: 'Est',
+    },
+    far_north: {
+        en: 'Far North',
+        fr: 'Extrême-Nord',
+    },
+    littoral: {
+        en: 'Littoral',
+        fr: 'Littoral',
+    },
+    north: {
+        en: 'North',
+        fr: 'Nord',
+    },
+    northwest: {
+        en: 'Northwest',
+        fr: 'Nord-Ouest',
+    },
+    south: {
+        en: 'South',
+        fr: 'Sud',
+    },
+    southwest: {
+        en: 'Southwest',
+        fr: 'Sud-Ouest',
+    },
+    west: {
+        en: 'West',
+        fr: 'Ouest',
+    },
+};
+
 export const errorMessage = {
     INVALID_CONTENT: {
         en: 'Incorrect value/message format for this command. \n_Send *@help* for more information._',

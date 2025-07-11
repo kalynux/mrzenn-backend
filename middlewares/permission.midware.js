@@ -41,12 +41,13 @@ export async function setUserPlans(req, res, next) {
             });
 
             if (status === 'error') throw new Error(data ?? 'Un expected error occured');
-            if (!data || !data[0]?.planId || !data[0]?.availability) return res.send(resp.getRes(resp.getError(undefined, undefined, 'You do not have an ACTIVE plan. Please subscribe to a plan to proceed')))
+            if (!data || !data[0]?.planId) return res.send(resp.getRes(resp.getError('permission', 'noPlanAvailable')))
 
             const { imagesPerProduct, products, faqs } = data[0].planId.options
             req['imagesPerProduct'] = imagesPerProduct
             req['products'] = products
             req['faqs'] = faqs
+            req['activePlan'] = !!data[0]?.availability
             return next()
         } catch (error) {
             return res.send(resp.getRes(resp.getError(undefined, undefined, error)))

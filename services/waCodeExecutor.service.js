@@ -4,7 +4,7 @@ import DBManager from "../managers/db.manager.js";
 import enc from "../managers/enc.manager.js";
 import Utility from "../utils/util.js";
 import { Common } from "./common.service.js";
-import { formatMessage, helpCommandMessage, languageMessage, notificationMessage, textMessage } from "./message.service.js";
+import { cameroonRegions, formatMessage, helpCommandMessage, languageMessage, notificationMessage, textMessage } from "./message.service.js";
 import bcrypt from 'bcrypt';
 import { UserService } from "./user.service.js";
 
@@ -126,7 +126,7 @@ export class CodeExecutor {
                 .replace('{{product.name}}', product.name)
                 .replace('{{product.price}}', product.price)
                 .replace('{{product.delivery_fee}}', product.hasDeliveryFee ? textMessage.free[this.user.lang] : `${product.deliveryAgentId._id ? `${product.deliveryAgentId.delivery_fee.standard} FCFA` : ''}`)
-                .replace('{{product.region}}', product.region.join(', '))
+                .replace('{{product.region}}', product.region.map(reg => cameroonRegions[reg] ? cameroonRegions[reg][this.user.lang] : reg).join(', '))
                 .replace('{{product.country}}', product.country)
                 .replace('{{product.product_code}}', product.product_code)
                 .replace('{{product.description}}', this.utils.getShortText(product.description, 710))

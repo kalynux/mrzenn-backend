@@ -39,7 +39,6 @@ export class ProductService {
     addProduct({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
-                // check image file
                 if (!req.files.image) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "No image file provide. An image is required for every product")));
 
                 const details = req.cleanProductData;
@@ -54,7 +53,6 @@ export class ProductService {
                     filters: { vendorId: userId }
                 })
                 if (req.products && countData >= req.products) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of Products. Your plan allow ${req.products} max`)))
-                // throw new Error("Testing");
 
 
                 // proceed
@@ -62,18 +60,7 @@ export class ProductService {
 
                 const { data, status } = await this.db.save({
                     modelName: COLLECTION.PRODUCTS,
-                    data: { ...details, vendorId: userId, product_code },
-                    onFileUploadProgress: async (progressInfo) => {
-                        // console.log({ FileUploadProgress: JSON.stringify(progressInfo, null, 2) })
-                        // await this.sendWebSocketUpdate({
-                        //     type: 'progress',
-                        //     field: progressInfo.field,
-                        //     fileIndex: progressInfo.fileIndex,
-                        //     progress: progressInfo.progress,
-                        //     fileName: progressInfo.fileName,
-                        //     message: `Uploading ${progressInfo.fileName}: ${Math.round(progressInfo.progress)}%`
-                        // });
-                    }
+                    data: { ...details, vendorId: userId, product_code, isActive: req?.activePlan }
                 });
 
                 if (status === 'error') throw new Error(data ?? 'Un expected error occured');
@@ -87,6 +74,17 @@ export class ProductService {
                         const urls = await req.saveFile({
                             fileFields: req.files,
                             directory: `whatsapp-products/${data._id}/`,
+                            onFileUploadProgress: async (progressInfo) => {
+                                // console.log({ FileUploadProgress: JSON.stringify(progressInfo, null, 2) })
+                                // await this.sendWebSocketUpdate({
+                                //     type: 'progress',
+                                //     field: progressInfo.field,
+                                //     fileIndex: progressInfo.fileIndex,
+                                //     progress: progressInfo.progress,
+                                //     fileName: progressInfo.fileName,
+                                //     message: `Uploading ${progressInfo.fileName}: ${Math.round(progressInfo.progress)}%`
+                                // });
+                            }
                         });
 
                         const updatedData = await this.db.updateOne({
@@ -158,7 +156,7 @@ export class ProductService {
                 })
 
                 if (galleryStatus == 'error') throw new Error(galleryData ?? 'Un expected error occured');
-                
+
                 const maxImagesForGallery = req?.files?.gallery ? galleryData.gallery.length + req.files.gallery.length : galleryData.gallery.length
                 const totalImagesForGallery = imagesToRemove ? maxImagesForGallery - imagesToRemove.length : maxImagesForGallery
                 if (req.imagesPerProduct && totalImagesForGallery > req.imagesPerProduct) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of images for a product gallery. Your plan allow ${req.imagesPerProduct} max`)))
