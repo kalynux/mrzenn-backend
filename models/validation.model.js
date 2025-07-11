@@ -52,11 +52,11 @@ export const adminLoginSchema = z
 
 export const vendorSchema = z
     .object({
-        name: z.string().min(3).max(100),
+        name: z.string().trim().min(3).max(100),
         primaryPhone: phoneValidationSchema,
         whatsapp: phoneValidationSchema,
         email: z.string().email().optional(),
-        address: z.string().min(5).max(200),
+        address: z.string().trim().min(5).max(200),
         role: roleSchema.optional(),
         language: z.string(z.enum(['en', 'fr'])).optional(),
         password: z.string()
@@ -70,11 +70,11 @@ export const vendorSchema = z
 
 export const vendorUpdateSchema = z
     .object({
-        name: z.string().min(3).max(100),
+        name: z.string().trim().min(3).max(100),
         primaryPhone: phoneValidationSchema,
         whatsapp: phoneValidationSchema,
         email: z.string().email(),
-        address: z.string().min(5).max(200),
+        address: z.string().trim().min(5).max(200),
         language: z.string(z.enum(['en', 'fr'])),
         password: z.string()
             .min(4)
@@ -89,7 +89,7 @@ export const vendorUpdateSchema = z
 
 export const agentSchema = z
     .object({
-        name: z.string().min(3).max(100),
+        name: z.string().trim().min(3).max(100),
         email: z.string().email().optional(),
         region: z.array(z.string().min(3)),
         agreeToTerms: z.literal(true, {
@@ -97,7 +97,7 @@ export const agentSchema = z
         }),
         primaryPhone: phoneValidationSchema,
         whatsapp: phoneValidationSchema,
-        address: z.string().min(5).max(200),
+        address: z.string().trim().min(5).max(200),
         language: z.string(z.enum(['en', 'fr'])).optional(),
         role: roleSchema,
         bio: z.string().min(10).max(500).optional(),
@@ -114,14 +114,14 @@ export const agentSchema = z
 
 export const agentUpdateSchema = z
     .object({
-        name: z.string().min(3).max(100),
+        name: z.string().trim().min(3).max(100),
         email: z.string().email(),
         region: z.array(z.string().min(3)),
         primaryPhone: phoneValidationSchema,
         whatsapp: phoneValidationSchema,
         isPublic: z.boolean(),
         agent_code: z.string().min(6).max(6).toUpperCase(),
-        address: z.string().min(5).max(200),
+        address: z.string().trim().min(5).max(200),
         bio: z.string().min(10).max(500),
         logo: z.array(z.string().url()),
         language: z.string(z.enum(['en', 'fr'])),
@@ -166,8 +166,8 @@ const faqSchema = z.object({
 
 export const addProductSchema = z
     .object({
-        category: z.string().min(3).max(8),
-        name: z.string().min(3),
+        category: z.string().trim().min(3).max(8),
+        name: z.string().trim().min(3),
         price: z.string().min(1),
         // image: z.string().url().min(1),
         // gallery: z.array(z.string().url().min(1)).max(10),
@@ -178,7 +178,7 @@ export const addProductSchema = z
         paymentOptions: z.array(z.enum(["cash_payment"])),
         country: z.string().min(2),
         region: z.array(z.string().min(3)),
-        pickupAddress: z.string().min(10),
+        pickupAddress: z.string().trim().min(10),
         faqs: z.array(faqSchema),
         deliveryAgentId: objectIdValidationSchema
     })
@@ -196,7 +196,7 @@ export const updateProductSchema = z
     .object({
         productId: objectIdValidationSchema,
         product_code: z.string().min(1).optional(),
-        name: z.string().min(3).optional(),
+        name: z.string().trim().min(3).optional(),
         price: z.string().min(1).optional(),
         image: z.array(z.string().min(1)).optional(),
         gallery: z.array(z.string().min(1)).optional(),
@@ -207,7 +207,7 @@ export const updateProductSchema = z
         paymentOptions: z.array(z.enum(["cash_payment"])).optional(),
         country: z.string().min(2).optional(),
         region: z.array(z.string().min(3)).optional(),
-        pickupAddress: z.string().min(10).optional(),
+        pickupAddress: z.string().trim().min(10).optional(),
         faqs: z.array(faqSchema).optional(),
         deliveryAgentId: objectIdValidationSchema.optional(),
         imagesToRemove: z.array(z.string().url()).optional(),
@@ -240,8 +240,8 @@ export const deliverySchema = z
         vendorId: objectIdValidationSchema,
         deliveryAgentId: objectIdValidationSchema,
         userInfo: z.object({
-            name: z.string().min(1, "Name is required"),
-            address: z.string().min(1, "Address is required"),
+            name: z.string().trim().min(1, "Name is required"),
+            address: z.string().trim().min(1, "Address is required"),
             phone: phoneValidationSchema.optional(),
             quantity: z.number().int().positive("Quantity must be at least 1"),
             notes: z.string().nullable().optional(),
@@ -267,7 +267,7 @@ export const initPaymentSchema = z.object({
             .positive("Payment amount must be positive")
             .refine(val => val > 99, "A valid payment amount is required"),
         phone: phoneValidationSchema,
-        name: z.string().min(1, "Name is required"),
+        name: z.string().trim().min(1, "Name is required"),
         currency: z.string().optional(),
         reason: z.string().optional(),
         email: z.string().email("Invalid email format").optional(),
