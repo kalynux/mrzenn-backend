@@ -158,11 +158,14 @@ export class WhatsAppMessageParser {
             return this._error('INVALID_FORMAT');
         }
 
-        const trimmedMessage = message.trim();
+        // update the command if it starts with "/"
+        if (message.trim().startsWith('/')) {
+           message = message.replace(/^\/+/, '@');
+        }
 
         // Handle messages that don't start with @
-        if (!trimmedMessage.startsWith('@')) {
-            return this._formatResponse('ai', trimmedMessage);
+        if (!message.trim().startsWith('@')) {
+            return this._formatResponse('ai', message.trim());
         }
 
         const normalized = this._normalizeMessage(message);
