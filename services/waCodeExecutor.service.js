@@ -244,6 +244,8 @@ export class CodeExecutor {
             return product
         }
 
+        if (!product.deliveryAgentId) return this.failed('NO_DELIVERY_OPTION')
+
         const url = new URL(`${appInfo.client_url}/user/delivery/${product._id}`);
         url.searchParams.set('code', product.product_code);
         url.searchParams.set('tel', this.user.phone);
@@ -302,6 +304,8 @@ export class CodeExecutor {
         } else if (product && product?.error) {
             return product
         }
+
+        if (!product.pickupAddress) return this.failed('NO_PICKUP_ADDRESS')
 
         const message = {
             type: 'button',

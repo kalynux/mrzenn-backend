@@ -748,7 +748,17 @@ export const errorMessage = {
             '- Découvrez d\'autres produits : *@more_from_vendor* \n' +
             '- Contactez directement le vendeur : *@vendor_contact*.\n' +
             '_Merci de votre compréhension !_',
-    }
+    },
+    NO_PICKUP_ADDRESS: {
+        en: 'A pickup address has not been set for the current product.',
+        fr: 'Aucune adresse de retrait n\'a été définie pour le produit en question.',
+    },
+    NO_DELIVERY_OPTION: {
+        en: 'The current product is not available for home delivery.',
+        fr: 'Le produit en question n\'est pas disponible en livraison à domicile.',
+    },
+
+
     // PRODUCT_FETCHING: {}
 }
 
