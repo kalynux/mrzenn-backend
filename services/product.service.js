@@ -54,6 +54,11 @@ export class ProductService {
                 })
                 if (req.products && countData >= req.products) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of Products. Your plan allow ${req.products} max`)))
 
+                // check the delivery options
+                if (!details.deliveryMethods.length) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `A delivery method must be provided`)))
+
+                if (!details.deliveryMethods.includes('home_delivery')) details.deliveryAgentId = null
+                if (!details.deliveryMethods.includes('pickup')) details.pickupAddress = null
 
                 // proceed
                 const product_code = this.generateProductCode(details?.category)
@@ -124,6 +129,12 @@ export class ProductService {
                 // Check if is within subscribe plan
                 // faqs
                 if (details.faqs && req.faqs && details.faqs.length > req.faqs) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of Faqs. Your plan allow ${req.faqs} max`)))
+
+                // check the delivery options
+                if (!details.deliveryMethods.length) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `A delivery method must be provided`)))
+
+                if (!details.deliveryMethods.includes('home_delivery')) details.deliveryAgentId = null
+                if (!details.deliveryMethods.includes('pickup')) details.pickupAddress = null
 
                 // proceed
                 let newFiles = {}
