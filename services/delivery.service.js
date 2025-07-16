@@ -33,6 +33,11 @@ export class DeliveryService {
 
                 const order_code = 'ORD-' + (this.utils.generateRandomString({ type: 'alphaNumeric', length: 5 })).toUpperCase()
 
+                // check if can send messge to customer if not, need to chat with us
+                const canSendToCustomer = await this.wa.isWithin24hrWindow(details.userInfo.whatsapp.replace('+', ''))
+
+                if (!canSendToCustomer) return resolve(this.resp.getRes(this.resp.getError('others', 'canSendYouMessage')));
+
                 const { data: orderData, status: orderStatus } = await this.db.save({
                     modelName: COLLECTION.DELIVERY_LOGS,
                     data: { ...details, order_code }

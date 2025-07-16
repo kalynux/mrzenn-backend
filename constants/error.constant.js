@@ -304,6 +304,15 @@ const errors = {
             code: 'UNKNOWN500',
         },
     },
+    others: {
+        canSendYouMessage: {
+            status: 500,
+            message : 'CAN_NOT_SEND_YOU_MESSAGE',
+            text:
+                'unable to send customer a message',
+            code: 'UNKNOWN500',
+        },
+    },
     userDetails: {
         agentInfo: {
             status: 400,
