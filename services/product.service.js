@@ -131,10 +131,12 @@ export class ProductService {
                 if (details.faqs && req.faqs && details.faqs.length > req.faqs) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You have exceeded the number of Faqs. Your plan allow ${req.faqs} max`)))
 
                 // check the delivery options
-                if (!details.deliveryMethods.length) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `A delivery method must be provided`)))
+                // if (!details.deliveryMethods.length) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `A delivery method must be provided`)))
 
-                if (!details.deliveryMethods.includes('home_delivery')) details.deliveryAgentId = null
-                if (!details.deliveryMethods.includes('pickup')) details.pickupAddress = null
+                if (details.deliveryMethods && Array.isArray(details.deliveryMethods)) {
+                    if (!details.deliveryMethods.includes('home_delivery')) details.deliveryAgentId = null
+                    if (!details.deliveryMethods.includes('pickup')) details.pickupAddress = null
+                }
 
                 // proceed
                 let newFiles = {}
@@ -207,11 +209,11 @@ export class ProductService {
                     refs: [
                         {
                             path: 'vendorId',
-                            select: 'name logo whatsapp'
+                            select: 'name logo whatsapp shopName'
                         },
                         {
                             path: 'deliveryAgentId',
-                            select: 'name region logo whatsapp isVerify delivery_fee'
+                            select: 'name region logo whatsapp isVerify delivery_fee shopName'
                         }
                     ]
                 })
