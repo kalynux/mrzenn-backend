@@ -89,7 +89,7 @@ export class DeliveryService {
                         .replace('{{order.delivery_fee}}', productData.hasDeliveryFee ? textMessage.free[agentData.language || 'fr'] : `${agentData.delivery_fee[orderData.userInfo.deliveryType]} FCFA`)
                         .replace('{{product.code}}', productData.product_code)
                         .replace('{{order.notes}}', (orderData.userInfo.notes || textMessage.noAdditionalNotes[agentData.language || 'fr']).replace(/[\r\n]+/g, '\n\n> '))
-                        .replace('{{vendor.name}}', vendorData.name)
+                        .replace('{{vendor.name}}', vendorData.shopName || vendorData.name)
                         .replace('{{vendor.phone}}', vendorData.primaryPhone)
                         // .replace('{{vendor.link}}', `https://wa.me/${vendorData.whatsapp.replace('+', '')}?text=${encodeURIComponent(textMessage.defaultAgentMsgToCx[vendorData.language || agentData.language || 'fr'].replace('{{product.name}}', productData.name).replace('{{product.quantity}}', orderData.userInfo.quantity) + '\n\n')}`)
                         .replace('{{order.code}}', orderData.order_code)

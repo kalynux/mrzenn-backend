@@ -53,6 +53,7 @@ export const adminLoginSchema = z
 export const vendorSchema = z
     .object({
         name: z.string().trim().min(3).max(100),
+        shopName: z.string().trim().min(2).max(30),
         primaryPhone: phoneValidationSchema,
         whatsapp: phoneValidationSchema,
         email: z.string().email().optional(),
@@ -71,6 +72,7 @@ export const vendorSchema = z
 export const vendorUpdateSchema = z
     .object({
         name: z.string().trim().min(3).max(100),
+        shopName: z.string().trim().min(2).max(30),
         primaryPhone: phoneValidationSchema,
         whatsapp: phoneValidationSchema,
         email: z.string().email(),
@@ -90,6 +92,7 @@ export const vendorUpdateSchema = z
 export const agentSchema = z
     .object({
         name: z.string().trim().min(3).max(100),
+        shopName: z.string().trim().min(2).max(30),
         email: z.string().email().optional(),
         region: z.array(z.string().min(3)),
         agreeToTerms: z.literal(true, {
@@ -101,7 +104,7 @@ export const agentSchema = z
         language: z.string(z.enum(['en', 'fr'])).optional(),
         role: roleSchema,
         bio: z.string().min(10).max(500).optional(),
-        logo: z.array(z.string().url()).optional(), // Array of URLs
+        logo: z.array(z.string().url()).optional(),
         delivery_fee: z.object({
             standard: z.number().min(500),
             express: z.number().min(1).optional()
@@ -115,6 +118,7 @@ export const agentSchema = z
 export const agentUpdateSchema = z
     .object({
         name: z.string().trim().min(3).max(100),
+        shopName: z.string().trim().min(2).max(30),
         email: z.string().email(),
         region: z.array(z.string().min(3)),
         primaryPhone: phoneValidationSchema,

@@ -85,7 +85,7 @@ export class UserService {
         return new Promise(async (resolve, reject) => {
             const { userId, role } = req.body.params;
             if (!userId || !role) return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'The user Id and role is required')));
-            const restrictions = { name: 1, email: 1, primaryPhone: 1, whatsapp: 1, role: 1, ratings: 1, logo: 1, banner: 1, address: 1, website: 1, region: 1, bio: 1, language: 1, delivery_fee: 1, isVerify: 1 }
+            const restrictions = { name: 1, shopName: 1, email: 1, primaryPhone: 1, whatsapp: 1, role: 1, ratings: 1, logo: 1, banner: 1, address: 1, website: 1, region: 1, bio: 1, language: 1, delivery_fee: 1, isVerify: 1 }
             const { data, status } = await this.getUserInfo({ userId, role, restrictions });
             if (status === 'error') return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
             resolve(this.resp.getRes(data));
@@ -162,7 +162,7 @@ export class UserService {
                 const { data, status } = await this.db.getMany({
                     modelName: COLLECTION.DELIVERY_AGENT,
                     filters: { isPublic: true, isActive: true },
-                    restrictions: { name: 1, language: 1, region: 1, delivery_fee: 1, isVerify: 1, logo: 1, isActive: 1 }
+                    restrictions: { name: 1, language: 1, region: 1, delivery_fee: 1, isVerify: 1, logo: 1, isActive: 1, shopName: 1 }
                 })
 
                 if (status === 'error' || !data) throw new Error(data ?? 'An unexpected error occured')
@@ -182,7 +182,7 @@ export class UserService {
                 const { data, status } = await this.db.getOne({
                     modelName: COLLECTION.DELIVERY_AGENT,
                     filters: { agent_code },
-                    restrictions: { name: 1, language: 1, region: 1, delivery_fee: 1, isVerify: 1, logo: 1, isActive: 1 }
+                    restrictions: { name: 1, language: 1, region: 1, delivery_fee: 1, isVerify: 1, logo: 1, isActive: 1, shopName: 1 }
                 })
 
                 if (status === 'error') throw new Error(data ?? 'An unexpected error occured')

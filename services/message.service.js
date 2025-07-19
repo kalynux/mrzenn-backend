@@ -67,8 +67,8 @@ export const textMessage = {
         fr: `💳 Paiement: {{payment_methods}}`
     },
     footer_vendor: {
-        en: `_Sold by *{{product.vendorId.name}}*_`,
-        fr: `_Vendu par *{{product.vendorId.name}}*_`
+        en: `_Sold by *{{product.vendorId.shopName}}*_`,
+        fr: `_Vendu par *{{product.vendorId.shopName}}*_`
     },
     optionsList: {
         en: 'Options list',
@@ -87,8 +87,8 @@ export const textMessage = {
         fr: 'Vous pouvez recuperer *{{product.name}}* à `{{product.pickupAddress}}`'
     },
     contactInfoForPickup: {
-        en: 'Contact *{{product.vendorId.name}}* for more info',
-        fr: 'Contacter *{{product.vendorId.name}}* for more info'
+        en: 'Contact *{{product.vendorId.shopName}}* for more info',
+        fr: 'Contacter *{{product.vendorId.shopName}}* for more info'
     },
     deliveryFormMessage: {
         en: 'Complete the order form for *{{product.name}}* delivery. Our delivery agent will contact you shortly after submission.',
@@ -147,16 +147,16 @@ export const textMessage = {
         fr: 'Contact fournisseur'
     },
     supplierContactDesc: {
-        en: 'Want to chat with {{product.vendorId.name}}?',
-        fr: 'Vous voulez discuter avec {{product.vendorId.name}}?'
+        en: 'Want to chat with {{product.vendorId.shopName}}?',
+        fr: 'Vous voulez discuter avec {{product.vendorId.shopName}}?'
     },
     moreFromSupplier: {
         en: 'More from this supplier',
         fr: 'Plus de ce fournisseur'
     },
     moreFromSupplierDesc: {
-        en: 'Check other product provided by {{product.vendorId.name}}',
-        fr: 'Découvrez d\'autres produits proposés par {{product.vendorId.name}}'
+        en: 'Check other product provided by {{product.vendorId.shopName}}',
+        fr: 'Découvrez d\'autres produits proposés par {{product.vendorId.shopName}}'
     },
     galleryMessage: {
         en: 'Viewing *{{product.name}}* gallery. What would you like to do?',

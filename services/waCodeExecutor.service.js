@@ -58,8 +58,8 @@ export class CodeExecutor {
             filters: { product_code },
             restrictions: this.restrictions,
             refs: [
-                { path: 'vendorId', select: 'name language whatsapp' },
-                { path: 'deliveryAgentId', select: 'name delivery_fee' }
+                { path: 'vendorId', select: 'name language whatsapp shopName' },
+                { path: 'deliveryAgentId', select: 'name delivery_fee shopName' }
             ]
         })
 
@@ -118,7 +118,7 @@ export class CodeExecutor {
         if (typeof product === 'string') return this.failed(product)
 
         const footer = textMessage.footer_vendor[this.user.lang]
-            .replace('{{product.vendorId.name}}', product.vendorId.name)
+            .replace('{{product.vendorId.shopName}}', product.vendorId?.shopName || product.vendorId.name)
 
 
         const message = {
@@ -311,7 +311,7 @@ export class CodeExecutor {
             type: 'button',
             header: { type: 'text', text: textMessage.pickup[this.user.lang] },
             message: textMessage.pickupProductAtAddress[this.user.lang].replace('{{product.name}}', product.name).replace('{{product.pickupAddress}}', product.pickupAddress),
-            footer: { text: this.utils.getShortText(textMessage.contactInfoForPickup[this.user.lang].replace('{{product.vendorId.name}}', product.vendorId.name), 60) },
+            footer: { text: this.utils.getShortText(textMessage.contactInfoForPickup[this.user.lang].replace('{{product.vendorId.shopName}}', product.vendorId?.shopName || product.vendorId.name), 60) },
             buttons: [{
                 type: 'reply',
                 reply: {
@@ -362,12 +362,12 @@ export class CodeExecutor {
                             {
                                 id: `@vendor_contact:${product.product_code}`,
                                 title: this.utils.getShortText(textMessage.supplierContact[this.user.lang], 24),
-                                description: textMessage.supplierContactDesc[this.user.lang].replace('{{product.vendorId.name}}', product.vendorId.name),
+                                description: textMessage.supplierContactDesc[this.user.lang].replace('{{product.vendorId.shopName}}', product.vendorId?.shopName || product.vendorId.name),
                             },
                             {
                                 id: `@more_from_vendor:${product.product_code}`,
                                 title: this.utils.getShortText(textMessage.moreFromSupplier[this.user.lang], 24),
-                                description: textMessage.moreFromSupplierDesc[this.user.lang].replace('{{product.vendorId.name}}', product.vendorId.name),
+                                description: textMessage.moreFromSupplierDesc[this.user.lang].replace('{{product.vendorId.shopName}}', product.vendorId?.shopName || product.vendorId.name),
                             }
                         ]
                     }
@@ -604,8 +604,8 @@ export class CodeExecutor {
                 header: {
                     type: 'text',
                     text: this.user.lang === 'fr'
-                        ? `Plus de ${product.vendorId.name}`
-                        : `More from ${product.vendorId.name}`
+                        ? `Plus de ${product.vendorId?.shopName || product.vendorId.name}`
+                        : `More from ${product.vendorId?.shopName || product.vendorId.name}`
                 },
                 message: this.user.lang === 'fr'
                     ? "Choisissez un produit:"
@@ -636,7 +636,7 @@ export class CodeExecutor {
         const { data: orderData, status: orderStatus } = await this.db.getManyWithRefs({
             modelName: COLLECTION.DELIVERY_LOGS,
             filters: { deliveryAgentId: id, status },
-            refs: ['deliveryAgentId', { path: 'vendorId', select: 'name primaryPhone' }, { path: 'productId', select: 'name price quantity hasDeliveryFee product_code image' }]
+            refs: ['deliveryAgentId', { path: 'vendorId', select: 'name primaryPhone shopName' }, { path: 'productId', select: 'name price quantity hasDeliveryFee product_code image' }]
         });
 
         const agentMessage = orderData.map(order => {
@@ -655,7 +655,7 @@ export class CodeExecutor {
                     .replace('{{order.delivery_fee}}', order.productId.hasDeliveryFee ? textMessage.free[order.deliveryAgentId.language || 'fr'] : `${order.deliveryAgentId.delivery_fee[order.userInfo.deliveryType]} FCFA`)
                     .replace('{{product.code}}', order.productId.product_code)
                     .replace('{{order.notes}}', (order.userInfo.notes || textMessage.noAdditionalNotes[order.deliveryAgentId.language || 'fr']).replace(/[\r\n]+/g, '\n\n> '))
-                    .replace('{{vendor.name}}', order.vendorId.name)
+                    .replace('{{vendor.name}}', order.vendorId?.shopName || order.vendorId.name)
                     .replace('{{vendor.phone}}', order.vendorId.primaryPhone)
                     .replace('{{order.code}}', order.order_code)
                     .replace('{{order.createdAt}}', new Date(order.createdAt).toLocaleString())
@@ -854,8 +854,8 @@ export class CodeExecutor {
             return `${i + 1}. ${question}\n ${answer}\n\n`
         })}`
         const price = `Product price : ${product.price} FCFA`
-        const delivery = product.hasDeliveryFee ? `Has no delivery fee (Delivery fee is FREE)${product.deliveryAgentId._id && `\n${product.deliveryAgentId.name}`}` : `There is a delivery fee to pay apart from the normal product price${product.deliveryAgentId._id && `\n${product.deliveryAgentId.name} at ${product.deliveryAgentId.delivery_fee.standard} FCFA${!!product.deliveryAgentId.delivery_fee?.express && ` for Standard and ${product.deliveryAgentId.delivery_fee.express} FCFA for Express delivery`}`}`
-        const store = `This product is sold by : ${product.vendorId.name}`
+        const delivery = product.hasDeliveryFee ? `Has no delivery fee (Delivery fee is FREE)${product.deliveryAgentId._id && `\n${product.deliveryAgentId?.shopName || product.deliveryAgentId.name}`}` : `There is a delivery fee to pay apart from the normal product price${product.deliveryAgentId._id && `\n${product.deliveryAgentId?.shopName || product.deliveryAgentId.name} at ${product.deliveryAgentId.delivery_fee.standard} FCFA${!!product.deliveryAgentId.delivery_fee?.express && ` for Standard and ${product.deliveryAgentId.delivery_fee.express} FCFA for Express delivery`}`}`
+        const store = `This product is sold by : ${product.vendorId?.shopName || product.vendorId.name}`
         const deliveryMethod = product.deliveryMethods.length === 2 ? `There 2 ways of getting this product\n1. Home delivery\n2. Pickup at the store\nNote: store location : ${product.pickupAddress}` : product.deliveryMethods.includes('home_delivery') ? 'Home delivery is the only way to get this product' : `Pickup at the store is the only way to get this product. Note: store location : ${product.pickupAddress}`
         const payment = 'Payment is done on delivery or pickup'
         const zone = `Our zone of operation are:\nCountry: ${product.country}\nRegions: ${product.region.join(', ')}`

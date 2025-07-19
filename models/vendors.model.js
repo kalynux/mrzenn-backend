@@ -4,6 +4,7 @@ import { COLLECTION, ROLE } from "../constants/db.constant.js";
 
 const vendorsSchema = new mongoose.Schema({
     name: { type: String, required: true },
+    shopName: { type: String, required: true },
     primaryPhone: { type: String, required: true, unique: true },
     whatsapp: { type: String, required: true, unique: true },
     email: { type: String, unique: true },

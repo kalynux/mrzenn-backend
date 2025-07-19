@@ -7,6 +7,9 @@ const deliveryAgentSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
+        shopName: {
+            type: String,
+        },
         email: {
             type: String,
             required: false,
