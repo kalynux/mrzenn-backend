@@ -12,13 +12,15 @@ const errors = {
         },
         notFound: {
             status: 404,
-            message:
-                "Sorry, we couldn't find your account. Please make sure you've entered the correct information",
+            message: 'NO_ACCOUNT_FOUND',
+            text:
+                'Sorry, we couldn\'t find your account. Please make sure you\'ve entered the correct information',
             code: 'AU404',
         },
         wrongPassword: {
             status: 401,
-            message: 'The password you have entered is incorrect.',
+            message: 'INVALID_PASSWORD',
+            text: 'The password you have entered is incorrect.',
             code: 'AU405',
         },
         password: {
@@ -307,7 +309,7 @@ const errors = {
     others: {
         canSendYouMessage: {
             status: 500,
-            message : 'CAN_NOT_SEND_YOU_MESSAGE',
+            message: 'CAN_NOT_SEND_YOU_MESSAGE',
             text:
                 'unable to send customer a message',
             code: 'UNKNOWN500',

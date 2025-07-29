@@ -131,7 +131,7 @@ export const agentUpdateSchema = z
         language: z.string(z.enum(['en', 'fr'])),
         delivery_fee: z.object({
             standard: z.number().min(500),
-            express: z.number().min(1)
+            express: z.number().min(1000)
         }).partial(),
         password: z.string()
             .min(4)
