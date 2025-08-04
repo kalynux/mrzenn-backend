@@ -24,6 +24,7 @@ import { plansRoute } from "./routes/plans.route.js";
 import { appInfo } from "./constants/utils.constant.js";
 import { CronManager } from "./managers/cron.manager.js";
 import monitor from "./managers/monitor.manager.js";
+import axios from "axios";
 
 dotenv.config();
 
@@ -130,6 +131,81 @@ app.use('/up', (req, res) => {
     res.send(`Up - ${new Date().toISOString()}`);
 });
 
+// PROXY SERVER ENDPOINT
+app.all('/proxy32', async (req, res) => {
+    try {
+        // You can pass the target URL as a query param or header
+        const targetUrl = req.query.url || req.headers['x-target-url'];
+        if (!targetUrl) {
+            return res.status(400).send({ error: 'Missing target URL. Provide ?url= or x-target-url header.' });
+        }
+
+        // Forward the request using axios
+        const response = await axios({
+            method: req.method,
+            url: targetUrl,
+            headers: {
+                ...req.headers,
+                host: undefined, // don't forward host header
+            },
+            data: req.body,
+            params: req.query
+        });
+
+        res.status(200).set(response.headers).send(response.data);
+    } catch (err) {
+        const status = err.response?.status || 500;
+        res.status(status).send({
+            error: err.message,
+            response: err.response?.data || null
+        });
+    }
+});
+
+// app.all('/proxy', async (req, res) => {
+//     try {
+//         const targetUrl = req.query.url || req.headers['x-target-url'];
+//         console.log({ targetUrl })
+//         if (!targetUrl) {
+//             return res.status(400).json({ error: 'Missing target URL. Provide ?url= or x-target-url header.' });
+//         }
+
+//         const { body, headers, method, query } = req
+
+//         console.log({ body, headers, method, query })
+
+//         // Stringify the body if it's an object (for POST/PUT/PATCH requests)
+//         let requestBody = req.body;
+//         if (requestBody && typeof requestBody === 'object' && !Buffer.isBuffer(requestBody)) {
+//             requestBody = JSON.stringify(requestBody);
+//         }
+
+//         const response = await got(targetUrl, {
+//             method: req.method,
+//             headers: {
+//                 ...req.headers,
+//                 host: undefined, // don't forward host header
+//             },
+//             searchParams: req.query,
+//             body: req.method !== 'GET' && req.method !== 'HEAD' ? requestBody : undefined,
+//             throwHttpErrors: false // don't throw for 4xx/5xx, we want to forward it
+//         });
+
+//         console.log("------------------------------------------\n------------------------------------\n------------------------------------\n")
+//         console.log(response.body)
+
+//         res.status(response.statusCode)
+//             .set(response.headers)
+//             .json(response.body);
+
+//     } catch (error) {
+//         console.error('Proxy error:', error.message);
+//         res.status(500).send({
+//             error: 'Failed to proxy request',
+//             message: error.message
+//         });
+//     }
+// });
 
 // handle thrown errors 
 app.use(midErrorHandler);
