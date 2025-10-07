@@ -319,9 +319,10 @@ export default class DBManager {
 
     failed(data) {
         errorHandler.logErrorsToFile(data);
+        const message = typeof data === 'string' ? data : (data?.message || 'Unknown error');
         return {
             status: 'error',
-            data: data.message,
+            data: message,
         };
     }
 

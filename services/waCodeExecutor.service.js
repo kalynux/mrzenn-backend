@@ -798,6 +798,16 @@ export class CodeExecutor {
     // AGENT COMMANDS : STOP
     // AGENT COMMANDS : STOP
 
+    // Validate delivery token helper
+    validateDeliveryToken(token) {
+        try {
+            const info = enc.decryptData({ data: token });
+            return !!info;
+        } catch (_) {
+            return false;
+        }
+    }
+
     async ai(code, content) {
         const product = await this.getProductFromStorage(content)
 
