@@ -1,4 +1,4 @@
-const errors = {
+export const frontEndErrors = {
     auth: {
         emptyData: {
             status: 400,
@@ -535,4 +535,139 @@ const errors = {
     }
 };
 
-export default errors;
+export const botEndErrors = {
+    INVALID_CONTENT: {
+        en: 'Incorrect value/message format for this command. \n_Send *@help* for more information._',
+        fr: 'La valeur/message de cette commande est invalide. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    MISSING_CONTENT: {
+        en: 'This command is missing the value/message. \n_Send *@help* for more information._',
+        fr: 'Cette command manque la valeur/message. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    UNEXPECTED_CONTENT: {
+        en: 'This command should not have any value (Just the command). \n_Send *@help* for more information._',
+        fr: 'Cette command ne devrais pas avoir de message  (Juste la commande). \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    INVALID_COMMAND: {
+        en: 'This command does not exist. \n_Send *@help* for more information._',
+        fr: 'Cette command n\'existe passport. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    INVALID_COMMAND_FORMAT: {
+        en: 'Invalid command format. Please try again. \n_Send *@help* for more information._',
+        fr: 'Format de commande invalide. Veuillez réessayer. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    INVALID_FORMAT: {
+        en: 'Invalid message format. \n_Send *@help* for more information._',
+        fr: 'Format de message invalide. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    ERROR_FETCHING_PRODUCT: {
+        en: 'An error occurred while fetching the product. \n_Send *@help* for more information._',
+        fr: 'Une erreur est survenue lors de la récupération du produit. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    PRODUCT_NOT_FOUND: {
+        en: 'Product not found. Please check the product code and try again.',
+        fr: 'Produit non trouvé. Veuillez vérifier le code du produit et réessayer.',
+    },
+    VENDOR_FETCHING: {
+        en: 'An error occurred while fetching the supplier. \n_Send *@help* for more information._',
+        fr: 'Une erreur est survenue lors de la récupération du fournisseur. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    VENDOR_NOT_FOUND: {
+        en: 'Supplier not found.',
+        fr: 'Fournisseur non trouvé.',
+    },
+    MORE_PRODUCTS_FETCHING: {
+        en: 'An error occurred while fetching the supplier. \n_Send *@help* for more information._',
+        fr: 'Une erreur est survenue lors de la récupération du fournisseur. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    MORE_PRODUCTS_NOT_FOUND: {
+        en: 'Supplier not found.',
+        fr: 'Fournisseur non trouvé.',
+    },
+    UNEXPECTED_ERROR: {
+        en: 'An unexpected error occurred. \n_Send *@help* for more information._',
+        fr: 'Une erreur inattendue est survenue. \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    INVALID_CONTENT: {
+        en: 'Invalid value for the command. Please check the format and try again. \n_Send *@help* for more information._',
+        fr: 'Valeur de commande invalide. Veuillez vérifier le format et réessayer.  \n_Envoyez *@help* pour plus d\'informations._',
+    },
+    UNAUTHORIZED_SENDER: {
+        en: 'This action is not expected from from this chat.',
+        fr: 'Cette action n\'est pas attendue de ce chat.',
+    },
+    RESET_TOKEN_EXPIRED: {
+        en: 'The reset token has expired.',
+        fr: 'Le jeton de réinitialisation a expiré.',
+    },
+    ERROR_UPDATING_PASSWORD: {
+        en: 'An unexpected error occured, while updating the password, please try again later',
+        fr: 'Une erreur inattendue s\'est produite lors de la mise à jour du mot de passe, veuillez réessayer plus tard',
+    },
+    ERROR_INACTIVE_PRODUCT: {
+        en: '🚫 *Product Temporarily Unavailable* 🚫\n' +
+            'This product is inactive because the vendor\'s subscription has expired or deactivated. They need to renew their plan to reactivate it.\n\n' +
+            '🔹 *What you can do:*\n' +
+            '- Try again later or check back in 24-48 hours.\n' +
+            '- Contact the vendor directly : *@vendor_contact*.\n' +
+            '_We apologize for the inconvenience and appreciate your patience!_',
+        fr: '🚫 *Produit Temporairement Indisponible* 🚫\n' +
+            'Ce produit est inactif car l\'abonnement du vendeur a expiré ou deactivé. Il doit renouveler son abonnement pour le réactiver.\n\n' +
+            '🔹 *Que faire ?*\n' +
+            '- Réessayez plus tard ou revenez dans 24-48h.\n' +
+            '- Contactez directement le vendeur : *@vendor_contact*.\n' +
+            '_Nous nous excusons pour la gêne occasionnée et vous remercions de votre patience !_',
+    },
+    ERROR_UNAVAILABLE_PRODUCT: {
+        en: '📛 *Product Unavailable* 📛\n' +
+            'This product has been *removed by the vendor* and is currently not offered.\n\n' +
+            '🔹 *What you can do:*\n' +
+            '- Browse similar products: *@more_from_vendor*\n' +
+            '- Contact the vendor directly : *@vendor_contact*.\n' +
+            '_We appreciate your understanding!_',
+        fr: '📛 *Produit Indisponible* 📛\n' +
+            'Ce produit a été *retiré par le vendeur* et n\'est plus disponible pour le moment.\n\n' +
+            '🔹 *Que faire ?*\n' +
+            '- Découvrez d\'autres produits : *@more_from_vendor* \n' +
+            '- Contactez directement le vendeur : *@vendor_contact*.\n' +
+            '_Merci de votre compréhension !_',
+    },
+    NO_PICKUP_ADDRESS: {
+        en: 'A pickup address has not been set for the current product.',
+        fr: 'Aucune adresse de retrait n\'a été définie pour le produit en question.',
+    },
+    NO_DELIVERY_OPTION: {
+        en: 'The current product is not available for home delivery.',
+        fr: 'Le produit en question n\'est pas disponible en livraison à domicile.',
+    },
+    UNKNOWN_LANGUAGE: {
+        en: 'Unknown language selection. Please choose a valid language option.',
+        fr: 'Sélection de langue inconnue. Veuillez choisir une option de langue valide.',
+    },
+    ERROR_HANDLING_MESSAGE: {
+        en: 'An error occurred while processing your message. Please try again later.',
+        fr: 'Une erreur s\'est produite lors du traitement de votre message. Veuillez réessayer plus tard.',
+    },
+    ERROR_FETCHING_PLAN: {
+        en: 'An error occurred while fetching the plan details. Please try again later.',
+        fr: 'Une erreur est survenue lors de la récupération des détails du plan. Veuillez réessayer plus tard.',
+    },
+    ERROR_GETTING_PRODUCT_PLAN: {
+        en: 'An error occurred while retrieving the product plan. Please try again later.',
+        fr: 'Une erreur est survenue lors de la récupération du plan du produit. Veuillez réessayer plus tard.',
+    },
+    INVALID_PHONE_NUMBER: {
+        en: 'The phone number provided is invalid. Please enter a valid phone number including the country code.',
+        fr: 'Le numéro de téléphone fourni est invalide. Veuillez entrer un numéro de téléphone valide incluant l\'indicatif du pays.',
+    },
+    UNKNOWN_REGION: {
+        en: 'The region could not be determined from the provided phone number. Please ensure the number is correct and includes the country code.',
+        fr: 'La région n\'a pas pu être déterminée à partir du numéro de téléphone fourni. Veuillez vous assurer que le numéro est correct et inclut l\'indicatif du pays.',
+    },
+    PRODUCT_CODE_REQUIRED: {
+        en: 'Product code is required to fetch the product details. Please provide a valid product code.',
+        fr: 'Le code produit est requis pour récupérer les détails du produit. Veuillez fournir un code produit valide.',
+    },
+
+    // ERROR_FETCHING_PRODUCT: {}
+}

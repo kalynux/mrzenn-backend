@@ -31,7 +31,7 @@ const vendorsPlanSchema = new mongoose.Schema({
         default: 0,
         required: true
     },
-    status: {
+    status: { // we control the status of a plan, which can be processing (for payment review), expired (payment not made), inactive (we deactivated it), active (payment done), trial (new plan - has duration), cancelled (delete by user, but still saty in db for some time to allow possible reactivation)
         type: String,
         enum: Object.values(PLAN_STATUS),
         default: PLAN_STATUS.INACTIVE
@@ -51,7 +51,11 @@ const vendorsPlanSchema = new mongoose.Schema({
         type: Number,
         default: 0,
     },
-    availability: {
+    availability: { // should is_active props and can be true or false - updated by vendor
+        type: Boolean,
+        default: false
+    },
+    is_active: { // should is_active props and can be true or false - updated by vendor
         type: Boolean,
         default: false
     },

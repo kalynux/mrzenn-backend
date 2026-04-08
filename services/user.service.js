@@ -8,8 +8,11 @@ import { NotificationService } from "./notification.service.js";
 import { Resp } from './response.service.js';
 import bcrypt from 'bcrypt';
 import enc from "../managers/enc.manager.js";
-import { formatMessage, notificationMessage } from "./message.service.js";
-import { WhatsappService } from "./whatsapp.service.js";
+import { formatMessage, notificationMessage, textMessage } from "./message.service.js";
+import { LANG_LABEL, SERVICED_COUNTRIES } from "../constants/utils.constant.js";
+import PendingCountries from "../models/pendingCountry.model.js";
+import Users from "../models/user.jovi.model.js";
+import { AdsService } from "./ads.service.js";
 
 export class UserService {
     constructor(req, res, next) {
@@ -17,19 +20,51 @@ export class UserService {
         this.res = res;
         this.next = next;
         this.utils = new Utility();
-        this.wa = new WhatsappService()
         this.restrictions = { __v: 0, password: 0, orders: 0, agreeToTerms: 0, notchRecipientId: 0, bottles: 0 };
         this.common = new Common();
         this.resp = new Resp();
         this.db = new DBManager();
     }
 
-    async canWhatsappUser(number) {
-        return await this.wa.isWithin24hrWindow(number.replace('+', ''))
+    async updateUserLanguage(waPhoneId, language) {
+        const allowed = ["en", "fr", "es", "pt", "ar"]; // optional guardrail
+
+        if (!allowed.includes(language)) {
+            throw new Error('UNKNOWN_LANGUAGE');
+        }
+
+        const result = await Users.findOneAndUpdate(
+            { "wa_binding.wa_phone_id": waPhoneId },
+            {
+                $set: {
+                    "persona.preferences.language": language,
+                    "persona.updated_at": new Date(),
+                }
+            },
+            { new: true } // return updated document
+        );
+
+        return result;
     }
 
-    async sendWhatsappToUser(number, message, type = 'text') {
-        return await this.wa.sendMessage(number.replace('+', ''), formatMessage(message, type))
+    async updateUserRegion(waPhoneId, region) {
+        const normalized = this.normalizePhone(waPhoneId);
+        if (!normalized) throw new Error('INVALID_PHONE_NUMBER');
+
+        const detectedCountry = this.detectCountryFromPhone(normalized);
+        const allowed = Object.keys(detectedCountry.regions); // optional guardrail
+
+        if (!allowed.includes(region)) {
+            throw new Error('UNKNOWN_REGION');
+        }
+
+        const result = await Users.findOneAndUpdate(
+            { "wa_binding.wa_phone_id": waPhoneId },
+            { $set: { "region": region } },
+            { new: true } // return updated document
+        );
+
+        return result;
     }
 
     async getUserInfo({ userId, role, restrictions = {} }) {
@@ -300,4 +335,220 @@ export class UserService {
             throw new Error(`Failed to complete notifications: ${error.message}`);
         }
     }
+
+    normalizePhone(phone) {
+        if (!phone) return null;
+        let p = phone.trim();
+        p = p.replace(/[\s\-\(\)]/g, '');
+        if (p.startsWith('00')) p = '+' + p.slice(2);
+        if (!p.startsWith('+') && /^\d+$/.test(p)) p = '+' + p;
+        return p;
+    }
+
+    detectCountryFromPhone(e164Phone) {
+        const PHONE_CODE_LIST = SERVICED_COUNTRIES
+            .map(c => c.phoneCode)
+            .sort((a, b) => b.length - a.length);
+        // e.g. '+237672...' -> try to match phoneCode '237'
+        if (!e164Phone) return null;
+        const digits = e164Phone.replace(/^\+/, '');
+        for (const code of PHONE_CODE_LIST) {
+            if (digits.startsWith(code)) {
+                return SERVICED_COUNTRIES.find(c => c.phoneCode === code);
+            }
+        }
+        return null;
+    }
+
+    // Build a language selection list template (interactive list)
+    buildLanguageListTemplate(targetLangOptions = [], userLang = 'fr', userName = '') {
+        // targetLangOptions: array of { code: 'fr', label: 'Français' }
+        const rows = targetLangOptions.map(opt => ({
+            id: `/lang:${opt.code}`,
+            title: opt.label,
+            description: textMessage.defineLanguageAs[userLang].replace('{{label}}', opt.label)
+        }));
+
+        const message = {
+            message: textMessage.selectLanguage[userLang].replace('{{name}}', userName),
+            type: 'list',
+            button: textMessage.chooseLanguage[userLang],
+            sections: [
+                {
+                    title: textMessage.languages[userLang],
+                    rows
+                }
+            ],
+        };
+
+        return message;
+    }
+
+    buildRegionListTemplate(targetRegionOptions = [], userLang = 'fr') {
+        const rows = targetRegionOptions.map(opt => ({
+            id: `/region:${opt.code}`,
+            title: opt.label,
+        }));
+
+        const message = {
+            message: textMessage.selectRegion[userLang],
+            type: 'list',
+            button: textMessage.chooseRegion[userLang],
+            sections: [
+                {
+                    title: textMessage.regions[userLang],
+                    rows
+                }
+            ],
+        };
+
+        return message;
+    }
+
+
+    // ---------- CORE: upsertUserFlow ----------
+    /**
+     * payload: { phone: string, name?: string, incomingMessage?: string, wa_phone_id?: string }
+     */
+    async upsertUser({ req, res }) {
+
+        return new Promise(async (resolve, reject) => {
+            try {
+                const { phone, name } = req.body;
+                const normalized = this.normalizePhone(phone);
+
+                if (!normalized) throw new Error('INVALID_PHONE_NUMBER');
+
+                const detectedCountry = this.detectCountryFromPhone(normalized);
+
+                // get users ads state
+                const ads_state = await (new AdsService()).getState(phone);
+
+                // default return shape
+                const result = {
+                    template: null,
+                    message: null,
+                    status: 'ok',
+                    user: null,
+                    note: null,
+                    ads_state,
+                };
+
+                if (!detectedCountry) {
+                    // create pending record for monitoring and allow creation of user with minimal data
+                    await PendingCountries.create({ phone: normalized, name: name || null });
+                    // create a lightweight user with unknown country but record phone and name
+                    const doc = await Users.findOneAndUpdate(
+                        { phone: normalized },
+                        {
+                            $setOnInsert: {
+                                phone: normalized,
+                                name: name || null,
+                                country: null,
+                                region: null,
+                                locale: 'en', // fallback
+                                currency: 'XAF',
+                                persona: { preferences: { language: 'en' } }
+                            }
+                        },
+                        { upsert: true, new: true }
+                    );
+                    const template = formatMessage({ message: `Sorry, unfortunately we do not yet support your country. Coming soon!!!` }, 'text')
+                    result.template = { to: '237672745831' || phone, ...template }; // send all templates to my phone for testing
+                    result.status = 'created_pending_country';
+                    result.note = 'country_not_detected';
+                    result.user = doc;
+                    result.message = 'New user created; country could not be detected. Will monitor for future deployment.';
+                    resolve(result);
+                }
+
+                // If country found, prepare locale and language
+                const countryConfig = detectedCountry;
+                const defaultLangCode = countryConfig.languages[0];
+
+                // Upsert user document
+                // const update = {
+                //     $setOnInsert: {
+                //         phone: normalized,
+                //         name: name || null
+                //     },
+                //     $set: {
+                //         country: countryConfig.countryCode,
+                //         locale: countryConfig.locale,
+                //         currency: countryConfig.currency,
+                //         timezone: 'Africa/Douala' // as per your default
+                //     },
+                //     $set: {
+                //         // we assign locale and currency; persona preferences language only if newly created or if missing
+                //         country: countryConfig.countryCode,
+                //         locale: countryConfig.locale,
+                //         currency: countryConfig.currency
+                //     }
+                // };
+
+                // let’s perform more controlled upsert to handle persona.language defaulting neatly
+                let user = await Users.findOne({ phone: normalized });
+                if (!user) {
+                    const persona = { preferences: { language: defaultLangCode } };
+                    const wa_binding = { wa_phone_id: phone }
+                    user = await Users.create({
+                        phone: normalized,
+                        name: name || null,
+                        country: countryConfig.countryCode,
+                        region: Object.keys(countryConfig.regions)[0],
+                        locale: countryConfig.locale,
+                        currency: countryConfig.currency,
+                        persona,
+                        wa_binding
+                    });
+
+                    // If multiple languages, ask for preferred language
+                    if (countryConfig.languages.length > 1) {
+                        const options = countryConfig.languages.map(code => ({ code, label: LANG_LABEL[code] || code }));
+                        const listMessage = this.buildLanguageListTemplate(options, defaultLangCode, name);
+                        const template = formatMessage(listMessage, 'interactive');
+                        result.template = { to: '237672745831' || phone, ...template }; // send all templates to my phone for testing
+                        result.message = 'new user, need language info';
+                        result.status = 'created_awaiting_language';
+                        result.user = user;
+                        resolve(result);
+                    } else {
+                        // single-language default: set language and send basic commands template
+                        result.user = user;
+                        result.status = 'created_with_default_language';
+                        result.message = 'new user, language set to default';
+                        // basic commands template (link style)
+                        const basicCmd = textMessage.welcomeMessage[defaultLangCode].replace('{{name}}', user.name ? ` *${user.name}*` : '');
+
+                        const template = formatMessage(basicCmd, 'text');
+                        result.template = { to: '237672745831' || phone, ...template }; // send all templates to my phone for testing
+                        resolve(result);
+                    }
+                } else {
+                    // existing user: ensure persona.language is set
+                    if (!user.persona || !user.persona.preferences || !user.persona.preferences.language) {
+                        user.persona = user.persona || {};
+                        user.persona.preferences = user.persona.preferences || {};
+                        user.persona.preferences.language = defaultLangCode;
+                    }
+                    // Update country/locale/currency if changed
+                    user.country = countryConfig.countryCode;
+                    user.locale = countryConfig.locale;
+                    user.currency = countryConfig.currency;
+                    await user.save();
+
+                    const template = formatMessage({ message: 'Welcome back!' }, 'text')
+                    result.template = { to: '237672745831' || phone, ...template }; // send all templates to my phone for testing
+                    result.user = user;
+                    result.status = 'existing_user';
+                    result.message = 'existing user upserted';
+                    resolve(result);
+                }
+            } catch (error) {
+                error.message = `Error in upsertUSer: ${error.message}`;
+                reject(error);
+            }
+        })
+    }
+
 }

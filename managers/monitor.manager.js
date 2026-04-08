@@ -359,10 +359,10 @@ class Monitor {
                     // Log details of affected vendors and products
                     const affectedVendorProducts = {};
                     productsToDeactivate.forEach(product => {
-                        if (!affectedVendorProducts[product.vendorId]) {
-                            affectedVendorProducts[product.vendorId] = [];
+                        if (!affectedVendorProducts[product.vendor_id]) {
+                            affectedVendorProducts[product.vendor_id] = [];
                         }
-                        affectedVendorProducts[product.vendorId].push({
+                        affectedVendorProducts[product.vendor_id].push({
                             productId: product._id,
                             productName: product.name,
                             productCode: product.product_code

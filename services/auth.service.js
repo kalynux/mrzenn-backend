@@ -1,7 +1,7 @@
 import passport from 'passport';
 import { RateLimiterRedis } from 'rate-limiter-flexible';
 import { COLLECTION, loginAttemptCount, REDIS_DB, ROLE } from '../constants/db.constant.js';
-import errors from '../constants/error.constant.js';
+import { frontEndErrors } from '../constants/error.constant.js';
 import { tokenCookieProps } from '../constants/utils.constant.js';
 import DBManager from '../managers/db.manager.js';
 import enc from '../managers/enc.manager.js';
@@ -58,7 +58,7 @@ export class AuthService {
             // Try to login the user first
             this.login({ req, res }).then(async (response) => {
                 try {
-                    if (response.code === errors.auth.notFound.code) {
+                    if (response.code === frontEndErrors.auth.notFound.code) {
 
                         // Registration starts
                         const { agreeToTerms, password, role: userRole } = req.cleanUserData;

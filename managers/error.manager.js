@@ -1,5 +1,5 @@
 import fs from 'fs';
-import errors from '../constants/error.constant.js';
+import { frontEndErrors } from '../constants/error.constant.js';
 
 class ErrorHandler {
     constructor(err, req, res, next) {
@@ -8,7 +8,7 @@ class ErrorHandler {
 
     getErrorByRef(from, ref, context) {
         try {
-            const error = errors[from][ref];
+            const error = frontEndErrors[from][ref];
             this.handle(error, context);
             return error;
         } catch (err) {
@@ -19,7 +19,7 @@ class ErrorHandler {
     getErrorByStatus(from, status, context) {
         try {
             const error =
-                Object.values(errors[from]).find((error) => error.status === status) || null;
+                Object.values(frontEndErrors[from]).find((error) => error.status === status) || null;
             this.handle(error, context);
             return error;
         } catch (err) {
@@ -30,7 +30,7 @@ class ErrorHandler {
     getErrorByCode(from, code, context) {
         try {
             const source = this.getSource(from);
-            const error = Object.values(errors[from]).find((error) => error.code === code) || null;
+            const error = Object.values(frontEndErrors[from]).find((error) => error.code === code) || null;
             this.handle(error, context);
             return error;
         } catch (err) {

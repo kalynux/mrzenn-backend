@@ -4,6 +4,11 @@ dotenv.config();
 
 export const COLLECTION = {
     USERS: 'Users', // done
+    TOKENS: 'Tokens',
+    AUDIT_TRAILS: 'AuditTrails',
+    DELIVERY_PROFILES: 'DeliveryProfiles',
+    RATE_LIMITS: 'RateLimits',
+    CARTS: 'Carts',
     DELIVERY_AGENT: 'DeliveryAgent', // done
     AGENCE_ADMIN: 'AgenceAdmin', // done
     AGENCE_STORES: 'AgenceStore', // done
@@ -21,11 +26,14 @@ export const COLLECTION = {
     LOGS: 'Logs', // done
     DELIVERY_LOGS: 'DeliveryLogs', // done
     PRODUCTS: 'Products', // done
+    PRODUCTS_V1: 'Products_v1', // done
     CUSTOMERS: 'Customers', // done
     ACTIVITY: 'Activity', // done
     VENDORS: 'Vendors', // done
     VENDORS_PLAN: 'VendorsPlan', // done
     PLANS: 'Plans', // done
+    NOTIFICATIONS: 'Notifications',
+    PENDING_COUNTRIES: 'PendingCountries'
     // ARCHIVE_ORDERS: 'ArchiveOrders',
 };
 

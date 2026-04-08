@@ -113,3 +113,72 @@ publish: 'true';
 // for onContact then we take a certain amount base on the contact method, if the user try to contact the owner of the residence via whatsapp, then we remove 100credit from the listing FeePaid
 
 // for commission, then we apply no fee since it will be uw uploading the residence with our details
+
+
+// {
+//   "to": "+237690001234",
+//   "type": "interactive",
+//   "language": "fr",
+//   "options": {
+//     "interactiveType": "button",
+//     "body": {
+//       "name": "productBodyMessage",
+//       "preview_url": true,
+//       "mapper": {
+//         "product_name": "Wireless Headphones",
+//         "product_price": "25,000 FCFA",
+//         "delivery_fee": "free"
+//       }
+//     },
+//     "footer": {
+//       "name": "productFooter",
+//       "mapper": {
+//         "shop_name": "Ulrich Shop"
+//       }
+//     },
+//     "header": {
+//       "name": "productHeader",
+//       "mapper": {
+//         "product_name": "Wireless Headphones"
+//       }
+//     },
+//     "buttons": [
+//       { "id": "@buy_now:WH100", "title": "buyNowBtn" },
+//       { "id": "@details:WH100", "title": "moreInfoBtn" }
+//     ]
+//   }
+// }
+
+
+// {
+//   "interactiveType": "button",
+//   "body": { "name": "productBodyMessage", "mapper": { "product_name": "Wireless Headphones" } },
+//   "buttons": [
+//     { "id": "@buy_now:WH100", "title": "buyNowBtn" },
+//     { "id": "@details:WH100", "title": "moreInfoBtn" }
+//   ]
+// }
+
+
+// {
+//   "interactiveType": "list",
+//   "body": { "name": "regionSelectionBody" },
+//   "buttonTitle": "selectRegionBtn"
+//   "rows": [
+//     {
+//       "title": "regionSection1",
+//       "items": [
+//         { "id": "@region:littoral", "title": "littoralRegion", "description": "regionDescription" },
+//         { "id": "@region:centre", "title": "centreRegion", "description": "regionDescription" }
+//       ]
+//     }
+//   ]
+// }
+
+
+// {
+//   "interactiveType": "cta_url",
+//   "body": { "name": "visitShopBody" },
+//   "url": "https://fante.cloud/shop/ulrich",
+//   "buttonTitle": "visitShopBtn"
+// }

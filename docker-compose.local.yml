@@ -1,0 +1,100 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo:6.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    command: ["--auth", "--bind_ip_all"]
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"     # accessible from your local machine only
+    healthcheck:
+      test: ["CMD", "mongosh", "mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/admin", "--eval", "db.adminCommand('ping')"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      # start-period: 60s
+
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "sh", "-c", "redis-cli -a ${REDIS_PASSWORD} ping | grep PONG"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      # start-period: 60s
+
+  nodeapp:
+    image: kalynux/jovi:backend_v1
+    build:
+      context: .
+      target: runtime
+    env_file:
+      - .env
+    environment:
+      DB_URL: ${DB_DOCKER_URL}
+      REDIS_URL: ${REDIS_DOCKER_URL}
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8022:8022"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --timeout=3 http://localhost:${PORT_DEV}/api/v1/health-check || exit 1"]
+      interval: 60s
+      timeout: 3s
+      retries: 3
+    deploy:
+      ## note: deploy.* is ignored by docker-compose, but keeping it helps porting to Swarm.
+      replicas: 1
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: dokploy-postgres
+    environment:
+      POSTGRES_DB: dokploy
+      POSTGRES_USER: dokploy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - dokploy-postgres-data:/var/lib/postgresql/data
+    networks:
+      - dokploy-network
+
+  # dokploy:
+  #   image: dokploy/dokploy:latest
+  #   container_name: dokploy
+  #   depends_on:
+  #     - postgres
+  #   environment:
+  #     - DATABASE_URL=postgresql://dokploy:${POSTGRES_PASSWORD}@dokploy-postgres:5432/dokploy
+  #     - DOCKER_HOST=unix:///var/run/docker.sock
+  #   ports:
+  #     - "3000:3000"
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #     - dokploy-data:/app/data
+  #   networks:
+  #     - dokploy-network
+  #   restart: unless-stopped
+
+volumes:
+  mongo_data:
+  redis_data:
+  dokploy-postgres-data:
+  dokploy-data:
+
+networks:
+  dokploy-network:
+    driver: bridge

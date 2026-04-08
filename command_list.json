@@ -1,0 +1,95 @@
+{
+    "commands": [
+        {
+            "command": "/my_orders",
+            "description": "Returns up to 3 recent orders inline. If more than 3, returns top-3 inline with a 'View all orders' link.",
+            "link": "jovi-mall.com/orders?token=..."
+        },
+        {
+            "command": "/order:{order_code}",
+            "description": "Returns a short order status summary inline (status, ETA). Links out to full invoice if long or with attachments.",
+            "link": "jovi-mall.com/orders/{order_id}?token=..."
+        },
+        {
+            "command": "/cart",
+            "description": "Shows up to 3 items inline and provides an 'Open cart' link for full management and checkout.",
+            "link": "jovi-mall.com/cart?token=..."
+        },
+        {
+            "command": "/add_to_cart:{product_code}", 
+            "description": "Records add-to-cart intent and returns a link to review and confirm the cart on platform. The default quantity is 1, modification will be done via the platform",
+            "link": "jovi-mall.com/add_to_cart?token=..."
+        },
+        {
+            "command": "/set_persona {json}",
+            "description": "Updates local persona metadata used by AI responses. Sensitive identity updates require platform verification.",
+            "link": null
+        },
+        {
+            "command": "/enable_persona {json}",
+            "description": "Will update the use_persona in the PersonaSchema of the user to true",
+            "link": null
+        },
+        {
+            "command": "/disable_persona {json}",
+            "description": "Will update the use_persona in the PersonaSchema of the user to false",
+            "link": null
+        },
+        
+        {
+            "command": "/set_tone",
+            "description": "send the list of availalble tone, using a list template",
+            "link": null
+        },
+        {
+            "command": "/set_tone:{tone_name}",
+            "description": "Set the selected assistant tone (friendly, formal, terse).",
+            "link": null
+        },
+        {
+            "command": "/set_model",
+            "description": "will send the list template model with all the model available for the business_phone_id. the business_phone_id will be in the meta of the request from n8n. You can find the list in the @ai_model.data.txt file",
+            "link": null
+        },
+        {
+            "command": "/set_model:{select_model}",
+            "description": "set the selected model to the useraimodelshema",
+            "link": null
+        },
+        {
+            "command": "/set_bio:{bio}",
+            "description": "update the user bio",
+            "link": null
+        },
+        {
+            "command": "/lang:{lang}",
+            "description": "update the user language",
+            "link": null
+        },
+        {
+            "command": "/profile",
+            "description": "will be send a link to redirect the user to the platform to view and update his profile info",
+            "link": "jovi-mall.com/profile/{user_id}?token=..."
+        },
+        {
+            "command": "/help",
+            "description": "Displays available commands and shortcuts. Option to contact human support or open support link.",
+            "link": "jovi-mall.com/support?token=..."
+        },
+        {
+            "command": "/track {order_id}",
+            "description": "Returns current order shipping status inline and provides a link for full tracking details.",
+            "link": "jovi-mall.com/track/{order_id}?token=..."
+        },
+        {
+            "command": "/return {order_id}",
+            "description": "Starts a return request and provides a link to complete the form on the platform.",
+            "link": "jovi-mall.com/returns/{order_id}?token=..."
+        },
+        {
+            "command": "/cancel {order_id}",
+            "description": "Attempt cancel; returned status depends on policy and current order state.",
+            "link": "jovi-mall.com/orders/{order_id}?token=..."
+        }
+    ]
+}

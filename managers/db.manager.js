@@ -12,6 +12,10 @@ import VendorsPlan from "../models/vendors_plan.model.js";
 import Plans from "../models/plans.model.js";
 import Activity from "../models/activity.model.js";
 import DeliveryLogs from "../models/deliveryLogs.model.js";
+import Notifications from "../models/notification.model.js";
+import Products_v1 from "../models/products_v1.model.js";
+import PendingCountries from "../models/pendingCountry.model.js";
+import Users from "../models/user.jovi.model.js";
 
 const utils = new Utility();
 
@@ -27,6 +31,10 @@ export default class DBManager {
         this.VendorsPlan = VendorsPlan;
         this.Vendors = Vendors;
         this.DeliveryLogs = DeliveryLogs;
+        this.Notifications = Notifications;
+        this.Products_v1 = Products_v1;
+        this.PendingCountries = PendingCountries;
+        this.Users = Users;
 
         this.mongoose = mongoose;
 
@@ -319,9 +327,10 @@ export default class DBManager {
 
     failed(data) {
         errorHandler.logErrorsToFile(data);
+        const message = typeof data === 'string' ? data : (data?.message || 'Unknown Error')
         return {
             status: 'error',
-            data: data.message,
+            data: message,
         };
     }
 

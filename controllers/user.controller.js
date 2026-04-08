@@ -1,3 +1,4 @@
+import { AdsService } from "../services/ads.service.js";
 import { UserService } from '../services/user.service.js';
 
 export async function getMyProfileEnd(req, res, next) {
@@ -48,6 +49,16 @@ export async function getAgentsEnd(req, res, next) {
 export async function getAgentByCodeEnd(req, res, next) {
     const user = new UserService(req, res);
     return user.getAgentByCode({ req, res }).then((response) => {
+        res.send(response);
+    }).catch((err) => {
+        next(err);
+    });
+}
+
+export async function upsertUserEnd(req, res, next) {
+    console.log('Has REACH HERE')
+    const user = new UserService(req, res);
+    return user.upsertUser({ req, res }).then((response) => {
         res.send(response);
     }).catch((err) => {
         next(err);

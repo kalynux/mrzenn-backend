@@ -13,7 +13,7 @@ class MongoConnect {
         const uri = db_uri || this.dbURI;
         const fullUri = uri.includes('mongodb.net/')
             ? `${uri.replace('mongodb.net/', 'mongodb.net/' + dbname)}`
-            : `${uri}${dbname}`;
+            : `${uri}${dbname}?authSource=admin`;
         try {
             await connect(fullUri, {
                 serverApi: {
@@ -26,7 +26,9 @@ class MongoConnect {
             });
 
         } catch (error) {
-            console.error('Error connecting to MongoDB:', error.message);
+            console.error('DB_URL:', DBINFO.URI, 'DB_NAME:', DBINFO.DBNAME);
+            console.error('FULL URI:', fullUri);
+            console.error('Error By ULRUCH connecting to MongoDB:', error.message);
             throw error
         }
     }

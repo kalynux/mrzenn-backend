@@ -1,0 +1,76 @@
+648157981720049 (focus on this for now): 
+[
+  {
+    "model_id": "deepseek/deepseek-r1-0528:free",
+    "display_name": "DeepSeek R1 (0528)",
+    "use_case": ["reasoning", "code", "knwoledge"],
+    "max_context_tokens": "164K"  },
+  {
+    "model_id": "qwen/qwen3-coder:free",
+    "display_name": "Qwen3 Coder",
+    "use_case": ["programming", "tooling", "long-repos"],
+    "max_context_tokens": "262K",
+  },
+  {
+    "model_id": "deepseek/deepseek-chat-v3-0324:free",
+    "display_name": "DeepSeek Chat V3",
+    "use_case": ["chat", "tooling", "summarization"],
+    "max_context_tokens": "164K",
+  },
+  {
+    "model_id": "moonshotai/kimi-dev-72b:free",
+    "display_name": "Kimi Dev 72B",
+    "use_case": ["programming", "review", "patch-generation"],
+    "max_context_tokens": "131K",
+  },
+  {
+    "model_id": "mistralai/mistral-small-3.1-24b-instruct:free",
+    "display_name": "Mistral Small 24B Instruct",
+    "use_case": ["assistant", "multimodal", "summaries"],
+    "max_context_tokens": "128K",
+  },
+  {
+    "model_id": "openrouter/sonoma-sky-alpha",
+    "display_name": "Sonoma Sky Alpha",
+    "use_case": ["very-long context", "experiments", "multimodal"],
+    "max_context_tokens": "2M", }
+]
+
+--------
+614443908428263 (paid: not our point of interest at the moment): 
+[
+  {
+    "model_id": "deepseek/deepseek-r1-0528",
+    "display_name": "DeepSeek R1 (0528)",
+    "use_case": ["reasoning", "code", "knwoledge"],
+    "max_context_tokens": "164K"  },
+  {
+    "model_id": "qwen/qwen3-coder",
+    "display_name": "Qwen3 Coder",
+    "use_case": ["programming", "tooling", "long-repos"],
+    "max_context_tokens": "262K",
+  },
+  {
+    "model_id": "deepseek/deepseek-chat-v3-0324",
+    "display_name": "DeepSeek Chat V3",
+    "use_case": ["chat", "tooling", "summarization"],
+    "max_context_tokens": "164K",
+  },
+  {
+    "model_id": "moonshotai/kimi-dev-72b",
+    "display_name": "Kimi Dev 72B",
+    "use_case": ["programming", "review", "patch-generation"],
+    "max_context_tokens": "131K",
+  },
+  {
+    "model_id": "mistralai/mistral-small-3.1-24b-instruct",
+    "display_name": "Mistral Small 24B Instruct",
+    "use_case": ["assistant", "multimodal", "summaries"],
+    "max_context_tokens": "128K",
+  },
+  {
+    "model_id": "openrouter/sonoma-sky-alpha",
+    "display_name": "Sonoma Sky Alpha",
+    "use_case": ["very-long context", "experiments", "multimodal"],
+    "max_context_tokens": "2M", }
+]

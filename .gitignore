@@ -9,3 +9,11 @@ ssl/
 plan-structure.txt
 plan.structure.txt
 plan.data.txt
+node_modules
+npm-debug.log
+Dockerfile
+.dockerignore
+.git
+.gitignore
+.env
+google-credentials.json

@@ -672,7 +672,132 @@
             "+237"
         ],
         "emoji": "\ud83c\udde8\ud83c\uddf2",
-        "image": "https:\/\/cdn.jsdelivr.net\/npm\/country-flag-emoji-json@2.0.0\/dist\/images\/CM.svg"
+        "image": "https:\/\/cdn.jsdelivr.net\/npm\/country-flag-emoji-json@2.0.0\/dist\/images\/CM.svg",
+        "regions": {
+            "adamawa": {
+                "en": "Adamawa",
+                "fr": "Adamaoua"
+            },
+            "centre": {
+                "en": "Centre",
+                "fr": "Centre"
+            },
+            "east": {
+                "en": "East",
+                "fr": "Est"
+            },
+            "far_north": {
+                "en": "Far-North",
+                "fr": "Extrême-Nord"
+            },
+            "littoral": {
+                "en": "Littoral",
+                "fr": "Littoral"
+            },
+            "north": {
+                "en": "North",
+                "fr": "Nord"
+            },
+            "north_west": {
+                "en": "North-West",
+                "fr": "Nord-Ouest"
+            },
+            "south": {
+                "en": "South",
+                "fr": "Sud"
+            },
+            "south_west": {
+                "en": "South-West",
+                "fr": "Sud-Ouest"
+            },
+            "west": {
+                "en": "West",
+                "fr": "Ouest"
+            }
+        },
+        "cities": {
+            "centre": [
+                "Yaoundé",
+                "Akonolinga",
+                "Bafia",
+                "Mbalmayo",
+                "Esse",
+                "Obala",
+                "Nkoteng"
+            ],
+            "littoral": [
+                "Douala",
+                "Edéa",
+                "Nkongsamba",
+                "Loum",
+                "Manjo",
+                "Dibombari"
+            ],
+            "west": [
+                "Bafoussam",
+                "Dschang",
+                "Foumban",
+                "Foumbot",
+                "Bafang",
+                "Bangangté"
+            ],
+            "north_west": [
+                "Bamenda",
+                "Kumbo",
+                "Ndop",
+                "Belo",
+                "Fundong",
+                "Wum"
+            ],
+            "south_west": [
+                "Buea",
+                "Limbe",
+                "Kumba",
+                "Tiko",
+                "Mutengene",
+                "Mamfe"
+            ],
+            "north": [
+                "Garoua",
+                "Guider",
+                "Pitoa",
+                "Tcholliré",
+                "Bibemi",
+                "Madingring"
+            ],
+            "far_north": [
+                "Maroua",
+                "Mokolo",
+                "Kousséri",
+                "Mora",
+                "Kaélé",
+                "Yagoua"
+            ],
+            "adamawa": [
+                "Ngaoundéré",
+                "Meiganga",
+                "Banyo",
+                "Tignère",
+                "Tibati",
+                "Ngaoui"
+            ],
+            "east": [
+                "Bertoua",
+                "Batouri",
+                "Abong-Mbang",
+                "Yokadouma",
+                "Garoua-Boulaï",
+                "Belabo"
+            ],
+            "south": [
+                "Ebolowa",
+                "Kribi",
+                "Ambam",
+                "Campo",
+                "Djoum",
+                "Mvangan"
+            ]
+        }
     },
     "CA": {
         "name": "Canada",

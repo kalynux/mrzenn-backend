@@ -14,7 +14,10 @@ const redisClient = redis.createClient({
     },
 });
 
-redisClient.on('error', (err) => console.error('Redis error:', err));
+redisClient.on('error', (err) => {
+    console.error('DB URL', DBINFO.REDIS_URI)
+    console.error('Redis BY ULRICH error:', err)
+});
 await redisClient.connect(); // Initialize early
 
 export default redisClient;

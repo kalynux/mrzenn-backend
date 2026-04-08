@@ -1,8 +1,8 @@
 import express from 'express'
 // import { loginEnd, registerEnd } from '../controllers/auth.controller.js'
-import { authStrictToken } from '../middlewares/auth.midware.js'
+import n8nIntegrationAuth, { authStrictToken } from '../middlewares/auth.midware.js'
 import { checkAgentCodeInfo, checkResetPassInfo, checkUserUpdateInfo } from '../middlewares/checker.midware.js'
-import { getAgentByCodeEnd, getAgentsEnd, getMyProfileEnd, getUserProfileEnd, resetPasswordEnd, updateMyProfileEnd } from '../controllers/user.controller.js'
+import { getAgentByCodeEnd, getAgentsEnd, getMyProfileEnd, getUserProfileEnd, resetPasswordEnd, updateMyProfileEnd, upsertUserEnd } from '../controllers/user.controller.js'
 import { checkPermissions } from "../middlewares/permission.midware.js"
 
 const router = express.Router()
@@ -27,5 +27,14 @@ router.post('/agents/search', authStrictToken, checkPermissions, checkAgentCodeI
 
 // router.post('/store/assistants', authStrictToken, checkPermissions, getStoreAssistantsEnd);
 // router.post('/store/assistant/add', authStrictToken, checkPermissions, addAssistantToStoreEnd);
+
+
+// N8N ENDPOINTS
+// N8N ENDPOINTS
+// N8N ENDPOINTS
+// N8N ENDPOINTS
+
+router.post('/user/upsert',n8nIntegrationAuth, upsertUserEnd); // we will need the api check middle ware
+
 
 export { router as userRoute }

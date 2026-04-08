@@ -9,3 +9,11 @@ zz**
 ssl
 **.trash.js
 **.txt
+node_modules
+npm-debug.log
+Dockerfile
+.dockerignore
+.git
+.gitignore
+.env
+google-credentials.json
