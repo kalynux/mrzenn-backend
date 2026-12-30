@@ -45,8 +45,7 @@ class ENC {
 
     generateAccessToken(token) {
         const { userId, role } = token;
-        // 
-        const accessToken = this.signRefreshToken({ userId, role, valid: true });
+        const accessToken = this.signToken({ userId, role });
         return accessToken;
     }
 

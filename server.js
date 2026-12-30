@@ -6,6 +6,8 @@ import helmet from 'helmet';
 import fs from 'fs';
 import https from 'https';
 import path from 'path';
+import dns from 'dns/promises';
+import net from 'net';
 // import bodyParser from 'body-parser';
 import Limiter from './middlewares/limiter.midware.js';
 import errorHandler from './managers/error.manager.js';
@@ -56,7 +58,7 @@ process.on('SIGTERM', () => {
 });
 
 app.use(cookieParser());
-// app.use(helmet());
+app.use(helmet());
 app.use(
     cors({
         // origin: [process.env.CLIENT_URL],
@@ -87,7 +89,7 @@ app.use(
 // app.use(bodyParser.urlencoded({ limit: "20mb", extended: true }));
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
-// app.use(Limiter);
+app.use(Limiter);
 
 // sanitise the inputs
 app.use(MongoSanitizer());
@@ -134,30 +136,127 @@ app.use('/up', (req, res) => {
 // PROXY SERVER ENDPOINT
 app.all('/proxy32', async (req, res) => {
     try {
-        // You can pass the target URL as a query param or header
-        const targetUrl = req.query.url || req.headers['x-target-url'];
-        if (!targetUrl) {
+        const rawUrl = req.query.url || req.headers['x-target-url'];
+        if (!rawUrl) {
             return res.status(400).send({ error: 'Missing target URL. Provide ?url= or x-target-url header.' });
         }
 
-        // Forward the request using axios
+        let urlObj;
+        try {
+            urlObj = new URL(rawUrl);
+        } catch (_) {
+            return res.status(400).send({ error: 'Invalid target URL.' });
+        }
+
+        // Only allow HTTP/HTTPS
+        if (!['http:', 'https:'].includes(urlObj.protocol)) {
+            return res.status(400).send({ error: 'Unsupported URL protocol.' });
+        }
+
+        // Optional allowlist via env (comma-separated domains)
+        const allowedHostsEnv = process.env.PROXY_ALLOWED_HOSTS || '';
+        const allowedHosts = allowedHostsEnv
+            .split(',')
+            .map((h) => h.trim())
+            .filter(Boolean);
+
+        // Also optionally allow the configured client domain
+        const clientDomain = process.env.CLIENT_DOMAIN || process.env.CLIENT_DOMAIN_PROD;
+        if (clientDomain && !allowedHosts.includes(clientDomain)) {
+            allowedHosts.push(clientDomain);
+        }
+
+        // Block SSRF to private/internal addresses
+        const isPrivateIp = (ip) => {
+            if (!ip) return true;
+            // IPv6 loopback or link-local/private ranges
+            if (ip === '::1' || ip.startsWith('fe80:') || ip.startsWith('fc') || ip.startsWith('fd')) return true;
+            // IPv4 checks
+            const parts = ip.split('.').map((p) => parseInt(p, 10));
+            if (parts.length === 4) {
+                const [a, b] = parts;
+                if (a === 10) return true; // 10.0.0.0/8
+                if (a === 127) return true; // 127.0.0.0/8
+                if (a === 0) return true;   // 0.0.0.0/8
+                if (a === 169 && b === 254) return true; // 169.254.0.0/16
+                if (a === 172 && b >= 16 && b <= 31) return true; // 172.16.0.0/12
+                if (a === 192 && b === 168) return true; // 192.168.0.0/16
+            }
+            return false;
+        };
+
+        const hostname = urlObj.hostname;
+        // If hostname is an IP, validate directly; else resolve and validate all
+        const validateHostname = async () => {
+            if (net.isIP(hostname)) {
+                if (isPrivateIp(hostname)) throw new Error('Target resolves to a private IP (blocked).');
+                return;
+            }
+            const records = await dns.lookup(hostname, { all: true });
+            if (!records || !records.length) throw new Error('DNS resolution failed.');
+            for (const rec of records) {
+                if (isPrivateIp(rec.address)) {
+                    throw new Error('Target resolves to a private IP (blocked).');
+                }
+            }
+        };
+
+        await validateHostname();
+
+        // If allowlist provided, enforce it (suffix match to allow subdomains)
+        if (allowedHosts.length) {
+            const isAllowed = allowedHosts.some((host) =>
+                hostname === host || hostname.endsWith(`.${host}`)
+            );
+            if (!isAllowed) {
+                return res.status(403).send({ error: 'Target host is not in the allowlist.' });
+            }
+        }
+
+        // Build sanitized headers: do not forward cookies/authorization or control headers
+        const incoming = req.headers || {};
+        const forwardHeaders = {};
+        const pick = (name) => {
+            const val = incoming[name];
+            if (val) forwardHeaders[name] = val;
+        };
+        pick('accept');
+        pick('accept-encoding');
+        pick('content-type');
+        pick('user-agent');
+
+        // Do not leak sensitive headers
+        delete forwardHeaders['authorization'];
+        delete forwardHeaders['cookie'];
+        delete forwardHeaders['host'];
+        delete forwardHeaders['x-target-url'];
+
+        // Do not forward our own control query (?url) to the upstream
+        const { url: _omit, ...restQuery } = req.query || {};
+
         const response = await axios({
             method: req.method,
-            url: targetUrl,
-            headers: {
-                ...req.headers,
-                host: undefined, // don't forward host header
-            },
+            url: urlObj.toString(),
+            headers: forwardHeaders,
             data: req.body,
-            params: req.query
+            params: restQuery,
+            timeout: 10000,
+            maxContentLength: 2 * 1024 * 1024, // 2 MB
+            maxBodyLength: 2 * 1024 * 1024,
+            validateStatus: () => true,
         });
 
-        res.status(200).set(response.headers).send(response.data);
+        // Only forward safe response headers
+        const safeResponseHeaders = {};
+        if (response.headers && response.headers['content-type']) {
+            safeResponseHeaders['content-type'] = response.headers['content-type'];
+        }
+
+        res.status(response.status || 200).set(safeResponseHeaders).send(response.data);
     } catch (err) {
-        const status = err.response?.status || 500;
+        const status = err.response?.status || 400;
         res.status(status).send({
             error: err.message,
-            response: err.response?.data || null
         });
     }
 });

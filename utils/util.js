@@ -98,7 +98,7 @@ export default class Utility {
                 }
 
                 if (field.push) {
-                    newFilter['$push'] = { ...newFilter['$inc'], [fieldName]: field.push };
+                    newFilter['$push'] = { ...newFilter['$push'], [fieldName]: field.push };
                 }
 
                 if (field.pushUnique) {
@@ -182,7 +182,7 @@ export default class Utility {
                         }
 
                         if (field.push) {
-                            obj['$push'] = { ...obj['$inc'], [fieldName]: field.push };
+                            obj['$push'] = { ...obj['$push'], [fieldName]: field.push };
                         }
 
                         if (field.pushUnique) {

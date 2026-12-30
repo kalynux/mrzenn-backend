@@ -92,7 +92,7 @@ export class UploadService extends FileManager {
                 } else {
                     tempAllowedMimes.push(
                         Array.from(
-                            new Set([...this.defaultMimes[elt.fileType], ...elt.allowedMime])
+                            new Set([...this.defaultMimes[elt.fileType], ...elt.allowedMimes])
                         )
                     );
                 }

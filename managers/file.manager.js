@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { promises as fsp } from 'fs';
 import dotenv from 'dotenv';
 import Utility from '../utils/util.js';
 import got from 'got';
@@ -48,9 +49,10 @@ export default class FileManager {
 
     async validateFile({ path, url, buffer }) {
         if (path) {
-            buffer = await fs.readFile(path);
+            buffer = await fsp.readFile(path);
         } else if (url) {
-            buffer = await got(url, { responseType: 'buffer' });
+            const resp = await got(url, { responseType: 'buffer' });
+            buffer = resp.body;
         } else if (!buffer) {
             return false;
         }
@@ -91,8 +93,7 @@ export default class FileManager {
     }
 
     canRoleAddResidence(role) {
-        const roles = [ROLE.ADMIN, ROLE.HOTEL, ROLE.AGENT, ROLE.SUPER_ADMIN, ROLE];
-        return !!roles.includes(role);
+        return false;
     }
 
     writeInto({ filename = this.genFileName, extension = '.json', data, filepath = 'FILES/' }) {
